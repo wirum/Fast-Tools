@@ -1,0 +1,2219 @@
+[
+  {
+    "id": "555cc5c3-4f88-4972-a82e-0a912b551ed7",
+    "name": "Online Store 2026",
+    "graphs": [
+      {
+        "id": "c35b00a9-0e6a-43e4-b09f-f3fd4b79f9ea",
+        "name": "Monthly Sales",
+        "type": "bar",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "2025",
+            "data": [
+              120,
+              135,
+              150,
+              142,
+              170,
+              185
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "2026",
+            "data": [
+              140,
+              152,
+              171,
+              168,
+              198,
+              215
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Target",
+            "data": [
+              130,
+              140,
+              160,
+              160,
+              180,
+              200
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "63a37437-75d4-4bd2-bb34-7f35a110bbf0",
+        "name": "Site Visits",
+        "type": "line",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Organic",
+            "data": [
+              5200,
+              5600,
+              6100,
+              5900,
+              6800,
+              7300
+            ],
+            "color": "#ab47bc"
+          },
+          {
+            "name": "Paid",
+            "data": [
+              2100,
+              2500,
+              2300,
+              3100,
+              3400,
+              3300
+            ],
+            "color": "#ef5350"
+          }
+        ]
+      },
+      {
+        "id": "41135008-9e30-435c-8bbe-9ffb7d28484f",
+        "name": "Cumulative Revenue",
+        "type": "area",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Revenue ($k)",
+            "data": [
+              48,
+              102,
+              170,
+              231,
+              310,
+              402
+            ],
+            "color": "#26a69a"
+          },
+          {
+            "name": "Costs ($k)",
+            "data": [
+              30,
+              66,
+              110,
+              150,
+              201,
+              260
+            ],
+            "color": "#ff7043"
+          }
+        ]
+      },
+      {
+        "id": "7e1f9d15-3076-4f37-b281-0d49ddd6d7f0",
+        "name": "Sales by Region",
+        "type": "bar-horizontal",
+        "categories": [
+          "Southeast",
+          "South",
+          "Northeast",
+          "Midwest",
+          "North"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Q1",
+            "data": [
+              320,
+              140,
+              110,
+              60,
+              35
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Q2",
+            "data": [
+              360,
+              155,
+              128,
+              66,
+              41
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      },
+      {
+        "id": "b256d0ad-154c-4da1-99bd-73643e4fb57d",
+        "name": "Orders by Channel",
+        "type": "bar-stacked",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Website",
+            "data": [
+              40,
+              44,
+              52,
+              49,
+              60,
+              66
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "App",
+            "data": [
+              25,
+              31,
+              38,
+              41,
+              52,
+              58
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Marketplace",
+            "data": [
+              30,
+              28,
+              26,
+              30,
+              32,
+              35
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "c90ff0ed-db4c-4bf3-8c91-2a2a244ffecb",
+        "name": "Channel Share (%)",
+        "type": "bar-stacked-100",
+        "categories": [
+          "Website",
+          "App",
+          "Marketplace",
+          "Retail"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Jan-Mar",
+            "data": [
+              210,
+              160,
+              90,
+              70
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Apr-Jun",
+            "data": [
+              240,
+              205,
+              110,
+              60
+            ],
+            "color": "#5c6bc0"
+          },
+          {
+            "name": "Target",
+            "data": [
+              250,
+              200,
+              100,
+              70
+            ],
+            "color": "#8d6e63"
+          }
+        ]
+      },
+      {
+        "id": "3ce08ad4-f36c-41ca-9b5d-a6980afc6de1",
+        "name": "Conversion Funnel",
+        "type": "funnel",
+        "categories": [
+          "Visitors",
+          "Viewed product",
+          "Added to cart",
+          "Checkout",
+          "Purchased"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Black Friday",
+            "data": [
+              10000,
+              6200,
+              2900,
+              1500,
+              980
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Christmas",
+            "data": [
+              8000,
+              5100,
+              2200,
+              1100,
+              640
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Organic",
+            "data": [
+              5000,
+              3300,
+              1200,
+              600,
+              310
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "b9c80e7a-191f-44da-a833-95ffb9a6ca6c",
+        "name": "Customer Pyramid",
+        "type": "pyramid",
+        "categories": [
+          "0-14",
+          "15-29",
+          "30-44",
+          "45-59",
+          "60-74",
+          "75+"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Customers",
+            "data": [
+              80,
+              640,
+              1420,
+              980,
+              410,
+              120
+            ],
+            "color": "#26c6da"
+          },
+          {
+            "name": "Avg ticket",
+            "data": [
+              35,
+              92,
+              148,
+              131,
+              87,
+              60
+            ],
+            "color": "#ffca28"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "0526f9a0-23bc-41fd-b1d1-8410a1f2fcc4",
+    "name": "Survey and Operations",
+    "graphs": [
+      {
+        "id": "dd700b60-35ed-4413-bd94-8aa3c4894d7c",
+        "name": "Payment Methods",
+        "type": "pie",
+        "categories": [
+          "Pix",
+          "Credit card",
+          "Bank slip",
+          "Debit"
+        ],
+        "slices": [
+          {
+            "value": 48,
+            "color": "#ffa726"
+          },
+          {
+            "value": 34,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 11,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 7,
+            "color": "#ef5350"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              48,
+              34,
+              11,
+              7
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "28e44ab4-b2ca-440d-b82d-df4a021ee358",
+        "name": "Traffic Sources",
+        "type": "donut",
+        "categories": [
+          "Search",
+          "Direct",
+          "Social",
+          "Email",
+          "Referral"
+        ],
+        "slices": [
+          {
+            "value": 420,
+            "color": "#ffa726"
+          },
+          {
+            "value": 260,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 210,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 90,
+            "color": "#ef5350"
+          },
+          {
+            "value": 40,
+            "color": "#ab47bc"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              420,
+              260,
+              210,
+              90,
+              40
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "365cf1ad-bbe3-4e08-81b8-0b6dbd5d3ec0",
+        "name": "Goals Achieved",
+        "type": "radial-bar",
+        "categories": [
+          "Sales",
+          "NPS",
+          "Retention",
+          "On-time delivery"
+        ],
+        "slices": [
+          {
+            "value": 82,
+            "color": "#ffa726"
+          },
+          {
+            "value": 68,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 91,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 74,
+            "color": "#ef5350"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              82,
+              68,
+              91,
+              74
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "9c88c3df-4a74-46bf-9f4a-15eebc0411ac",
+        "name": "Sales by Category",
+        "type": "polar-area",
+        "categories": [
+          "Electronics",
+          "Fashion",
+          "Home",
+          "Sports",
+          "Books",
+          "Beauty"
+        ],
+        "slices": [
+          {
+            "value": 340,
+            "color": "#ffa726"
+          },
+          {
+            "value": 280,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 190,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 120,
+            "color": "#ef5350"
+          },
+          {
+            "value": 75,
+            "color": "#ab47bc"
+          },
+          {
+            "value": 150,
+            "color": "#26c6da"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              340,
+              280,
+              190,
+              120,
+              75,
+              150
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "7090cfea-c434-4548-a4ab-238451ee7e89",
+        "name": "Inventory",
+        "type": "treemap",
+        "categories": [
+          "Laptops",
+          "Phones",
+          "Headphones",
+          "T-shirts",
+          "Sneakers",
+          "Books",
+          "Coffee makers"
+        ],
+        "slices": [
+          {
+            "value": 120,
+            "color": "#ffa726"
+          },
+          {
+            "value": 340,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 520,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 900,
+            "color": "#ef5350"
+          },
+          {
+            "value": 310,
+            "color": "#ab47bc"
+          },
+          {
+            "value": 640,
+            "color": "#26c6da"
+          },
+          {
+            "value": 95,
+            "color": "#ffca28"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              120,
+              340,
+              520,
+              900,
+              310,
+              640,
+              95
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "d346a51e-fbfe-41f0-83da-2165700eeeba",
+        "name": "Customer Ratings",
+        "type": "radar",
+        "categories": [
+          "Service",
+          "Delivery",
+          "Quality",
+          "Price",
+          "Packaging",
+          "Support"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Our store",
+            "data": [
+              8.5,
+              7.2,
+              9.0,
+              6.8,
+              7.9,
+              8.1
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Competitor",
+            "data": [
+              7.0,
+              8.1,
+              7.5,
+              8.4,
+              7.2,
+              6.9
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      },
+      {
+        "id": "29aa9968-c9cb-43e1-b5b3-69b66aec032b",
+        "name": "Orders by Time of Day",
+        "type": "heatmap",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Morning",
+            "data": [
+              12,
+              15,
+              14,
+              18,
+              22,
+              30,
+              25
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Afternoon",
+            "data": [
+              28,
+              31,
+              29,
+              35,
+              40,
+              52,
+              44
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Evening",
+            "data": [
+              45,
+              48,
+              50,
+              55,
+              70,
+              85,
+              78
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Night",
+            "data": [
+              3,
+              2,
+              4,
+              3,
+              8,
+              14,
+              11
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "020a6bab-b9a1-4d05-a26a-3a455e69d134",
+        "name": "Draft",
+        "type": "bar",
+        "categories": [],
+        "slices": [],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [],
+            "color": "#ffa726"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "1e8168ae-f7d2-4982-abc5-390907b84583",
+    "name": "Fitness Tracker",
+    "graphs": [
+      {
+        "id": "5a753acf-9fc5-4c38-84bb-e49cdc1580be",
+        "name": "Weekly Workouts (min)",
+        "type": "bar",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Cardio",
+            "data": [
+              30,
+              0,
+              45,
+              20,
+              40,
+              60,
+              0
+            ],
+            "color": "#ef5350"
+          },
+          {
+            "name": "Strength",
+            "data": [
+              0,
+              50,
+              0,
+              45,
+              0,
+              40,
+              30
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Stretching",
+            "data": [
+              10,
+              10,
+              10,
+              10,
+              10,
+              20,
+              20
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "a39ac32d-33d9-4be7-9216-6217886bb41c",
+        "name": "Body Weight (kg)",
+        "type": "line",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Weight",
+            "data": [
+              84.2,
+              83.5,
+              82.8,
+              82.1,
+              81.6,
+              80.9
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Goal",
+            "data": [
+              83,
+              82,
+              81,
+              80,
+              79,
+              78
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "da7bb074-8e59-4c62-97f5-34a08f00322a",
+        "name": "Running Distance (km)",
+        "type": "area",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "2025",
+            "data": [
+              40,
+              35,
+              48,
+              52,
+              60,
+              55,
+              58,
+              62,
+              50,
+              45,
+              38,
+              42
+            ],
+            "color": "#ab47bc"
+          },
+          {
+            "name": "2026",
+            "data": [
+              44,
+              41,
+              55,
+              58,
+              66,
+              64,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "color": "#26a69a"
+          }
+        ]
+      },
+      {
+        "id": "23997d7d-fe6d-46a5-b72b-51ee7fcb12c7",
+        "name": "Calories by Meal",
+        "type": "pie",
+        "categories": [
+          "Breakfast",
+          "Lunch",
+          "Dinner",
+          "Snacks"
+        ],
+        "slices": [
+          {
+            "value": 520,
+            "color": "#ffa726"
+          },
+          {
+            "value": 820,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 700,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 260,
+            "color": "#ef5350"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              520,
+              820,
+              700,
+              260
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "d96cca9c-e5ab-40bc-ae0d-8f5680e5990f",
+        "name": "Sleep Quality",
+        "type": "radial-bar",
+        "categories": [
+          "Deep",
+          "REM",
+          "Light",
+          "Consistency"
+        ],
+        "slices": [
+          {
+            "value": 22,
+            "color": "#ffa726"
+          },
+          {
+            "value": 25,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 60,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 78,
+            "color": "#ef5350"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              22,
+              25,
+              60,
+              78
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "0e51b743-c01d-4baa-a532-34ff4736f3db",
+        "name": "Fitness Funnel",
+        "type": "funnel",
+        "categories": [
+          "Signed up",
+          "Showed up week 1",
+          "Week 4",
+          "Week 12",
+          "Reached goal"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Members",
+            "data": [
+              500,
+              380,
+              240,
+              130,
+              60
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "06c32cf7-61b3-4578-9fdf-ba9680abc836",
+        "name": "Muscle Balance",
+        "type": "radar",
+        "categories": [
+          "Chest",
+          "Back",
+          "Legs",
+          "Shoulders",
+          "Arms",
+          "Core"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Current",
+            "data": [
+              7,
+              6,
+              8,
+              5,
+              6,
+              7
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Target",
+            "data": [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "945b546e-08ad-454c-b149-c7fcd3df127a",
+    "name": "Personal Budget",
+    "graphs": [
+      {
+        "id": "a029db5e-36fc-442a-b62c-32b8bf31317e",
+        "name": "Monthly Spending",
+        "type": "donut",
+        "categories": [
+          "Rent",
+          "Food",
+          "Transport",
+          "Leisure",
+          "Health",
+          "Savings"
+        ],
+        "slices": [
+          {
+            "value": 1400,
+            "color": "#ffa726"
+          },
+          {
+            "value": 650,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 220,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 300,
+            "color": "#ef5350"
+          },
+          {
+            "value": 180,
+            "color": "#ab47bc"
+          },
+          {
+            "value": 500,
+            "color": "#26c6da"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              1400,
+              650,
+              220,
+              300,
+              180,
+              500
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "a435cecb-99ff-4bff-8bff-ef875452ca31",
+        "name": "Income vs Expenses",
+        "type": "bar",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Income",
+            "data": [
+              3200,
+              3200,
+              3400,
+              3200,
+              3200,
+              3600,
+              3200,
+              3200,
+              3200,
+              3300,
+              3200,
+              4800
+            ],
+            "color": "#66bb6a"
+          },
+          {
+            "name": "Expenses",
+            "data": [
+              2800,
+              2950,
+              3100,
+              2700,
+              3050,
+              3300,
+              2900,
+              3500,
+              2800,
+              3000,
+              2850,
+              3900
+            ],
+            "color": "#ef5350"
+          }
+        ]
+      },
+      {
+        "id": "da211589-8dcd-40f2-8261-ad3ebe9733b8",
+        "name": "Savings Growth",
+        "type": "area",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Savings",
+            "data": [
+              400,
+              800,
+              1100,
+              1600,
+              1900,
+              2400,
+              2700,
+              2900,
+              3400,
+              3700,
+              4200,
+              4900
+            ],
+            "color": "#26a69a"
+          }
+        ]
+      },
+      {
+        "id": "fafded16-d38b-4331-b959-bdd5573d042b",
+        "name": "Budget Treemap",
+        "type": "treemap",
+        "categories": [
+          "Housing",
+          "Groceries",
+          "Dining out",
+          "Gas",
+          "Subscriptions",
+          "Insurance",
+          "Gifts",
+          "Travel"
+        ],
+        "slices": [
+          {
+            "value": 1400,
+            "color": "#ffa726"
+          },
+          {
+            "value": 450,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 200,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 120,
+            "color": "#ef5350"
+          },
+          {
+            "value": 60,
+            "color": "#ab47bc"
+          },
+          {
+            "value": 150,
+            "color": "#26c6da"
+          },
+          {
+            "value": 90,
+            "color": "#ffca28"
+          },
+          {
+            "value": 320,
+            "color": "#8d6e63"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              1400,
+              450,
+              200,
+              120,
+              60,
+              150,
+              90,
+              320
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "ff466913-51f1-4544-9ad0-34acd62d6740",
+        "name": "Savings Goal Funnel",
+        "type": "funnel",
+        "categories": [
+          "Dream trip",
+          "Emergency fund",
+          "New laptop",
+          "Car repair"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Amount ($)",
+            "data": [
+              4000,
+              3000,
+              1500,
+              800
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "3de5e8fe-a96a-4789-829a-3d25bd82af30",
+        "name": "Category Pyramid",
+        "type": "pyramid",
+        "categories": [
+          "Needs",
+          "Wants",
+          "Savings",
+          "Debt"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Share (%)",
+            "data": [
+              50,
+              30,
+              15,
+              5
+            ],
+            "color": "#ab47bc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "2b9270ec-a52a-4bfd-8ca5-3af3447fd344",
+    "name": "Movie Night Ratings",
+    "graphs": [
+      {
+        "id": "2bbf33e9-0e30-42d6-927e-d312fffbf0e3",
+        "name": "Genre Scores",
+        "type": "radar",
+        "categories": [
+          "Action",
+          "Comedy",
+          "Drama",
+          "Horror",
+          "Sci-Fi",
+          "Animation"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Alex",
+            "data": [
+              8,
+              9,
+              6,
+              3,
+              9,
+              7
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Sam",
+            "data": [
+              6,
+              8,
+              9,
+              7,
+              5,
+              8
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Jordan",
+            "data": [
+              9,
+              6,
+              7,
+              8,
+              8,
+              4
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "559ad3fa-e6b3-4dd3-9dec-78f6ba7babff",
+        "name": "Movies Watched by Genre",
+        "type": "pie",
+        "categories": [
+          "Action",
+          "Comedy",
+          "Drama",
+          "Horror",
+          "Sci-Fi",
+          "Animation"
+        ],
+        "slices": [
+          {
+            "value": 14,
+            "color": "#ffa726"
+          },
+          {
+            "value": 18,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 11,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 6,
+            "color": "#ef5350"
+          },
+          {
+            "value": 9,
+            "color": "#ab47bc"
+          },
+          {
+            "value": 7,
+            "color": "#26c6da"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              14,
+              18,
+              11,
+              6,
+              9,
+              7
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "d2df304e-62aa-40fa-88ae-88427d45f3c6",
+        "name": "Rating by Decade",
+        "type": "bar",
+        "categories": [
+          "1980s",
+          "1990s",
+          "2000s",
+          "2010s",
+          "2020s"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Avg rating",
+            "data": [
+              7.1,
+              7.6,
+              7.3,
+              7.8,
+              7.4
+            ],
+            "color": "#ffca28"
+          }
+        ]
+      },
+      {
+        "id": "b6d6766c-9738-4293-b876-5bc7e38f3d92",
+        "name": "Watch Time (hours)",
+        "type": "bar-stacked",
+        "categories": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Movies",
+            "data": [
+              12,
+              10,
+              14,
+              9,
+              16,
+              13
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Series",
+            "data": [
+              20,
+              24,
+              18,
+              26,
+              22,
+              28
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Documentaries",
+            "data": [
+              3,
+              2,
+              5,
+              4,
+              2,
+              6
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "e1f6acbd-9d6f-4e58-9683-36f0e70fb5df",
+        "name": "Weekday Activity",
+        "type": "heatmap",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Movies",
+            "data": [
+              0,
+              1,
+              0,
+              1,
+              3,
+              4,
+              2
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Series",
+            "data": [
+              2,
+              3,
+              2,
+              3,
+              4,
+              5,
+              4
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Shorts",
+            "data": [
+              1,
+              0,
+              1,
+              0,
+              2,
+              1,
+              1
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "8b8b5301-ebdf-4774-8bd2-9cda075cb0bb",
+        "name": "Streaming Services",
+        "type": "polar-area",
+        "categories": [
+          "Netflix",
+          "Prime",
+          "Disney+",
+          "Max",
+          "Apple TV+"
+        ],
+        "slices": [
+          {
+            "value": 45,
+            "color": "#ffa726"
+          },
+          {
+            "value": 25,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 15,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 10,
+            "color": "#ef5350"
+          },
+          {
+            "value": 5,
+            "color": "#ab47bc"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              45,
+              25,
+              15,
+              10,
+              5
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "8e9e432c-fcd3-450a-97d9-28c41f7ef5fd",
+    "name": "Web App Analytics",
+    "graphs": [
+      {
+        "id": "83c9cb11-60b8-488a-a932-28ede0e6c787",
+        "name": "Daily Active Users",
+        "type": "line",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Web",
+            "data": [
+              1200,
+              1350,
+              1400,
+              1380,
+              1250,
+              800,
+              720
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Mobile",
+            "data": [
+              2100,
+              2250,
+              2300,
+              2350,
+              2500,
+              2900,
+              2700
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Tablet",
+            "data": [
+              300,
+              320,
+              310,
+              330,
+              340,
+              420,
+              400
+            ],
+            "color": "#66bb6a"
+          }
+        ]
+      },
+      {
+        "id": "938bf85e-f7f9-4e7f-8d0a-b529b619315d",
+        "name": "Signup Funnel",
+        "type": "funnel",
+        "categories": [
+          "Landing page",
+          "Started signup",
+          "Verified email",
+          "Created project",
+          "Invited teammate"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Users",
+            "data": [
+              20000,
+              7400,
+              5100,
+              3200,
+              1100
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Last month",
+            "data": [
+              17000,
+              6100,
+              4300,
+              2600,
+              820
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      },
+      {
+        "id": "99111fa5-7e73-43f8-bcad-52e34bb2ba04",
+        "name": "Browser Usage",
+        "type": "pyramid",
+        "categories": [
+          "Chrome",
+          "Safari",
+          "Firefox",
+          "Edge",
+          "Other"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Sessions",
+            "data": [
+              5800,
+              2900,
+              900,
+              700,
+              200
+            ],
+            "color": "#26c6da"
+          }
+        ]
+      },
+      {
+        "id": "2edfc54f-537b-46d7-97ef-f82cd0e3768d",
+        "name": "Error Types",
+        "type": "donut",
+        "categories": [
+          "4xx",
+          "5xx",
+          "Timeout",
+          "Validation",
+          "Auth"
+        ],
+        "slices": [
+          {
+            "value": 320,
+            "color": "#ffa726"
+          },
+          {
+            "value": 45,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 90,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 210,
+            "color": "#ef5350"
+          },
+          {
+            "value": 130,
+            "color": "#ab47bc"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              320,
+              45,
+              90,
+              210,
+              130
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "31184ed8-6bdb-4689-99d4-ecec5301347c",
+        "name": "Response Time (ms)",
+        "type": "area",
+        "categories": [
+          "00h",
+          "04h",
+          "08h",
+          "12h",
+          "16h",
+          "20h"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "p50",
+            "data": [
+              80,
+              75,
+              110,
+              160,
+              150,
+              120
+            ],
+            "color": "#26a69a"
+          },
+          {
+            "name": "p95",
+            "data": [
+              210,
+              190,
+              320,
+              480,
+              450,
+              300
+            ],
+            "color": "#ef5350"
+          }
+        ]
+      },
+      {
+        "id": "3904a574-c109-43ca-88e2-c451d605d773",
+        "name": "Feature Adoption",
+        "type": "bar-horizontal",
+        "categories": [
+          "Dashboards",
+          "Exports",
+          "Imports",
+          "Sharing",
+          "API",
+          "Themes"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Free",
+            "data": [
+              900,
+              300,
+              420,
+              150,
+              40,
+              610
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Pro",
+            "data": [
+              1400,
+              980,
+              850,
+              720,
+              540,
+              500
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      },
+      {
+        "id": "8700ccda-0a1b-47c1-b4fe-55771e075948",
+        "name": "Server Load",
+        "type": "radial-bar",
+        "categories": [
+          "CPU",
+          "Memory",
+          "Disk",
+          "Network"
+        ],
+        "slices": [
+          {
+            "value": 64,
+            "color": "#ffa726"
+          },
+          {
+            "value": 72,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 41,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 38,
+            "color": "#ef5350"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              64,
+              72,
+              41,
+              38
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "ac26bcda-b226-4070-885d-228ba97f90c3",
+        "name": "Releases per Quarter",
+        "type": "bar-stacked-100",
+        "categories": [
+          "Q1",
+          "Q2",
+          "Q3",
+          "Q4"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Features",
+            "data": [
+              12,
+              9,
+              14,
+              11
+            ],
+            "color": "#42a5f5"
+          },
+          {
+            "name": "Fixes",
+            "data": [
+              30,
+              26,
+              22,
+              28
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Chores",
+            "data": [
+              8,
+              10,
+              7,
+              9
+            ],
+            "color": "#8d6e63"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fb742aa4-dea7-45b0-b69e-3a5eca416ca3",
+    "name": "Student Grades",
+    "graphs": [
+      {
+        "id": "7b2454c7-d396-42f4-b922-1e0c20a1963c",
+        "name": "Grades by Subject",
+        "type": "bar",
+        "categories": [
+          "Math",
+          "Physics",
+          "Chemistry",
+          "History",
+          "English",
+          "Art"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Midterm",
+            "data": [
+              7.5,
+              6.8,
+              8.0,
+              8.5,
+              9.0,
+              9.5
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Final",
+            "data": [
+              8.2,
+              7.4,
+              7.9,
+              8.8,
+              9.2,
+              9.4
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      },
+      {
+        "id": "35c42397-4e99-402c-b339-e863f9d5fcff",
+        "name": "Study Hours per Week",
+        "type": "line",
+        "categories": [
+          "Week 1",
+          "Week 2",
+          "Week 3",
+          "Week 4",
+          "Week 5",
+          "Week 6",
+          "Week 7",
+          "Week 8"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Hours",
+            "data": [
+              10,
+              12,
+              9,
+              14,
+              18,
+              20,
+              16,
+              22
+            ],
+            "color": "#ab47bc"
+          }
+        ]
+      },
+      {
+        "id": "f70e26bf-486e-40ec-96ef-7bcc69ac2378",
+        "name": "Time Distribution",
+        "type": "pie",
+        "categories": [
+          "Classes",
+          "Study",
+          "Sleep",
+          "Social",
+          "Hobbies"
+        ],
+        "slices": [
+          {
+            "value": 30,
+            "color": "#ffa726"
+          },
+          {
+            "value": 20,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 56,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 22,
+            "color": "#ef5350"
+          },
+          {
+            "value": 12,
+            "color": "#ab47bc"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              30,
+              20,
+              56,
+              22,
+              12
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "e27ca602-2b89-4ee7-882e-60482d79776e",
+        "name": "Skill Assessment",
+        "type": "radar",
+        "categories": [
+          "Writing",
+          "Math",
+          "Research",
+          "Presentation",
+          "Teamwork",
+          "Coding"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Self",
+            "data": [
+              7,
+              8,
+              6,
+              5,
+              8,
+              9
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Teacher",
+            "data": [
+              8,
+              7,
+              7,
+              6,
+              9,
+              8
+            ],
+            "color": "#42a5f5"
+          }
+        ]
+      },
+      {
+        "id": "09799360-27bc-4dd5-853e-fa0beb5d8ec0",
+        "name": "Attendance Heatmap",
+        "type": "heatmap",
+        "categories": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "slices": [],
+        "series": [
+          {
+            "name": "Week 1",
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Week 2",
+            "data": [
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Week 3",
+            "data": [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "color": "#ffa726"
+          },
+          {
+            "name": "Week 4",
+            "data": [
+              1,
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      },
+      {
+        "id": "a7dc10a6-71a3-4dd2-8aef-14af53a649f3",
+        "name": "Credits by Area",
+        "type": "treemap",
+        "categories": [
+          "Sciences",
+          "Humanities",
+          "Languages",
+          "Arts",
+          "Electives"
+        ],
+        "slices": [
+          {
+            "value": 24,
+            "color": "#ffa726"
+          },
+          {
+            "value": 18,
+            "color": "#42a5f5"
+          },
+          {
+            "value": 12,
+            "color": "#66bb6a"
+          },
+          {
+            "value": 6,
+            "color": "#ef5350"
+          },
+          {
+            "value": 10,
+            "color": "#ab47bc"
+          }
+        ],
+        "series": [
+          {
+            "name": "Series 1",
+            "data": [
+              24,
+              18,
+              12,
+              6,
+              10
+            ],
+            "color": "#ffa726"
+          }
+        ]
+      }
+    ]
+  }
+]

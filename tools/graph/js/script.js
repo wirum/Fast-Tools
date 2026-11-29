@@ -36,7 +36,7 @@ const nonCrashClose = document.querySelector(".noncrash-close");
 const nonCrashRetry = document.querySelector(".noncrash-retry");
 
 const chartTypeSelect = document.querySelector(".chart-type-select");
-const allowedChartTypes = ["bar", "line", "area", "pie", "donut", "bar-stacked", "bar-horizontal", "bar-stacked-100", "radial-bar", "radar", "polar-area", "treemap", "heatmap"];
+const allowedChartTypes = ["bar", "line", "area", "pie", "donut", "bar-stacked", "bar-horizontal", "bar-stacked-100", "radial-bar", "radar", "polar-area", "treemap", "heatmap", "pyramid", "funnel"];
 
 const seriesSelect = document.querySelector(".series-select");
 const colorSelector = document.querySelector(".color-selector");
@@ -422,7 +422,16 @@ function renderSeriesSelect() {
 
     if (!selectedGraph) return;
 
-    if (["pie", "donut", "radial-bar", "polar-area", "treemap"].includes(selectedGraph.type)) {
+    const isSingleSeriesChart = ["pie", "donut", "radial-bar", "polar-area", "treemap", "pyramid", "funnel"].includes(selectedGraph.type)
+
+    const isFunnelOrPyramid = ["funnel", "pyramid"].includes(selectedGraph.type);
+    seriesSelector.hidden = isSingleSeriesChart && !isFunnelOrPyramid;
+    seriesSelect.hidden = isFunnelOrPyramid
+
+    if (isSingleSeriesChart) {
+        seriesSelect.innerHTML = "";
+        selectedSeriesIndex = 0;
+        colorSelector.value = selectedGraph.series[0]?.color || "#ffa726";
         return;
     }
 
@@ -706,46 +715,123 @@ if (
     );
 }
 
+function mergeOptions(base, extra) {
+    const result = { ...base };
+
+    for (const key in extra) {
+        const value = extra[key];
+        const isPlainObject = value && typeof value === "object" && !Array.isArray(value);
+
+        result[key] = isPlainObject && base[key] && typeof base[key] === "object" && !Array.isArray(base[key])
+            ? mergeOptions(base[key], value)
+            : value;
+    }
+
+    return result;
+}
+
+// valores neutros: todo gráfico começa daqui, então nada vaza do anterior
+function getBaseChartOptions() {
+    return {
+        chart: { stacked: false, stackType: "normal" },
+        stroke: { show: false, width: 0, colors: ["transparent"] },
+        plotOptions: {
+            bar: { horizontal: false, isFunnel: false, distributed: false, barHeight: "70%" },
+            radialBar: { track: { show: false, background: "#2a3142", opacity: 1, strokeWidth: "100%" } },
+            treemap: { distributed: false }
+        },
+        dataLabels: { enabled: false, formatter: (val) => val },
+        legend: { show: true },
+        labels: [],
+        xaxis: { categories: [] }
+    };
+}
+
+function renderChart(options) {
+    chart.updateOptions(mergeOptions(getBaseChartOptions(), options), true);
+}
+
 function updateChart() {
     const selectedDataset = getSelectedDataset();
-
-    const selectedGraph = selectedDataset?.graphs.find(graph => graph.id === selectedGraphId); //o ? ali faz sacessar somente se tiver algo, pra nao dar null
+    const selectedGraph = selectedDataset?.graphs.find(graph => graph.id === selectedGraphId);
 
     if (!selectedDataset || !selectedGraph) {
         clearChart();
         return;
     }
 
-    if (selectedGraph.type === "treemap") {
+    const type = selectedGraph.type;
 
-        chart.updateOptions({
-            chart: {
-                type: "treemap"
-            },
+    if (["funnel", "pyramid"].includes(type)) {
+        const selectedSeries = selectedGraph.series[0];
+
+        if (!selectedSeries) {
+            clearChart();
+            return;
+        }
+
+        const points = selectedGraph.categories.map((category, index) => ({
+            x: category,
+            y: selectedSeries.data[index]
+        }));
+
+        points.sort((a, b) => type === "funnel" ? b.y - a.y : a.y - b.y);
+
+        const barColors = points.map(() => selectedSeries.color || "#ffa726");
+
+        renderChart({
+            chart: { type: "bar" },
             plotOptions: {
-                treemap: {
-                    distributed: true
-                }
+                bar: { horizontal: true, distributed: true, barHeight: "80%", isFunnel: true }
             },
-            stroke: {
-                width: 0
+            dataLabels: {
+                enabled: true,
+                formatter: (val, opt) => points[opt.dataPointIndex].x + ": " + points[opt.dataPointIndex].y
             },
+            legend: { show: false },
+            colors: barColors,
+            fill: { colors: barColors },
+            xaxis: { categories: points.map(p => p.x) },
+            series: [{
+                name: selectedSeries.name,
+                data: points.map(p => ({
+                    x: p.x,
+                    y: p.y,
+                    fillColor: selectedSeries.color || "#ffa726"
+                }))
+            }]
+        });
+
+        return;
+    }
+
+    if (type === "treemap") {
+        const sliceColors = selectedGraph.slices.map(slice => slice.color);
+
+        renderChart({
+            chart: { type: "treemap" },
+            plotOptions: { treemap: { distributed: true } },
+            dataLabels: { enabled: true },
+            colors: sliceColors,
+            fill: { colors: sliceColors },
             series: [{
                 data: selectedGraph.categories.map((category, index) => ({
                     x: category,
                     y: selectedGraph.slices[index]?.value || 0
                 }))
-            }],
-            colors: selectedGraph.slices.map(slice => slice.color)
-        })
+            }]
+        });
+
         return;
     }
 
-    if (selectedGraph.type === "heatmap") {
-        chart.updateOptions({
-            chart: {
-                type: "heatmap"
-            },
+    if (type === "heatmap") {
+        renderChart({
+            chart: { type: "heatmap" },
+            stroke: { show: true, width: 2, colors: ["#131721"] },
+            dataLabels: { enabled: true },
+            colors: ["#ffa726"],
+            fill: { colors: ["#ffa726"] },
             series: selectedGraph.series.map(series => ({
                 name: series.name,
                 data: selectedGraph.categories.map((category, index) => ({
@@ -753,60 +839,68 @@ function updateChart() {
                     y: series.data[index]
                 }))
             }))
-        })
+        });
 
         return;
     }
 
-    if (["pie", "donut", "polar-area"].includes(selectedGraph.type)) {
-        chart.updateOptions({
-            chart: {
-                type: selectedGraph.type === "polar-area" ? "polarArea" : selectedGraph.type
+    if (["pie", "donut", "polar-area"].includes(type)) {
+        const sliceColors = selectedGraph.slices.map(slice => slice.color);
+        const hasBorder = ["pie", "donut"].includes(type);
+
+        renderChart({
+            chart: { type: type === "polar-area" ? "polarArea" : type },
+            stroke: {
+                show: hasBorder,
+                width: hasBorder ? 3 : 0,
+                colors: sliceColors
             },
+            dataLabels: { enabled: true, formatter: (val) => val.toFixed(1) + "%" },
             labels: selectedGraph.categories,
-            colors: selectedGraph.slices.map(slice => slice.color),
+            colors: sliceColors,
+            fill: { colors: sliceColors },
             series: selectedGraph.slices.map(slice => slice.value)
         });
 
         return;
     }
 
-    if (selectedGraph.type === "radial-bar") {
-        chart.updateOptions({
-            chart: {
-                type: "radialBar"
-            },
+    if (type === "radial-bar") {
+        const sliceColors = selectedGraph.slices.map(slice => slice.color);
+
+        renderChart({
+            chart: { type: "radialBar" },
+            plotOptions: { radialBar: { track: { show: true } } },
             labels: selectedGraph.categories,
-            colors: selectedGraph.slices.map(slice => slice.color),
+            colors: sliceColors,
+            fill: { colors: sliceColors },
             series: selectedGraph.slices.map(slice => slice.value)
         });
 
         return;
     }
 
-    chart.updateOptions({
+    // bar, line, area, radar, bar-stacked, bar-horizontal, bar-stacked-100
+    const seriesColors = selectedGraph.series.map(series => series.color || "#ffa726");
+    const isBarType = ["bar", "bar-stacked", "bar-horizontal", "bar-stacked-100"].includes(type);
+
+    renderChart({
         chart: {
-            type: ["bar-stacked", "bar-horizontal", "bar-stacked-100"].includes(selectedGraph.type) ? "bar" : selectedGraph.type,
-            stacked: ["bar-stacked", "bar-stacked-100"].includes(selectedGraph.type),
-            stackType: selectedGraph.type === "bar-stacked-100" ? "100%" : "normal"
+            type: ["bar-stacked", "bar-horizontal", "bar-stacked-100"].includes(type) ? "bar" : type,
+            stacked: ["bar-stacked", "bar-stacked-100"].includes(type),
+            stackType: type === "bar-stacked-100" ? "100%" : "normal"
         },
         stroke: {
-            width: 3
+            show: !isBarType,
+            width: isBarType ? 0 : 3,
+            colors: seriesColors
         },
         plotOptions: {
-            bar: {
-                horizontal: selectedGraph.type === "bar-horizontal",
-            },
-            radialBar: {
-                track: {
-                    show: false
-                }
-            }
+            bar: { horizontal: type === "bar-horizontal" }
         },
-        xaxis: {
-            categories: selectedGraph.categories
-        },
-        colors: selectedGraph.series.map(series => series.color || "#ffa726"),
+        xaxis: { categories: selectedGraph.categories },
+        colors: seriesColors,
+        fill: { colors: seriesColors },
         series: selectedGraph.series
     });
 }
@@ -1326,8 +1420,14 @@ function renderCategories() {
     renderSeriesSelect();
 
     const isSliceChart = ["pie", "donut", "radial-bar", "polar-area", "treemap"].includes(selectedGraph.type);
+    const isSingleSeriesChart = ["funnel", "pyramid"].includes(selectedGraph.type);
+
+    // indice da serie usada (funnel/pyramid usam a primeira)
+    const activeSeriesIndex = isSingleSeriesChart ? 0 : selectedSeriesIndex;
 
     seriesSelector.hidden = isSliceChart;
+    seriesSelect.hidden = isSingleSeriesChart;
+    editSeriesButton.hidden = isSingleSeriesChart;
 
     selectedGraph.categories.forEach((category, categoryIndex) => {
         const item = createElement("div", "category-item");
@@ -1338,7 +1438,7 @@ function renderCategories() {
         const edit = document.createElement("button");
 
         edit.addEventListener("click", (event) => {
-            event.stopPropagation(); //previne o caos
+            event.stopPropagation();
 
             editingCategoryIndex = categoryIndex;
             categoryNameInput.value = category;
@@ -1349,8 +1449,6 @@ function renderCategories() {
         edit.classList.add("btn-flat");
         edit.setAttribute("aria-label", `Edit category ${category}`);
         edit.innerHTML = '<i class="material-symbols-outlined" aria-hidden="true">edit</i>';
-
-
 
         const color = document.createElement("input");
         color.type = "color";
@@ -1377,7 +1475,7 @@ function renderCategories() {
             value.min = "0";
         }
 
-        const selectedSeries = selectedGraph.series[selectedSeriesIndex];
+        const selectedSeries = selectedGraph.series[activeSeriesIndex];
 
         if (isSliceChart) {
             value.setAttribute("aria-label", `Value for ${category}`);
@@ -1401,7 +1499,6 @@ function renderCategories() {
             if (value.value.trim() === "") return;
 
             if (isSliceChart) {
-
                 if (Number(value.value) < 0) {
                     value.setCustomValidity("Negative values are not allowed.");
                     value.reportValidity();
@@ -1411,16 +1508,13 @@ function renderCategories() {
 
                 value.setCustomValidity("");
                 selectedGraph.slices[categoryIndex].value = Number(value.value);
-
             } else {
-                const selectedSeries = selectedGraph.series[selectedSeriesIndex];
-
                 if (!selectedSeries) return;
 
                 selectedSeries.data[categoryIndex] = Number(value.value);
             }
             updateChart();
-        })
+        });
 
         value.addEventListener("change", () => {
             if (value.value.trim() === "") {
@@ -1429,13 +1523,13 @@ function renderCategories() {
                 if (isSliceChart) {
                     previousValue = selectedGraph.slices[categoryIndex].value;
                 } else {
-                    previousValue = selectedGraph.series[selectedSeriesIndex].data[categoryIndex];
+                    previousValue = selectedGraph.series[activeSeriesIndex].data[categoryIndex];
                 }
 
                 value.value = previousValue;
             }
             saveDatasets();
-        })
+        });
 
         const remove = document.createElement("button");
         remove.classList.add("btn-flat");
@@ -1467,7 +1561,7 @@ function renderCategories() {
             item.append(name, edit, value, remove);
         }
         categoryList.appendChild(item);
-    })
+    });
 }
 
 // alternando entre dataset e charts
@@ -1580,7 +1674,9 @@ colorSelector.addEventListener("input", () => {
 
     if (!selectedGraph) return;
 
-    selectedGraph.series[selectedSeriesIndex].color = colorSelector.value;
+    const seriesIndex = ["funnel", "pyramid"].includes(selectedGraph.type) ? 0 : selectedSeriesIndex;
+
+    selectedGraph.series[seriesIndex].color = colorSelector.value;
 
     saveDatasets();
     updateChart();

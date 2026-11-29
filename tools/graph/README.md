@@ -96,7 +96,7 @@ Pie and Donut charts use individual slices instead of regular data series.
 
 ### Chart types
 
-Graph currently supports **12 chart types**:
+Graph currently supports **15 chart types**:
 
 - **Bar:** Standard vertical bar chart.
 - **Horizontal Bar:** Bar chart with horizontal bars.
@@ -110,6 +110,8 @@ Graph currently supports **12 chart types**:
 - **Polar Area:** Displays values as sectors with varying radii.
 - **Treemap:** Displays hierarchical proportions using nested rectangles.
 - **Heatmap:** Uses color intensity to represent values across categories and series.
+- **Funnel:** Displays values as progressively narrowing horizontal bars, commonly used to represent stages in a process.
+- **Pyramid:** Displays values as progressively arranged horizontal sections, forming a pyramid shape.
 
 You can switch between chart types without losing the graph's existing data.
 
