@@ -46,6 +46,12 @@ A simple tool that checks whether a number is odd or even, with a clean and stra
 
 A time utility featuring a live local clock, stopwatch with lap tracking, countdown timer, and Pomodoro timer.
 
+### Current Graph
+
+A versatile chart creation tool featuring multiple visualization types, customizable datasets, independent chart configuration, and data import/export capabilities.
+
+![Graph screenshot](assets/Graph/Current1.png)
+
 ## License
 
 MIT License.
