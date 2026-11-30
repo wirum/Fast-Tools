@@ -25,8 +25,13 @@
 
     --accent: #81d1ff;
 
-    --accent-error: #ffa726;
-    --bg-error: #EA580C;
+    --accent-error: #FFB4AB;
+    --bg-error: #B3261E;
+
+    --osod-danger: #5C0F0F;
+    --osod-danger-hover: #7A1414;
+    --osod-primary: #D9534F;
+    --osod-primary-hover: #E8706C;
 
     --border: #1B20308c;
 }
