@@ -53,7 +53,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": "k"
       },
       {
         "id": "63a37437-75d4-4bd2-bb34-7f35a110bbf0",
@@ -93,7 +95,9 @@
             ],
             "color": "#ef5350"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "41135008-9e30-435c-8bbe-9ffb7d28484f",
@@ -133,7 +137,9 @@
             ],
             "color": "#ff7043"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": "k"
       },
       {
         "id": "7e1f9d15-3076-4f37-b281-0d49ddd6d7f0",
@@ -170,7 +176,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "b256d0ad-154c-4da1-99bd-73643e4fb57d",
@@ -222,7 +230,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "c90ff0ed-db4c-4bf3-8c91-2a2a244ffecb",
@@ -266,7 +276,9 @@
             ],
             "color": "#8d6e63"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "3ce08ad4-f36c-41ca-9b5d-a6980afc6de1",
@@ -314,7 +326,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "b9c80e7a-191f-44da-a833-95ffb9a6ca6c",
@@ -354,7 +368,9 @@
             ],
             "color": "#ffca28"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       }
     ]
   },
@@ -401,7 +417,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "%"
       },
       {
         "id": "28e44ab4-b2ca-440d-b82d-df4a021ee358",
@@ -448,7 +466,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "365cf1ad-bbe3-4e08-81b8-0b6dbd5d3ec0",
@@ -489,7 +509,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "%"
       },
       {
         "id": "9c88c3df-4a74-46bf-9f4a-15eebc0411ac",
@@ -542,7 +564,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": "k"
       },
       {
         "id": "7090cfea-c434-4548-a4ab-238451ee7e89",
@@ -601,7 +625,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "d346a51e-fbfe-41f0-83da-2165700eeeba",
@@ -641,7 +667,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "/10"
       },
       {
         "id": "29aa9968-c9cb-43e1-b5b3-69b66aec032b",
@@ -710,7 +738,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "020a6bab-b9a1-4d05-a26a-3a455e69d134",
@@ -724,7 +754,9 @@
             "data": [],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       }
     ]
   },
@@ -786,7 +818,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "min"
       },
       {
         "id": "a39ac32d-33d9-4be7-9216-6217886bb41c",
@@ -826,7 +860,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "kg"
       },
       {
         "id": "da7bb074-8e59-4c62-97f5-34a08f00322a",
@@ -884,7 +920,9 @@
             ],
             "color": "#26a69a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "km"
       },
       {
         "id": "23997d7d-fe6d-46a5-b72b-51ee7fcb12c7",
@@ -925,7 +963,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "kcal"
       },
       {
         "id": "d96cca9c-e5ab-40bc-ae0d-8f5680e5990f",
@@ -966,7 +1006,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "%"
       },
       {
         "id": "0e51b743-c01d-4baa-a532-34ff4736f3db",
@@ -992,7 +1034,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "06c32cf7-61b3-4578-9fdf-ba9680abc836",
@@ -1032,7 +1076,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "/10"
       }
     ]
   },
@@ -1091,7 +1137,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": ""
       },
       {
         "id": "a435cecb-99ff-4bff-8bff-ef875452ca31",
@@ -1149,7 +1197,9 @@
             ],
             "color": "#ef5350"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": ""
       },
       {
         "id": "da211589-8dcd-40f2-8261-ad3ebe9733b8",
@@ -1189,7 +1239,9 @@
             ],
             "color": "#26a69a"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": ""
       },
       {
         "id": "fafded16-d38b-4331-b959-bdd5573d042b",
@@ -1254,7 +1306,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": ""
       },
       {
         "id": "ff466913-51f1-4544-9ad0-34acd62d6740",
@@ -1278,7 +1332,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "$",
+        "suffix": ""
       },
       {
         "id": "3de5e8fe-a96a-4789-829a-3d25bd82af30",
@@ -1302,7 +1358,9 @@
             ],
             "color": "#ab47bc"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "%"
       }
     ]
   },
@@ -1360,7 +1418,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "/10"
       },
       {
         "id": "559ad3fa-e6b3-4dd3-9dec-78f6ba7babff",
@@ -1413,7 +1473,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "d2df304e-62aa-40fa-88ae-88427d45f3c6",
@@ -1439,7 +1501,9 @@
             ],
             "color": "#ffca28"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "/10"
       },
       {
         "id": "b6d6766c-9738-4293-b876-5bc7e38f3d92",
@@ -1491,7 +1555,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "h"
       },
       {
         "id": "e1f6acbd-9d6f-4e58-9683-36f0e70fb5df",
@@ -1547,7 +1613,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "8b8b5301-ebdf-4774-8bd2-9cda075cb0bb",
@@ -1594,7 +1662,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "%"
       }
     ]
   },
@@ -1656,7 +1726,9 @@
             ],
             "color": "#66bb6a"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "938bf85e-f7f9-4e7f-8d0a-b529b619315d",
@@ -1693,7 +1765,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "99111fa5-7e73-43f8-bcad-52e34bb2ba04",
@@ -1719,7 +1793,9 @@
             ],
             "color": "#26c6da"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "2edfc54f-537b-46d7-97ef-f82cd0e3768d",
@@ -1766,7 +1842,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "31184ed8-6bdb-4689-99d4-ecec5301347c",
@@ -1806,7 +1884,9 @@
             ],
             "color": "#ef5350"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "ms"
       },
       {
         "id": "3904a574-c109-43ca-88e2-c451d605d773",
@@ -1846,7 +1926,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "8700ccda-0a1b-47c1-b4fe-55771e075948",
@@ -1887,7 +1969,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "%"
       },
       {
         "id": "ac26bcda-b226-4070-885d-228ba97f90c3",
@@ -1931,7 +2015,9 @@
             ],
             "color": "#8d6e63"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       }
     ]
   },
@@ -1977,7 +2063,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "/10"
       },
       {
         "id": "35c42397-4e99-402c-b339-e863f9d5fcff",
@@ -2009,7 +2097,9 @@
             ],
             "color": "#ab47bc"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "h"
       },
       {
         "id": "f70e26bf-486e-40ec-96ef-7bcc69ac2378",
@@ -2056,7 +2146,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "h"
       },
       {
         "id": "e27ca602-2b89-4ee7-882e-60482d79776e",
@@ -2096,7 +2188,9 @@
             ],
             "color": "#42a5f5"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": "/10"
       },
       {
         "id": "09799360-27bc-4dd5-853e-fa0beb5d8ec0",
@@ -2165,7 +2259,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       },
       {
         "id": "a7dc10a6-71a3-4dd2-8aef-14af53a649f3",
@@ -2212,7 +2308,9 @@
             ],
             "color": "#ffa726"
           }
-        ]
+        ],
+        "prefix": "",
+        "suffix": ""
       }
     ]
   }

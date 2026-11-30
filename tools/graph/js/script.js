@@ -723,6 +723,14 @@ if (
     );
 }
 
+function roundValue(val) {
+    return typeof val === "number" && Number.isFinite(val) ? Math.round(val * 100) / 100 : val;
+}
+
+function formatValue(graph, val) {
+    return `${graph.prefix || ""}${roundValue(val)}${graph.suffix || ""}`;
+}
+
 function mergeOptions(base, extra) {
     const result = { ...base };
 
@@ -750,6 +758,8 @@ function getBaseChartOptions() {
         },
         dataLabels: { enabled: false, formatter: (val) => val },
         legend: { show: true },
+        tooltip: { y: { formatter: roundValue } },
+        yaxis: { labels: { formatter: roundValue } },
         labels: [],
         xaxis: { categories: [] }
     };
@@ -769,6 +779,7 @@ function updateChart() {
     }
 
     const type = selectedGraph.type;
+    const fmt = (val) => formatValue(selectedGraph, val);
 
     if (["funnel", "pyramid"].includes(type)) {
         const selectedSeries = selectedGraph.series[0];
@@ -794,8 +805,9 @@ function updateChart() {
             },
             dataLabels: {
                 enabled: true,
-                formatter: (val, opt) => points[opt.dataPointIndex].x + ": " + points[opt.dataPointIndex].y
+                formatter: (val, opt) => points[opt.dataPointIndex].x + ": " + fmt(points[opt.dataPointIndex].y)
             },
+            tooltip: { y: { formatter: fmt } },
             legend: { show: false },
             colors: barColors,
             fill: { colors: barColors },
@@ -819,7 +831,11 @@ function updateChart() {
         renderChart({
             chart: { type: "treemap" },
             plotOptions: { treemap: { distributed: true } },
-            dataLabels: { enabled: true },
+            dataLabels: {
+                enabled: true,
+                formatter: (text, op) => text + ": " + fmt(op.value)
+            },
+            tooltip: { y: { formatter: fmt } },
             colors: sliceColors,
             fill: { colors: sliceColors },
             series: [{
@@ -837,7 +853,8 @@ function updateChart() {
         renderChart({
             chart: { type: "heatmap" },
             stroke: { show: true, width: 2, colors: ["#131721"] },
-            dataLabels: { enabled: true },
+            dataLabels: { enabled: true, formatter: fmt },
+            tooltip: { y: { formatter: fmt } },
             colors: ["#ffa726"],
             fill: { colors: ["#ffa726"] },
             series: selectedGraph.series.map(series => ({
@@ -863,7 +880,11 @@ function updateChart() {
                 width: hasBorder ? 3 : 0,
                 colors: sliceColors
             },
-            dataLabels: { enabled: true, formatter: (val) => val.toFixed(1) + "%" },
+            dataLabels: {
+                enabled: true,
+                formatter: (val, opt) => fmt(opt.w.config.series[opt.seriesIndex])
+            },
+            tooltip: { y: { formatter: fmt } },
             labels: selectedGraph.categories,
             colors: sliceColors,
             fill: { colors: sliceColors },
@@ -878,7 +899,12 @@ function updateChart() {
 
         renderChart({
             chart: { type: "radialBar" },
-            plotOptions: { radialBar: { track: { show: true } } },
+            plotOptions: {
+                radialBar: {
+                    track: { show: true },
+                    dataLabels: { value: { formatter: fmt } }
+                }
+            },
             labels: selectedGraph.categories,
             colors: sliceColors,
             fill: { colors: sliceColors },
@@ -891,6 +917,7 @@ function updateChart() {
     // bar, line, area, radar, bar-stacked, bar-horizontal, bar-stacked-100
     const seriesColors = selectedGraph.series.map(series => series.color || "#ffa726");
     const isBarType = ["bar", "bar-stacked", "bar-horizontal", "bar-stacked-100"].includes(type);
+    const canFormatAxis = !["bar-horizontal", "bar-stacked-100"].includes(type);
 
     renderChart({
         chart: {
@@ -906,6 +933,8 @@ function updateChart() {
         plotOptions: {
             bar: { horizontal: type === "bar-horizontal" }
         },
+        tooltip: { y: { formatter: fmt } },
+        ...(canFormatAxis && { yaxis: { labels: { formatter: fmt } } }),
         xaxis: { categories: selectedGraph.categories },
         colors: seriesColors,
         fill: { colors: seriesColors },
@@ -929,6 +958,9 @@ const graphConfig = document.querySelector(".graph-config");
 
 const graphConfigModal = document.querySelector(".graph-config-modal");
 const graphNameInput = document.querySelector(".graph-name-input");
+
+const graphPrefixInput = document.querySelector(".graph-prefix-input");
+const graphSuffixInput = document.querySelector(".graph-suffix-input");
 
 const graphDeleteModal = document.querySelector(".delete-graph-confirm-modal");
 const cancelGraphDelete = document.querySelector(".cancel-delete-graph");
@@ -1230,6 +1262,10 @@ graphConfig.addEventListener("click", () => {
     if (!selectedGraph) return;
 
     graphNameInput.value = selectedGraph.name;
+
+    graphPrefixInput.value = selectedGraph.prefix || "";
+    graphSuffixInput.value = selectedGraph.suffix || "";
+
     graphConfigModal.showModal();
 });
 
@@ -1254,9 +1290,12 @@ document.querySelector(".save-graph-name").addEventListener("click", () => {
     const newName = graphNameInput.value.trim();
 
     selectedGraph.name = newName;
+    selectedGraph.prefix = graphPrefixInput.value.trim();
+    selectedGraph.suffix = graphSuffixInput.value.trim();
 
     saveDatasets();
     graphTitle.textContent = newName;
+    updateChart();
 
     renderGraphs(selectedDataset);
     graphConfigModal.close();
