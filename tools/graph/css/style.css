@@ -729,7 +729,7 @@ main {
     padding: 32px;
 
     background-color: var(--bg-primary);
-    border: 6px solid var(--border);
+    border: 6px solid var(--bg-error);
     border-radius: 28px;
 
     display: flex;
