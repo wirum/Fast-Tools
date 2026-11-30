@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0B0E14;
+    --bg-secondary: #0F131A;
+    --bg-surface: #131721;
+    --bg-accent-surface: #1B2030;
+
+    --text-primary: #EDEBE4;
+    --text-secondary: #AEB4BF;
+
+    --accent: #81d1ff;
+
+    --accent-error: #FFB4AB;
+    --bg-error: #B3261E;
+
+    --rsod-danger: #5C0F0F;
+    --rsod-danger-hover: #7A1414;
+    --rsod-primary: #D9534F;
+    --rsod-primary-hover: #E8706C;
+
+    --border: #1B20308c;
+
+    --transition: 0.2s ease;
+    --transition-slow: 0.3s ease;
+}
+
+body {
+    font-family: "Google Sans Flex", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    font-variation-settings:
+        "slnt" 0,
+        "wdth" 100,
+        "ROND" 0;
+
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Google Sans Flex', sans-serif;
+}
+
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
