@@ -50,27 +50,23 @@
 
 ## Graph (integrated with terra tracker also)
 
-- [ ] Manual data input
-- [ ] CSV import
-- [ ] JSON import
-- [ ] Clipboard import
-- [ ] Line chart
-- [ ] Bar chart
-- [ ] Pie chart
-- [ ] Multiple graphs
-- [ ] Unlimited split
-- [ ] Multiple data series
-- [ ] Dataset management
-- [ ] Labels and titles
-- [ ] Custom colors
-- [ ] Legend customization
-- [ ] Axis customization
-- [ ] PNG export
-- [ ] SVG export
-- [ ] CSV export
-- [ ] JSON export
+- [x] Manual data input
+- [x] JSON import
+- [x] Clipboard import
+- [x] Line chart
+- [x] Bar chart
+- [x] Pie chart
+- [x] Multiple graphs
+- [x] Multiple data series
+- [x] Dataset management
+- [x] Labels and titles
+- [x] Custom colors
+- [x] Legend customization
+- [x] PNG export
+- [x] SVG export
+- [x] JSON export
 
-## File Converter (useful!)
+## FileOn (useful!)
 
 - [ ] Define supported formats
 - [ ] Build interface

@@ -1,78 +1,264 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
 
-:root{
-    --background: #0c1220;
-    --surface: #131b2e;
-    --text: #edf1ff;
+* {
+    box-sizing: border-box;
+}
 
-    --accent: #74d9d0;
-    --secondary: #b5a2fc;
-    --border: #293553;
+*:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 0px;
+}
+
+:root {
+    --bg-primary: #0B0E14;
+    --bg-secondary: #0F131A;
+    --bg-surface: #131721;
+    --bg-accent-surface: #1B2030;
+
+    --text-primary: #EDEBE4;
+    --text-secondary: #AEB4BF;
+
+    --accent: #81d1ff;
+    --accent-light: #b8e4ff;
+
+    --border: #1B20308c;
 
     scrollbar-gutter: auto;
 }
 
-body{
-    background-color: var(--background);
-    color: var(--text);
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
 
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Google Sans Flex", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 200;
+    font-weight: 300;
     font-style: normal;
-    font-variation-settings: "wdth" 100;
+    font-variation-settings:
+        "slnt" 0,
+        "wdth" 100,
+        "ROND" 0;
 }
 
-header{
-    color: var(--text);
-
-    font-family: "Bricolage Grotesque", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: 200;
-    font-style: normal;
-    font-variation-settings: "wdth" 100;
+header {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-bottom: 2px solid var(--border);
 }
 
-.hero{
-    min-height: 70vh;
+/* ===== HERO ===== */
+.main-hero {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse 60% 80% at 80% 30%, rgba(129, 209, 255, 0.10), transparent 70%),
+        var(--bg-primary);
+    border-bottom: 2px solid var(--border);
+}
+
+.hero {
+    min-height: auto;
+    margin: 0;
+    padding: 6rem 0 5.5rem;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 6px 14px;
+    margin-bottom: 1.5rem;
+
+    background-color: var(--bg-surface);
+    color: var(--accent);
+
+    border: 2px solid var(--border);
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+}
+
+.hero-highlight {
+    color: var(--accent);
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    max-width: 480px;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 22px;
+    border-radius: 20px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.hero .btn-primary {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+    border: 2px solid var(--accent);
+}
+
+.hero .btn-primary:hover {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+    filter: brightness(1.12);
+}
+
+.hero .btn-ghost {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border);
+    text-decoration: none;
+}
+
+.hero .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Visual da direita: "chips" das ferramentas */
+.hero-visual {
+    position: relative;
+    height: 340px;
+}
+
+.hero-chip {
+    position: absolute;
     display: flex;
     align-items: center;
-    margin: 2rem;
+    gap: 14px;
+
+    padding: 16px 22px;
+
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    font-size: 1.1rem;
+    font-weight: 500;
+
+    transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: chip-float 6s ease-in-out infinite;
+    will-change: transform;
 }
 
-.main-hero {
-    background-color: #121a2c;
+.hero-chip i {
+    font-size: 1.6rem;
+    color: var(--accent);
 }
 
-.hero h1{
-    font-size: clamp(3rem, 7vw, 6rem);
-    font-weight: 700;
+.hero-chip:hover {
+    border-color: var(--accent);
 }
 
-.hero-description{
-    color: #aab3c5;
-    max-width: 500px;
-    font-size: 1.2rem;
+.chip-1 {
+    top: 0;
+    left: 8%;
+    --rot: -4deg;
+    animation-delay: 0s;
 }
 
-.tools-section{
+.chip-2 {
+    top: 80px;
+    right: 0;
+    --rot: 3deg;
+    animation-delay: -1.5s;
+}
+
+.chip-3 {
+    top: 175px;
+    left: 0;
+    --rot: 2deg;
+    animation-delay: -3s;
+}
+
+.chip-4 {
+    top: 262px;
+    right: 10%;
+    --rot: -3deg;
+    animation-delay: -4.5s;
+}
+
+@keyframes chip-float {
+
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(var(--rot));
+    }
+
+    50% {
+        transform: translate3d(0, -10px, 0) rotate(var(--rot));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-chip {
+        transform: rotate(var(--rot));
+        will-change: auto;
+    }
+}
+
+.tools-section {
     padding: 100px 0;
 }
 
 .tools-section h2 {
     font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 700;
+    font-weight: 600;
 }
 
+/* Cards: mesmo comportamento dos painéis da sidebar do graph */
 .tool-card {
     height: 100%;
     padding: 28px;
 
-    background-color: var(--surface);
+    background-color: var(--bg-primary);
 
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    transition: 0.2s ease;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 
     position: relative;
     overflow: hidden;
@@ -80,29 +266,30 @@ header{
 
 .tool-card:hover {
     transform: translateY(-4px);
+    background-color: var(--bg-surface);
     border-color: var(--accent);
 }
 
 .tool-card h3 {
     margin-top: 18px;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .tool-card p {
-    opacity: 0.7;
+    color: var(--text-secondary);
 }
 
 .tool-card a {
     display: inline-block;
     color: var(--accent);
     text-decoration: none;
-    transition: 0.2s ease;
+    transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .tool-card a:hover {
     transform: translateX(8px);
     font-weight: 500;
-    color:#caf5f1;
+    color: var(--accent-light);
 }
 
 .tool-content {
@@ -110,14 +297,17 @@ header{
     overflow: hidden;
 }
 
-.calcify-art, .terra-art, .chrono-art {
+.calcify-art,
+.terra-art,
+.chrono-art,
+.graph-art {
     position: absolute;
     right: 55px;
     top: 50%;
 
     display: flex;
     align-items: center;
-    gap:28px;
+    gap: 28px;
 
     transform: translateY(-50%);
 
@@ -129,138 +319,189 @@ header{
 
     pointer-events: none;
 
-    transition: 0.25 ease;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.calcify-art span , .terra-art span, .chrono-art span {
+.calcify-art span,
+.terra-art span,
+.chrono-art span,
+.graph-art span {
     display: inline-block;
-    transition: 0.25 ease;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.tool-card:hover .calcify-art , .tool-card:hover .terra-art:hover, .chrono-art:hover {
+.tool-card:hover .calcify-art,
+.tool-card:hover .terra-art,
+.tool-card:hover .chrono-art,
+.tool-card:hover .graph-art {
     opacity: 0.16;
 }
 
 .plus {
-    transform:
-        rotate(-20deg)
-        translate(-8px, -14px);
+    transform: rotate(-20deg) translate(-8px, -14px);
 }
 
 .minus {
-    transform:
-        rotate(9deg)
-        translate(4px, 35px)
-        scale(1.15);
+    transform: rotate(9deg) translate(4px, 35px) scale(1.15);
 }
 
 .multiply {
-    transform:
-        rotate(-22deg)
-        translate(5px, -30px);
+    transform: rotate(-22deg) translate(5px, -30px);
 }
 
 .divide {
-    transform:
-        rotate(16deg)
-        translate(-4px, 20px)
-        scale(0.95);
+    transform: rotate(16deg) translate(-4px, 20px) scale(0.95);
 }
 
 .parenthesis {
-    transform:
-        rotate(-12deg)
-        translate(12px, -40px)
-        scale(1.2);
+    transform: rotate(-12deg) translate(12px, -40px) scale(1.2);
 }
 
-.bi-stopwatch-icon{
-    transform:
-        rotate(-12deg)
-        translate(12px, -28px)
-        scale(1.2);
+.bi-stopwatch-icon {
+    transform: rotate(-12deg) translate(12px, -28px) scale(1.2);
 }
 
-.bi-calendar-icon{
-    transform:
-        rotate(16deg)
-        translate(-4px, 32px)
-        scale(0.95);
+.bi-calendar-icon {
+    transform: rotate(16deg) translate(-4px, 32px) scale(0.95);
 }
 
 .bi-stopwatch-fill {
-    transform:
-        rotate(10deg)
-        translate(-10px, 40px);
+    transform: rotate(10deg) translate(-10px, 40px);
 }
 
 .bi-hourglass-split {
-    transform:
-        rotate(-12deg)
-        translate(12px, -28px)
-        scale(1.2);
+    transform: rotate(-12deg) translate(12px, -28px) scale(1.2);
 }
 
+/* Transições e movimento explícitos para Terra/Tracker e Chrono */
+.terra-art i,
+.chrono-art i {
+    display: inline-block;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+
+.tool-card:hover .terra-art i:nth-child(1) {
+    transform: rotate(-10deg) translateY(-5px) scale(1.08);
+}
+
+.tool-card:hover .terra-art i:nth-child(2) {
+    transform: rotate(8deg) translateY(5px) scale(1.06);
+}
+
+.tool-card:hover .chrono-art i:nth-child(1) {
+    transform: rotate(-12deg) translateY(-5px) scale(1.08);
+}
+
+.tool-card:hover .chrono-art i:nth-child(2) {
+    transform: rotate(10deg) translateY(4px) scale(1.06);
+}
+
+/* Animações suaves dos ícones das ferramentas */
+.tool-card:hover .plus {
+    transform: rotate(-12deg) translate(-4px, -20px) scale(1.08);
+}
+
+.tool-card:hover .minus {
+    transform: rotate(2deg) translate(8px, 28px) scale(1.2);
+}
+
+.tool-card:hover .multiply {
+    transform: rotate(-14deg) translate(10px, -22px) scale(1.08);
+}
+
+.tool-card:hover .divide {
+    transform: rotate(8deg) translate(0, 26px) scale(1.05);
+}
+
+.tool-card:hover .parenthesis {
+    transform: rotate(-5deg) translate(16px, -32px) scale(1.25);
+}
+
+/* Chrono e Tracker */
+.tool-card:hover .bi-stopwatch-icon,
+.tool-card:hover .bi-hourglass-split {
+    transform: rotate(-5deg) translate(16px, -20px) scale(1.25);
+}
+
+.tool-card:hover .bi-calendar-icon {
+    transform: rotate(8deg) translate(0, 25px) scale(1.05);
+}
+
+.tool-card:hover .bi-stopwatch-fill {
+    transform: rotate(4deg) translate(-6px, 32px) scale(1.08);
+}
+
+/* Graph: leve rotação dos ícones */
+.graph-art .bi {
+    display: inline-block;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tool-card:hover .graph-art .bi:nth-child(1) {
+    transform: rotate(-12deg) translateY(-5px);
+}
+
+.tool-card:hover .graph-art .bi:nth-child(2) {
+    transform: rotate(10deg) translateY(4px);
+}
+
+.tool-card:hover .graph-art .bi:nth-child(3) {
+    transform: rotate(-8deg) translateY(-3px);
+}
 
 .odd-art {
     position: absolute;
-
     right: 70px;
     top: 50px;
-
     transform: translateY(-50%);
-
     font-size: 7rem;
     color: var(--accent);
     opacity: 0.09;
-
     pointer-events: none;
-
-    transition: 0.25s ease;
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .sign-icon {
     display: inline-block;
-
     transform: rotate(-13deg) translate(10px, 60px) scale(1.5);
-
-    transition: 0.25s ease;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.chrono-art{
-    transition: 0.25s ease;
-}
-
-.tool-card:hover .odd-art, .tool-card:hover .chrono-art {
+.tool-card:hover .odd-art {
     opacity: 0.16;
 }
 
-.tool-card:hover .sign-icon, .tool-card.hover .chrono-art  {
-    transform: rotate(-8deg) translate(10px 2px), scale(1.17);
+.tool-card:hover .sign-icon {
+    transform: rotate(-8deg) translate(10px, 45px) scale(1.17);
 }
 
 .about-section h2 {
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .about-section h3 {
     font-size: 1.2rem;
-    font-weight: 200;
+    font-weight: 300;
+    color: var(--text-secondary);
 }
 
 footer {
+    background-color: var(--bg-secondary);
     margin-top: 5rem;
 }
 
 footer a {
-    color: var(--text);
+    color: var(--text-primary);
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: var(--accent);
 }
 
 footer .border-bottom {
-    border-color: var(--text);
+    border-color: var(--border) !important;
 }
-
-
 
 footer img {
     width: 35px;
@@ -271,15 +512,14 @@ footer p {
     margin: 0;
 }
 
+.nav-link {
+    color: var(--text-primary);
+    transition: transform 0.25s ease, color 0.25s ease;
+}
 
 .nav-link:hover {
     color: var(--accent);
     font-weight: 500;
-}
-
-.nav-link{
-    color: var(--text);
-    transition: 0.2s ease;
 }
 
 .navbar .bi::before {
@@ -287,19 +527,23 @@ footer p {
 }
 
 .cmsoon {
-    background-color: #333333;
+    background-color: var(--bg-accent-surface);
 }
 
-.cmsoon h3, .cmsoon h2, .cmsoon h1, .cmsoon span {
-    color: #9498a1;
+.cmsoon h3,
+.cmsoon h2,
+.cmsoon h1,
+.cmsoon span {
+    color: var(--text-secondary);
 }
 
-.development h3, .development h2, .development h1, .development span
-{
+.development h3,
+.development h2,
+.development h1,
+.development span {
     color: var(--accent);
 }
 
-.development .tool-status
-{
-    font-weight: 800;
+.development .tool-status {
+    font-weight: 600;
 }
