@@ -7,16 +7,18 @@ Fast-Tools' data visualization tool!
 - Dataset management
 - Multiple graphs per dataset, each with its own data
 - Multiple editable series per graph
-- Bar, horizontal bar, stacked bar, pie, donut, line, area, radar, radial bar, polar area, treemap and heatmap charts
+- Bar, horizontal bar, stacked bar, 100% stacked bar, pie, donut, line, area, radar, radial bar, polar area, treemap, heatmap, funnel and pyramid charts
 - Category management
 - Editable category names and values
 - Series management, including creation, renaming and removal
 - Customizable series and slice colors
+- Custom value prefix and suffix per graph (`$`, `%`, `kg`...)
+- Delete confirmations that name what you are about to remove
 - Import and export datasets (JSON)
 - Local data persistence
 - Responsive layout
 - Keyboard accessibility
-- Error screens for corrupted data, failed saves and unavailable charts
+- Error screens for corrupted data, failed saves and unavailable charts (the Red Screen of Death, or RSOD)
 
 ## Technologies
 
@@ -48,6 +50,8 @@ Create a new dataset using the **New Dataset** button.
 
 You can select, rename or delete existing datasets.
 
+Deleting a dataset opens a confirmation that shows its name and how many graphs will be removed with it.
+
 A dataset only holds graphs. Each graph keeps its own categories and values.
 
 Dataset names can't repeat when renaming (`Sales` and `sales` count as the same name).
@@ -60,6 +64,8 @@ Create a graph inside a selected dataset using the **New Graph** button. New gra
 
 You can rename or delete graphs through their configuration options. Names can't repeat inside the same dataset.
 
+Deleting a graph also asks for confirmation and shows the graph's name.
+
 Select a graph to display its visualization. Each graph remembers its own chart type.
 
 ### Categories
@@ -71,7 +77,7 @@ You can:
 - Add new categories
 - Rename existing categories
 - Edit their values
-- Change their colors (Pie and Donut charts)
+- Change their colors (Pie, Donut, Polar Area, Radial Bar and Treemap charts)
 - Remove categories
 
 Empty values count as `0`, and decimals are supported.
@@ -92,7 +98,23 @@ You can:
 
 Each series has its own values for the graph's categories.
 
-Pie and Donut charts use individual slices instead of regular data series.
+Pie, Donut, Polar Area, Radial Bar and Treemap charts use individual slices instead of regular data series.
+
+Funnel and Pyramid charts only use the first series. Any other series stays saved in the graph, but is not displayed.
+
+### Prefix and suffix
+
+Each graph can show a prefix and a suffix next to its values, like `$140k` or `82%`.
+
+Open the graph settings (the graph icon in the corner), fill in **Prefix** and **Suffix**, and save.
+
+- Each graph keeps its own prefix and suffix.
+- Both fields are optional and accept up to 8 characters. Leave them empty to show plain numbers.
+- Spaces at the start and end are removed when saving, so `kg` shows as `30kg`.
+- They appear in tooltips, data labels and the value axis, and in the center of Radial Bar charts.
+- The value axis of Horizontal Bar and 100% Stacked Bar charts stays unformatted. Their tooltips still use the prefix and suffix.
+- Values are rounded to 2 decimal places on the chart. Your stored values are not changed.
+- Both are saved with the graph, so they go with the dataset when you export it.
 
 ### Chart types
 
@@ -101,6 +123,7 @@ Graph currently supports **15 chart types**:
 - **Bar:** Standard vertical bar chart.
 - **Horizontal Bar:** Bar chart with horizontal bars.
 - **Stacked Bar:** Combines multiple series into stacked bars.
+- **100% Stacked Bar:** Stacked bars scaled to the same total, showing each series as a share of 100%.
 - **Pie:** Displays values as slices of a circle.
 - **Donut:** Similar to Pie, but with a hollow center.
 - **Line:** Displays data points connected by lines.
@@ -122,6 +145,8 @@ The download icon exports the open dataset as a JSON file.
 The upload icon imports a JSON file or a list of datasets.
 
 Files with an invalid structure are rejected, and no existing data is changed.
+
+Prefixes and suffixes are included in exported files. Files without them, like older exports, still import normally.
 
 ### Data Storage
 
@@ -148,23 +173,23 @@ Graph includes built-in testing triggers for its error screens.
 
 Open the browser developer console (`F12`) and use the following variables:
 
-- `forceDataError = true`: Triggers the Orange Screen of Death (OSOD).
+- `forceDataError = true`: Triggers the Red Screen of Death (RSOD).
 - `forceStorageUnavailable = true`: Triggers the Storage Unavailable screen.
 - `forceNonCrashError = true`: Triggers a test Non-Crash modal.
 
 After setting the desired variable to `true`, execute:
 
 ```js
-testOSOD();
+testRSOD();
 ```
 
 Each trigger resets itself to `false` after execution.
 
-**IMPORTANT:** These triggers are for testing purposes only. They do not overwrite or modify your saved datasets.
+**IMPORTANT:** These triggers are for testing purposes only. Opening a test screen does not modify your saved datasets, but the **Reset** button on the RSOD still deletes them, so don't click it unless you want to start over. (RELOAD. THE. PAGE. then it'll be fine)
 
-### OSOD Counter (mid-development)
+### RSOD Counter (mid-development)
 
-- OSOD Counter: 3
+- RSOD Counter: 3
 
 ## Screenshots
 
@@ -173,6 +198,10 @@ Each trigger resets itself to `false` after execution.
 ![Graph1](../../assets/Graph/Current1.png)
 ![Graph2](../../assets/Graph/Current2.png)
 ![Graph3](../../assets/Graph/Current3.png)
+![RSOD](../../assets/Graph/RSOD.png)
+
+### Old OSOD (RIP)
+
 ![OSOD](../../assets/Graph/OSOD.png)
 
 ## FOR THE REVIEWER

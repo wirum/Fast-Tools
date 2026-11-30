@@ -71,7 +71,7 @@ let forceDataError = false;
 let forceStorageUnavailable = false;
 let forceNonCrashError = false;
 
-function testOSOD() {
+function testRSOD() {
     if (forceDataError) {
         storageErrorType = "corrupted-data";
         showStorageError();
@@ -169,6 +169,15 @@ function validateDataset(dataset) {
         }
 
         if (
+            (graph.prefix !== undefined && typeof graph.prefix !== "string") ||
+            (graph.suffix !== undefined && typeof graph.suffix !== "string") ||
+            (graph.prefix || "").length > 8 ||
+            (graph.suffix || "").length > 8
+        ) {
+            return false;
+        }
+
+        if (
             !graph.categories.every(category => typeof category === "string")
         ) {
             return false;
@@ -192,7 +201,7 @@ function validateDataset(dataset) {
             if (!Array.isArray(graph.slices) || graph.slices.length !== graph.categories.length) return false;
 
             for (const slice of graph.slices) {
-                if (!slice || typeof slice !== "object" || Array.isArray(slice) || typeof slice.value !== "number" || !Number.isFinite(slice.value) || (graph.type === "radial-bar" && (slice.value < 0 || slice.value > 100)) || typeof slice.color !== "string") {
+                if (!slice || typeof slice !== "object" || Array.isArray(slice) || typeof slice.value !== "number" || !Number.isFinite(slice.value) || slice.value < 0 || typeof slice.color !== "string") {
                     return false;
                 }
             }
@@ -268,7 +277,7 @@ function configureStorageError() {
 }
 
 if (storageErrorType === "storage-unavailable") {
-    showNonCrashModal("Storage Unavaliable", "Could not acess your local storage", "Graph cannot read or write your saved data", "Check your browser settings and enable local storage", true)
+    showNonCrashModal("Storage Unavailable", "Could not access your local storage", "Graph cannot read or write your saved data", "Check your browser settings and enable local storage", true)
 } else if (storageError) {
     configureStorageError();
     storageErrorModal.showModal();
@@ -495,7 +504,7 @@ function renderSeriesEditList() {
                 saveDatasets();
                 renderSeriesEditList();
                 renderSeriesSelect();
-                chart.updateSeries(selectedGraph.series);
+                updateChart();
             });
 
             item.replaceChild(input, name);
@@ -521,7 +530,7 @@ function renderSeriesEditList() {
             renderSeriesEditList();
             renderSeriesSelect();
             renderCategories();
-            chart.updateSeries(selectedGraph.series);
+            updateChart();
         });
 
         item.append(name, edit, remove);
@@ -566,7 +575,7 @@ saveSeriesCreate.addEventListener("click", () => {
 
     renderSeriesSelect();
     renderCategories();
-    chart.updateSeries(selectedGraph.series);
+    updateChart();
 });
 
 editSeriesButton.addEventListener("click", () => {
@@ -908,7 +917,7 @@ function updateChart() {
             labels: selectedGraph.categories,
             colors: sliceColors,
             fill: { colors: sliceColors },
-            series: selectedGraph.slices.map(slice => slice.value)
+            series: selectedGraph.slices.map(slice => Math.min(slice.value, 100))
         });
 
         return;

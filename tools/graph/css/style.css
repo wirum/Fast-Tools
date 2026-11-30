@@ -28,10 +28,10 @@
     --accent-error: #FFB4AB;
     --bg-error: #B3261E;
 
-    --osod-danger: #5C0F0F;
-    --osod-danger-hover: #7A1414;
-    --osod-primary: #D9534F;
-    --osod-primary-hover: #E8706C;
+    --rsod-danger: #5C0F0F;
+    --rsod-danger-hover: #7A1414;
+    --rsod-primary: #D9534F;
+    --rsod-primary-hover: #E8706C;
 
     --border: #1B20308c;
 }
@@ -417,6 +417,11 @@ main {
     font-weight: 600;
 }
 
+.delete-confirm-message {
+    color: var(--accent);
+    font-weight: 500;
+}
+
 .dataset-modal input,
 .graph-config-modal input,
 .category-edit-modal input,
@@ -689,9 +694,14 @@ main {
     color: var(--bg-primary);
 }
 
-.graph-config-modal label[for="graph-name-input"] {
+.graph-config-modal label {
     display: block;
+    margin-top: 12px;
     margin-bottom: 8px;
+}
+
+.graph-config-modal label[for="graph-name-input"] {
+    margin-top: 0;
 }
 
 .graph-config-modal .modal-actions button.delete-graph {
@@ -771,22 +781,22 @@ main {
 }
 
 .storage-error-panel button[type="warning"] {
-    background-color: darkred;
+    background-color: var(--rsod-danger);
     color: var(--text-primary);
 }
 
 .storage-error-panel button[type="warning"]:hover {
-    background-color: rgb(167, 1, 1);
+    background-color: var(--rsod-danger-hover);
     color: var(--text-primary);
 }
 
 .storage-error-panel button[type="export"] {
-    background-color: #B84A14;
+    background-color: var(--rsod-primary);
     color: var(--text-primary);
 }
 
 .storage-error-panel button[type="export"]:hover {
-    background-color: #db5918;
+    background-color: var(--rsod-primary-hover);
     color: var(--text-primary);
 }
 
