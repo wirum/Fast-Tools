@@ -61,8 +61,8 @@ let downloadedData = false;
 
 let savedData = null;
 
-console.warn("With great power, Comes great responsibility.")
-console.warn("Careful with commands which may compromise your data.")
+console.warn("With great power, Comes great responsibility.");
+console.warn("Careful with commands which may compromise your data.");
 
 
 //test area
@@ -344,7 +344,7 @@ function saveDatasets() {
     catch (error) {
         console.error("Error saving datasets:", error);
         storageError = true;
-        storageErrorType = "save-failure"
+        storageErrorType = "save-failure";
 
         showStorageError();
 
@@ -356,7 +356,7 @@ saveDatasetName.addEventListener("click", () => {
     const selectedDataset = getSelectedDataset();
     if (!selectedDataset) return;
 
-    if (!requireValue(renameDatasetInput)) return
+    if (!requireValue(renameDatasetInput)) return;
 
     const otherDatasetNames = [];
 
@@ -411,7 +411,7 @@ function syncChartSelect() {
     const selectedGraph = getSelectedGraph();
 
     if (!selectedGraph) {
-        return
+        return;
     }
 
     chartTypeSelect.value = selectedGraph.type;
@@ -422,11 +422,11 @@ function renderSeriesSelect() {
 
     if (!selectedGraph) return;
 
-    const isSingleSeriesChart = ["pie", "donut", "radial-bar", "polar-area", "treemap", "pyramid", "funnel"].includes(selectedGraph.type)
+    const isSingleSeriesChart = ["pie", "donut", "radial-bar", "polar-area", "treemap", "pyramid", "funnel"].includes(selectedGraph.type);
 
     const isFunnelOrPyramid = ["funnel", "pyramid"].includes(selectedGraph.type);
     seriesSelector.hidden = isSingleSeriesChart && !isFunnelOrPyramid;
-    seriesSelect.hidden = isFunnelOrPyramid
+    seriesSelect.hidden = isFunnelOrPyramid;
 
     if (isSingleSeriesChart) {
         seriesSelect.innerHTML = "";
@@ -470,9 +470,9 @@ function renderSeriesEditList() {
         name.textContent = series.name;
 
         const edit = document.createElement("button");
-        edit.type = "button"
+        edit.type = "button";
         edit.classList.add("btn-flat");
-        edit.setAttribute("aria-label", `Edit series ${series.name}`)
+        edit.setAttribute("aria-label", `Edit series ${series.name}`);
         edit.innerHTML = '<i class="material-symbols-outlined" aria-hidden="true">edit</i>';
 
         edit.addEventListener("click", () => {
@@ -480,7 +480,7 @@ function renderSeriesEditList() {
             input.value = series.name;
 
             const save = document.createElement("button");
-            save.type = "button"
+            save.type = "button";
             save.classList.add("btn-flat");
             save.setAttribute("aria-label", `Save series name for ${series.name}`);
             save.innerHTML = '<i class="material-symbols-outlined" aria-hidden="true">check</i>';
@@ -506,7 +506,7 @@ function renderSeriesEditList() {
         remove.type = "button";
         remove.classList.add("btn-flat");
         remove.setAttribute("aria-label", `Delete series ${series.name}`);
-        remove.innerHTML = '<i class="material-symbols-outlined" aria-hidden="true">delete</i>'
+        remove.innerHTML = '<i class="material-symbols-outlined" aria-hidden="true">delete</i>';
 
         remove.addEventListener("click", () => {
             if (selectedGraph.series.length <= 1) return;
@@ -603,6 +603,14 @@ function requireUniqueName(input, existingNames, label) {
     input.setCustomValidity(`A ${label} with this name already exists`);
     input.reportValidity();
     return false;
+}
+
+function setDeleteMessage(modalElement, label, name, extra = "") {
+    const message = modalElement.querySelector(".delete-confirm-message");
+
+    if (!message) return;
+
+    message.textContent = `You are going to delete ${label} "${name}"${extra}.`;
 }
 
 function clearChart() {
@@ -1261,21 +1269,40 @@ closeGraphConfig.addEventListener("click", () => {
 })
 
 deleteGraphButton.addEventListener("click", () => {
+    const graphToDelete = getSelectedGraph();
+
+    if (!graphToDelete) return;
+
+    setDeleteMessage(graphDeleteModal, "graph", graphToDelete.name);
+
     graphConfigModal.close();
     graphDeleteModal.showModal();
 })
 
 cancelGraphDelete.addEventListener("click", () => {
     graphDeleteModal.close();
-})
+});
 
 closeConfigButton.addEventListener("click", () => {
     configModal.close();
 });
 
 deleteDatasetButton.addEventListener("click", () => {
+    const datasetToDelete = getSelectedDataset();
+
+    if (!datasetToDelete) return;
+
+    const graphCount = datasetToDelete.graphs.length;
+
+    setDeleteMessage(
+        deleteConfirmModal,
+        "dataset",
+        datasetToDelete.name,
+        ` and its ${graphCount} graph${graphCount === 1 ? "" : "s"}`
+    );
+
     deleteConfirmModal.showModal();
-});
+})
 
 cancelDeleteButton.addEventListener("click", () => {
     deleteConfirmModal.close();
