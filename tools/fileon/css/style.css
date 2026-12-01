@@ -80,6 +80,11 @@ header h1 {
     color: var(--text-primary);
 }
 
+main {
+    display: flex;
+    min-height: calc(100vh - 110px);
+}
+
 
 footer {
     background-color: var(--bg-primary);
@@ -122,10 +127,12 @@ footer img {
     font-size: 1.5rem;
     font-weight: 600;
     margin-bottom: 28px;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
 }
 
 .sidebar {
-    width: 2600px;
+    width: 260px;
     min-width: 260px;
 
     padding: 20px 16px;
@@ -191,16 +198,18 @@ footer img {
 .conversion-item {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
 
     width: 100%;
-    padding: 10px 12px;
+    padding: 11px 12px;
 
     background: transparent;
-    border: none;
-    border-radius: 6px;
+    border: 1px solid transparent;
+    border-radius: 8px;
 
     color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 450;
     text-align: left;
 
     transition: var(--transition);
@@ -213,9 +222,58 @@ footer img {
 
 .conversion-item.active {
     background: var(--bg-accent-surface);
-    color: var(--bg-accent-surface);
+    color: var(--text-primary);
+    border-color: var(--border);
 }
 
 .conversion-item span {
     font-size: 20px;
+    color: var(--accent);
+}
+
+.workspace-config {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+}
+
+.settings-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition: var(--transition);
+}
+
+.settings-button:hover {
+    background: var(--bg-accent-surface);
+    color: var(--accent);
+}
+
+.select-files {
+    padding: 10px 20px;
+    background: var(--accent);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.select-files:hover {
+    filter: brightness(1.1);
+}
+
+.mobile-menu {
+    display: none;
 }
