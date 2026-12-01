@@ -55,4 +55,4 @@ function detectFileType(file) {
 
 renderConverters(converters);
 setupDropdown();
-setupFileUpload();
+setupFileUpload(detectFileType);

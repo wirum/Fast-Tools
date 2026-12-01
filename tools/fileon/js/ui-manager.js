@@ -29,17 +29,37 @@ export function setupDropdown() {
     });
 }
 
-export function setupFileUpload() {
+export function setupFileUpload(detectFileType) {
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
 
     fileInput.addEventListener("change", () => {
         const files = Array.from(fileInput.files);
 
-        console.log(files);
+        files.forEach(file => {
+            const converter = detectFileType(file);
+
+            console.log(file.name, converter);
+        })
     })
 
     selectFiles.addEventListener("click", () => {
         fileInput.click();
     });
+}
+
+export function setupFileDropdown() {
+    const conversionDropdown = document.querySelector(".conversion-types");
+    const fileDropdown = document.querySelector(".file-conversion-types");
+
+    const conversionHeader = document.querySelector(".dropdown-header");
+    const fileHeader = document.querySelector(".file-dropdown-header");
+
+    function openFileDropdown() {
+        conversionDropdown.hidden = true;
+        fileDropdown.hidden = true;
+
+        fileHeader.setAttribute("aria-expanded", "true");
+        fileDropdown.querySelector(".file-dropdown-content").classList.add("open");
+    }
 }
