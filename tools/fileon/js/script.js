@@ -1,3 +1,7 @@
-import { renderConverters } from "./ui-manager.js"
+import {
+    renderConverters,
+    setupDropdown
+} from "./ui-manager.js"
 
-renderConverters(); 
+renderConverters();
+setupDropdown();
