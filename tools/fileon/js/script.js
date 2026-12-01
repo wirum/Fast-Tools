@@ -1,7 +1,8 @@
 import {
     renderConverters,
     setupDropdown,
-    setupFileUpload
+    setupFileUpload,
+    setupFileDropdown
 } from "./ui-manager.js"
 
 const converters = [
@@ -55,4 +56,7 @@ function detectFileType(file) {
 
 renderConverters(converters);
 setupDropdown();
-setupFileUpload(detectFileType);
+
+const openFileDropdown = setupFileDropdown();
+
+setupFileUpload(detectFileType, openFileDropdown);

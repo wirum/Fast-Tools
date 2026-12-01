@@ -29,7 +29,7 @@ export function setupDropdown() {
     });
 }
 
-export function setupFileUpload(detectFileType) {
+export function setupFileUpload(detectFileType, openFileDropdown) {
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
 
@@ -40,7 +40,13 @@ export function setupFileUpload(detectFileType) {
             const converter = detectFileType(file);
 
             console.log(file.name, converter);
-        })
+        });
+
+        const convertersFound = files.map(file => detectFileType(file));
+
+        if (convertersFound.some(converter => converter !== null)) {
+            openFileDropdown();
+        }
     })
 
     selectFiles.addEventListener("click", () => {
@@ -57,9 +63,10 @@ export function setupFileDropdown() {
 
     function openFileDropdown() {
         conversionDropdown.hidden = true;
-        fileDropdown.hidden = true;
+        fileDropdown.hidden = false;
 
         fileHeader.setAttribute("aria-expanded", "true");
         fileDropdown.querySelector(".file-dropdown-content").classList.add("open");
     }
+    return openFileDropdown;
 }
