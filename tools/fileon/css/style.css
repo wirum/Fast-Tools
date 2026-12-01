@@ -310,6 +310,12 @@ footer img {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    transition: var(--transition);
+}
+
+.file-upload.drag-over {
+    border: 2px dashed var(--accent);
+    background: var(--bg-accent-surface);
 }
 
 [hidden] {

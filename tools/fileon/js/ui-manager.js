@@ -32,25 +32,46 @@ export function setupDropdown() {
 export function setupFileUpload(detectFileType, openFileDropdown) {
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
+    const fileUpload = document.querySelector(".file-upload");
 
-    fileInput.addEventListener("change", () => {
-        const files = Array.from(fileInput.files);
+    function handleFiles(files) {
+        const selectedFiles = Array.from(files);
 
-        files.forEach(file => {
+        selectedFiles.forEach(file => {
             const converter = detectFileType(file);
-
             console.log(file.name, converter);
         });
 
-        const convertersFound = files.map(file => detectFileType(file));
+        const convertersFound = selectedFiles.map(file => detectFileType(file));
 
         if (convertersFound.some(converter => converter !== null)) {
             openFileDropdown();
         }
-    })
+    }
 
     selectFiles.addEventListener("click", () => {
         fileInput.click();
+    });
+
+    fileInput.addEventListener("change", () => {
+        handleFiles(fileInput.files);
+    });
+
+    fileUpload.addEventListener("dragover", event => {
+        event.preventDefault();
+        fileUpload.classList.add("drag-over");
+    });
+
+    fileUpload.addEventListener("dragleave", event => {
+        event.preventDefault();
+        fileUpload.classList.remove("drag-over");
+    });
+
+    fileUpload.addEventListener("drop", event => {
+        event.preventDefault();
+        fileUpload.classList.remove("drag-over");
+
+        handleFiles(event.dataTransfer.files);
     });
 }
 
