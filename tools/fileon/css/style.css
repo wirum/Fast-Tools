@@ -168,7 +168,18 @@ footer img {
 }
 
 .dropdown-content {
+
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
     padding: 8px 12px;
+
+    transition: max-height var(--transition-slow), opacity var(--transition-slow);
+}
+
+.dropdown-content.open {
+    max-height: 300px;
+    opacity: 1;
 }
 
 .conversion-list {

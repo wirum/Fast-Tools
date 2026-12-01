@@ -50,12 +50,10 @@ export function setupDropdown() {
     const dropdownHeader = document.querySelector(".dropdown-header");
     const dropdownContent = document.querySelector(".dropdown-content");
 
-    dropdownContent.hidden = true;
-
     dropdownHeader.addEventListener("click", () => {
         const isOpen = dropdownHeader.getAttribute("aria-expanded") === "true";
 
-        dropdownContent.hidden = isOpen;
+        dropdownContent.classList.toggle("open");
         dropdownHeader.setAttribute("aria-expanded", String(!isOpen));
-    })
+    });
 }
