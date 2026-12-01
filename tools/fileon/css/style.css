@@ -277,3 +277,28 @@ footer img {
 .mobile-menu {
     display: none;
 }
+
+.select-files {
+    margin: 20px auto 0;
+}
+
+.converter-container {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.file-upload {
+    margin-top: 40px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    margin: 40px auto 0;
+
+    width: 800px;
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}

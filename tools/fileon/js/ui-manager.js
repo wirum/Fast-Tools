@@ -1,34 +1,5 @@
-export function renderConverters() {
+export function renderConverters(converters) {
     const conversionList = document.querySelector(".conversion-list");
-
-    const converters = [
-        {
-            id: "image",
-            name: "Image Converter",
-            icon: "image"
-        },
-        {
-            id: "document",
-            name: "Document Converter",
-            icon: "description"
-        },
-        {
-            id: "text",
-            name: "Text Converter",
-            icon: "text_fields"
-        },
-        {
-            id: "data",
-            name: "Data Converter",
-            icon: "database"
-        },
-        {
-            id: "archive",
-            name: "Archive Converter",
-            icon: "folder_zip"
-        }
-    ];
-
     converters.forEach(converter => {
         const button = document.createElement("button");
 
@@ -55,5 +26,20 @@ export function setupDropdown() {
 
         dropdownContent.classList.toggle("open");
         dropdownHeader.setAttribute("aria-expanded", String(!isOpen));
+    });
+}
+
+export function setupFileUpload() {
+    const selectFiles = document.querySelector(".select-files");
+    const fileInput = document.querySelector(".file-input");
+
+    fileInput.addEventListener("change", () => {
+        const files = Array.from(fileInput.files);
+
+        console.log(files);
+    })
+
+    selectFiles.addEventListener("click", () => {
+        fileInput.click();
     });
 }
