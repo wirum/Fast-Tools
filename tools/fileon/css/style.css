@@ -386,3 +386,25 @@ footer img {
     opacity: 1;
     transform: translateY(0)
 }
+
+.file-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.file-action {
+    padding: 8px 14px;
+
+    background: var(--bg-accent-surface);
+    color: var(--accent);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    transition: var(--transition);
+}

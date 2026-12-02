@@ -7,11 +7,11 @@ export function renderConverters(converters) {
         button.dataset.converter = converter.id;
 
         button.innerHTML = `
-            <span class="material-symbols-outlined">
-                ${converter.icon}
-            </span>
-            ${converter.name}
-        `;
+                <span class="material-symbols-outlined">
+                    ${converter.icon}
+                </span>
+                ${converter.name}
+            `;
 
         conversionList.appendChild(button);
     });
@@ -29,7 +29,7 @@ export function setupDropdown() {
     });
 }
 
-export function setupFileUpload() {
+export function setupFileUpload(converters) {
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
@@ -63,9 +63,30 @@ export function setupFileUpload() {
         fileList.innerHTML = "";
 
         selectedFiles.forEach(file => {
-            const extension = file.name.includes(".") ? file.name.split(".").pop().toUpperCase() : "Unkown"
+            const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+
+            const converter = converters.find(converter => {
+                return converter.formats.includes(extension);
+            });
 
             const fileInfo = fileTemplate.content.cloneNode(true);
+
+            const fileActions = fileInfo.querySelector(".file-actions");
+
+            if (converter) {
+                converter.conversions.forEach(format => {
+                    if (format === extension) {
+                        return;
+                    }
+
+                    const button = document.createElement("button");
+
+                    button.classList.add("file-action");
+                    button.textContent = `Convert to ${format.toUpperCase()}`;
+
+                    fileActions.appendChild(button);
+                });
+            }
 
             fileInfo.querySelector(".file-name").textContent = file.name;
             fileInfo.querySelector(".file-format").textContent = extension;
