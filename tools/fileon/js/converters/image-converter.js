@@ -13,6 +13,12 @@ export function convertImage(file, format) {
 
         context.drawImage(image, 0, 0);
 
+        let mimeType = `image/${format}`;
+
+        if (format === "jpg") {
+            mimeType = "image/jpeg";
+        }
+
         canvas.toBlob(blob => {
             if (!blob) {
                 console.error("Falha ao converter a imagem");
@@ -28,6 +34,6 @@ export function convertImage(file, format) {
             link.click();
 
             URL.revokeObjectURL(fileURL);
-        }, `image/${format}`);
+        }, mimeType);
     }
 }
