@@ -1,3 +1,5 @@
+import { convertImage } from "./converters/image-converter.js";
+
 export function renderConverters(converters) {
     const conversionList = document.querySelector(".conversion-list");
     converters.forEach(converter => {
@@ -82,7 +84,12 @@ export function setupFileUpload(converters) {
                     const button = document.createElement("button");
 
                     button.classList.add("file-action");
+
                     button.textContent = `Convert to ${format.toUpperCase()}`;
+
+                    button.addEventListener("click", () => {
+                        convertImage(file, format);
+                    });
 
                     fileActions.appendChild(button);
                 });
