@@ -45,25 +45,6 @@
 
             </div>
 
-            <div class="file-conversion-types" hidden>
-
-                <div class="file-dropdown-header" tabindex="0" role="button" aria-expanded="false"
-                    aria-controls="file-conversion-content">
-
-                    <h2>Available conversions</h2>
-
-                    <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
-
-                </div>
-
-                <div class="file-dropdown-content" id="file-conversion-content">
-
-                    <div class="file-conversion-list"></div>
-
-                </div>
-
-            </div>
-
         </aside>
 
         <section class="workspace">
@@ -119,6 +100,24 @@
                 </div>
 
                 <div class="file-list" hidden></div>
+
+                <template id="file-template">
+
+                    <div class="file-info">
+
+                        <h3 class="file-name"></h3>
+
+                        <p>Format: <span class="file-format"></span></p>
+
+                        <p>Size: <span class="file-size"></span></p>
+
+                        <p>MIME type: <span class="file-mime"></span></p>
+
+                        <p>Last modified: <span class="file-date"></span></p>
+
+                    </div>
+
+                </template>
 
                 <div class="conversion-settings" hidden>
 

@@ -29,24 +29,64 @@ export function setupDropdown() {
     });
 }
 
-export function setupFileUpload(detectFileType, openFileDropdown) {
+export function setupFileUpload() {
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
+    const fileList = document.querySelector(".file-list");
+
+    const fileTemplate = document.querySelector("#file-template");
+
+    function formatSize(bytes) {
+        if (bytes < 1024) {
+            return `${bytes} B`;
+        }
+
+        if (bytes < 1024 ** 2) {
+            return `${(bytes / 1024).toFixed(2)} KB`;
+        }
+
+        if (bytes < 1024 ** 3) {
+            return `${(bytes / (1024 ** 2)).toFixed(2)} MB`;
+        }
+
+        return `${(bytes / (1024 ** 3)).toFixed(2)} GB`;
+    }
 
     function handleFiles(files) {
         const selectedFiles = Array.from(files);
 
+        if (selectedFiles.length === 0) {
+            return;
+        }
+
+        fileList.innerHTML = "";
+
         selectedFiles.forEach(file => {
-            const converter = detectFileType(file);
-            console.log(file.name, converter);
+            const extension = file.name.includes(".") ? file.name.split(".").pop().toUpperCase() : "Unkown"
+
+            const fileInfo = fileTemplate.content.cloneNode(true);
+
+            fileInfo.querySelector(".file-name").textContent = file.name;
+            fileInfo.querySelector(".file-format").textContent = extension;
+            fileInfo.querySelector(".file-size").textContent = formatSize(file.size);
+            fileInfo.querySelector(".file-mime").textContent = file.type || "Unknown";
+            fileInfo.querySelector(".file-date").textContent = new Date(file.lastModified).toLocaleString("en-US");
+
+            fileList.appendChild(fileInfo);
         });
 
-        const convertersFound = selectedFiles.map(file => detectFileType(file));
+        fileUpload.classList.add("fade-out");
 
-        if (convertersFound.some(converter => converter !== null)) {
-            openFileDropdown();
-        }
+        setTimeout(() => {
+            fileUpload.hidden = true;
+
+            fileList.hidden = false;
+
+            requestAnimationFrame(() => {
+                fileList.classList.add("fade-in");
+            });
+        }, 300)
     }
 
     selectFiles.addEventListener("click", () => {

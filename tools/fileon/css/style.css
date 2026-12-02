@@ -321,3 +321,68 @@ footer img {
 [hidden] {
     display: none !important;
 }
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    max-width: 800px;
+    margin: 40px auto 0;
+
+    text-align: left;
+}
+
+.file-info {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.file-info:hover {
+    background: var(--bg-surface);
+    border-color: var(--accent);
+}
+
+.file-info h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    overflow-wrap: anywhere;
+}
+
+.file-info p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.file-upload {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.file-upload.fade-out {
+    opacity: 0;
+    transform: translateY(-12);
+    pointer-events: none;
+}
+
+.file-list {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.file-list.fade-in {
+    opacity: 1;
+    transform: translateY(0)
+}
