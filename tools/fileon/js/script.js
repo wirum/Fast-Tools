@@ -42,15 +42,20 @@ const converters = [
     }
 ];
 
-function detectFileType(file) {
-    const extension = file.name.split(".").pop().toLowerCase();
+export function downloadFile(blob, filename) {
+    const fileURL = URL.createObjectURL(blob);
 
-    for (const converter of converters) {
-        if (converter.formats.includes(extension)) {
-            return converter;
-        }
-    }
-    return null;
+    const link = document.createElement("a");
+    link.href = fileURL;
+    link.download = filename;
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(fileURL);
+    }, 1000);
 }
 
 renderConverters(converters);

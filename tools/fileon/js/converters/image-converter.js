@@ -34,7 +34,9 @@ export function convertImage(file, format) {
                 link.href = fileURL;
                 link.download = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
+                document.body.appendChild(link);
                 link.click();
+                link.remove();
                 resolve(blob);
 
                 setTimeout(() => {

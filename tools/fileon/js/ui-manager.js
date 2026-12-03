@@ -23,6 +23,9 @@ export function setupDropdown() {
     const dropdownHeader = document.querySelector(".dropdown-header");
     const dropdownContent = document.querySelector(".dropdown-content");
 
+    dropdownContent.classList.add("open");
+    dropdownHeader.setAttribute("aria-expanded", "true");
+
     dropdownHeader.addEventListener("click", () => {
         const isOpen = dropdownHeader.getAttribute("aria-expanded") === "true";
 
@@ -91,11 +94,18 @@ export function setupFileUpload(converters) {
                     button.textContent = `Convert to ${format.toUpperCase()}`;
 
                     button.addEventListener("click", async () => {
+                        button.disabled = true;
+                        button.textContent = "Converting...";
+                        await new Promise(resolve => setTimeout(resolve, 500));
+
                         try {
                             await convertImage(file, format);
                             returnPanel.hidden = false;
                         } catch (error) {
                             console.error(error);
+                        } finally {
+                            button.disabled = false;
+                            button.textContent = `Convert to ${format.toUpperCase()}`;
                         }
                     });
 
@@ -165,8 +175,6 @@ export function setupFileUpload(converters) {
 export function setupFileDropdown() {
     const conversionDropdown = document.querySelector(".conversion-types");
     const fileDropdown = document.querySelector(".file-conversion-types");
-
-    const conversionHeader = document.querySelector(".dropdown-header");
     const fileHeader = document.querySelector(".file-dropdown-header");
 
     function openFileDropdown() {
