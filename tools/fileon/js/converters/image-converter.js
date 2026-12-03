@@ -13,6 +13,8 @@ export function convertImage(file, format) {
 
         context.drawImage(image, 0, 0);
 
+        URL.revokeObjectURL(imageURL);
+
         let mimeType = `image/${format}`;
 
         if (format === "jpg") {
@@ -33,7 +35,10 @@ export function convertImage(file, format) {
 
             link.click();
 
-            URL.revokeObjectURL(fileURL);
+            setTimeout(() => {
+                URL.revokeObjectURL(fileURL);
+            }, 1000);
+
         }, mimeType);
     }
 }
