@@ -46,7 +46,6 @@ header {
     border-bottom: 2px solid var(--border);
 }
 
-/* ===== HERO ===== */
 .main-hero {
     position: relative;
     overflow: hidden;
@@ -145,7 +144,6 @@ header {
     color: var(--accent);
 }
 
-/* Visual da direita: "chips" das ferramentas */
 .hero-visual {
     position: relative;
     height: 340px;
@@ -249,7 +247,6 @@ header {
     font-weight: 600;
 }
 
-/* Cards: mesmo comportamento dos painéis da sidebar do graph */
 .tool-card {
     height: 100%;
     padding: 28px;
@@ -373,7 +370,6 @@ header {
     transform: rotate(-12deg) translate(12px, -28px) scale(1.2);
 }
 
-/* Transições e movimento explícitos para Terra/Tracker e Chrono */
 .terra-art i,
 .chrono-art i {
     display: inline-block;
@@ -396,7 +392,6 @@ header {
     transform: rotate(10deg) translateY(4px) scale(1.06);
 }
 
-/* Animações suaves dos ícones das ferramentas */
 .tool-card:hover .plus {
     transform: rotate(-12deg) translate(-4px, -20px) scale(1.08);
 }
@@ -417,7 +412,6 @@ header {
     transform: rotate(-5deg) translate(16px, -32px) scale(1.25);
 }
 
-/* Chrono e Tracker */
 .tool-card:hover .bi-stopwatch-icon,
 .tool-card:hover .bi-hourglass-split {
     transform: rotate(-5deg) translate(16px, -20px) scale(1.25);
@@ -431,7 +425,6 @@ header {
     transform: rotate(4deg) translate(-6px, 32px) scale(1.08);
 }
 
-/* Graph: leve rotação dos ícones */
 .graph-art .bi {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);

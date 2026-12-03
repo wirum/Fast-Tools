@@ -37,6 +37,9 @@ export function setupFileUpload(converters) {
     const fileUpload = document.querySelector(".file-upload");
     const fileList = document.querySelector(".file-list");
 
+    const returnPanel = document.querySelector(".return-panel");
+    const returnHome = document.querySelector(".return-home");
+
     const fileTemplate = document.querySelector("#file-template");
 
     function formatSize(bytes) {
@@ -87,8 +90,13 @@ export function setupFileUpload(converters) {
 
                     button.textContent = `Convert to ${format.toUpperCase()}`;
 
-                    button.addEventListener("click", () => {
-                        convertImage(file, format);
+                    button.addEventListener("click", async () => {
+                        try {
+                            await convertImage(file, format);
+                            returnPanel.hidden = false;
+                        } catch (error) {
+                            console.error(error);
+                        }
                     });
 
                     fileActions.appendChild(button);
@@ -108,8 +116,8 @@ export function setupFileUpload(converters) {
 
         setTimeout(() => {
             fileUpload.hidden = true;
-
             fileList.hidden = false;
+            returnPanel.hidden = true;
 
             requestAnimationFrame(() => {
                 fileList.classList.add("fade-in");
@@ -140,6 +148,17 @@ export function setupFileUpload(converters) {
         fileUpload.classList.remove("drag-over");
 
         handleFiles(event.dataTransfer.files);
+    });
+
+    returnHome.addEventListener("click", () => {
+        fileList.hidden = true;
+        fileList.classList.remove("fade-in");
+        returnPanel.hidden = true;
+
+        fileUpload.hidden = false;
+        fileUpload.classList.remove("fade-out");
+
+        fileInput.value = "";
     });
 }
 
