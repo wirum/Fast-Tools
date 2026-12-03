@@ -5,5 +5,7 @@ export async function convertText(file, format) {
 
     const blob = new Blob([content], { type: "text/plain" });
 
+    const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
+
     downloadFile(blob, filename);
 }

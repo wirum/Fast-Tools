@@ -73,7 +73,7 @@ export function setupFileUpload(converters) {
         selectedFiles.forEach(file => {
             const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
 
-            const converter = converters.find(converter => {
+            const converter = converters.filter(converter => {
                 return converter.formats.includes(extension);
             });
 
@@ -82,34 +82,36 @@ export function setupFileUpload(converters) {
             const fileActions = fileInfo.querySelector(".file-actions");
 
             if (converter) {
-                converter.conversions.forEach(format => {
-                    if (format === extension) {
-                        return;
-                    }
-
-                    const button = document.createElement("button");
-
-                    button.classList.add("file-action");
-
-                    button.textContent = `Convert to ${format.toUpperCase()}`;
-
-                    button.addEventListener("click", async () => {
-                        button.disabled = true;
-                        button.textContent = "Converting...";
-                        await new Promise(resolve => setTimeout(resolve, 500));
-
-                        try {
-                            await convertImage(file, format);
-                            returnPanel.hidden = false;
-                        } catch (error) {
-                            console.error(error);
-                        } finally {
-                            button.disabled = false;
-                            button.textContent = `Convert to ${format.toUpperCase()}`;
+                converter.forEach(converter => {
+                    converter.conversions.forEach(format => {
+                        if (format === extension) {
+                            return;
                         }
-                    });
 
-                    fileActions.appendChild(button);
+                        const button = document.createElement("button");
+
+                        button.classList.add("file-action");
+                        button.textContent = `Convert to ${format.toUpperCase()}`;
+
+                        button.addEventListener("click", async () => {
+                            button.disabled = true;
+                            button.textContent = "Converting...";
+
+                            await new Promise(resolve => setTimeout(resolve, 500));
+
+                            try {
+                                await converter.convert(file, format);
+                                returnPanel.hidden = false;
+                            } catch (error) {
+                                console.error(error);
+                            } finally {
+                                button.disabled = false;
+                                button.textContent = `Convert to ${format.toUpperCase()}`;
+                            }
+                        });
+
+                        fileActions.appendChild(button);
+                    });
                 });
             }
 
