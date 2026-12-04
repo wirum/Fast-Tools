@@ -13,7 +13,6 @@ export async function convertDocument(file, format) {
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
     const isDocx = file.name.toLowerCase().endsWith(".docx");
 
-    // Extract content
     if (isDocx) {
         const result = await mammoth.extractRawText({
             arrayBuffer: await file.arrayBuffer()

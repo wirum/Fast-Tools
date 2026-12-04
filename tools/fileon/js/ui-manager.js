@@ -1,5 +1,3 @@
-import { convertImage } from "./converters/image-converter.js";
-
 export function renderConverters(converters) {
     const conversionList = document.querySelector(".conversion-list");
     converters.forEach(converter => {
@@ -73,7 +71,7 @@ export function setupFileUpload(converters) {
         selectedFiles.forEach(file => {
             const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
 
-            const converter = converters.filter(converter => {
+            const converter = converters.find(converter => {
                 return converter.formats.includes(extension);
             });
 
@@ -81,37 +79,35 @@ export function setupFileUpload(converters) {
 
             const fileActions = fileInfo.querySelector(".file-actions");
 
-            if (converter) {
-                converter.forEach(converter => {
-                    converter.conversions.forEach(format => {
-                        if (format === extension) {
-                            return;
+            if (converter && converter.convert) {
+                converter.conversions.forEach(format => {
+                    if (format === extension) {
+                        return;
+                    }
+
+                    const button = document.createElement("button");
+
+                    button.classList.add("file-action");
+                    button.textContent = `Convert to ${format.toUpperCase()}`;
+
+                    button.addEventListener("click", async () => {
+                        button.disabled = true;
+                        button.textContent = "Converting...";
+
+                        await new Promise(resolve => setTimeout(resolve, 500));
+
+                        try {
+                            await converter.convert(file, format);
+                            returnPanel.hidden = false;
+                        } catch (error) {
+                            console.error(error);
+                        } finally {
+                            button.disabled = false;
+                            button.textContent = `Convert to ${format.toUpperCase()}`;
                         }
-
-                        const button = document.createElement("button");
-
-                        button.classList.add("file-action");
-                        button.textContent = `Convert to ${format.toUpperCase()}`;
-
-                        button.addEventListener("click", async () => {
-                            button.disabled = true;
-                            button.textContent = "Converting...";
-
-                            await new Promise(resolve => setTimeout(resolve, 500));
-
-                            try {
-                                await converter.convert(file, format);
-                                returnPanel.hidden = false;
-                            } catch (error) {
-                                console.error(error);
-                            } finally {
-                                button.disabled = false;
-                                button.textContent = `Convert to ${format.toUpperCase()}`;
-                            }
-                        });
-
-                        fileActions.appendChild(button);
                     });
+
+                    fileActions.appendChild(button);
                 });
             }
 
@@ -134,7 +130,7 @@ export function setupFileUpload(converters) {
             requestAnimationFrame(() => {
                 fileList.classList.add("fade-in");
             });
-        }, 300)
+        }, 300);
     }
 
     selectFiles.addEventListener("click", () => {

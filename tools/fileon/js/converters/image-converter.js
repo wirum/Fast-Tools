@@ -44,12 +44,12 @@ export function convertImage(file, format) {
                 }, 1000);
 
             }, mimeType);
-        }
+        };
 
         image.onerror = () => {
             URL.revokeObjectURL(imageURL);
             reject(new Error("Falha ao carregar a imagem"));
-        }
+        };
 
     });
 }
