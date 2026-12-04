@@ -1,3 +1,4 @@
+
 import {
     downloadFile
 } from "../script.js";
@@ -7,63 +8,73 @@ import {
 } from "../utils/text-decoder.js";
 
 export async function convertDocument(file, format) {
-
     let content;
 
-    if (file.name.endsWith(".docx")) {
+    const isPdf = file.name.toLowerCase().endsWith(".pdf");
+    const isDocx = file.name.toLowerCase().endsWith(".docx");
+
+    // Extract content
+    if (isDocx) {
         const result = await mammoth.extractRawText({
             arrayBuffer: await file.arrayBuffer()
         });
 
         content = result.value;
-    } else {
-        const buffer = await file.arrayBuffer();
-        content = decodeText(buffer);
-    }
-
-    if (format == "docx" && file.name.toLowerCase().endsWith(".pdf")) {
+    } else if (isPdf && (format === "docx" || format === "txt")) {
         const buffer = await file.arrayBuffer();
 
         const pdf = await pdfjsLib.getDocument({
             data: buffer
         }).promise;
 
-        let content = "";
+        content = "";
 
         for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
-            const textContent = await page.getTextContext();
+            const textContent = await page.getTextContent();
 
-            const lines = textContent.items.filter(item => item.str !== undefined).map(item => item.str);
+            console.log(textContent.items.slice(0, 15));
 
-            content += lines.join(" ") + "\n";
-        }
+            console.log("Página:", i);
+            console.log("Itens encontrados:", textContent.items.length);
 
-        const paragraphs = content.split("\n").map(line => {
-            return new docx.Paragraph({
-                children: [
-                    new docx.TextRun(line)
-                ]
-            });
-        });
-        const document = new docx.Document({
-            sections: [
-                {
-                    children: paragraphs
+            const items = textContent.items.filter(item => item.str !== undefined);
 
+            const groupedLines = [];
+
+            for (const item of items) {
+                const y = item.transform[5];
+
+                let line = groupedLines.find(group => Math.abs(group.y - y) < 2.5);
+
+                if (!line) {
+                    line = {
+                        y, items: []
+                    };
+
+                    groupedLines.push(line);
                 }
-            ]
-        });
-        const blob = await docx.Packer.toBlob(document);
 
-        const filename = `${file.name.split(".").slice(0, -1).join(".")}.docx`;
+                line.items.push(item);
+            }
 
-        downloadFile(blob, filename);
+            groupedLines.sort((a, b) => b.y - a.y);
+
+            const pageLines = groupedLines.map(line => {
+                line.items.sort((a, b) => a.transform[4] - b.transform[4]);
+
+                return line.items.map(item => item.str).join(" ");
+            });
+
+            content += pageLines.join("\n") + "\n";
+        }
+    } else {
+        const buffer = await file.arrayBuffer();
+        content = decodeText(buffer);
     }
 
-
+    // TXT output
     if (format === "txt") {
-
         const blob = new Blob([content], {
             type: "text/plain;charset=utf-8"
         });
@@ -79,8 +90,9 @@ export async function convertDocument(file, format) {
         throw new Error("Unsupported conversion format");
     }
 
+    // DOCX output
     if (format === "docx") {
-        const paragraphs = content.split(/\r\n|\n|\r/).map(line => { //all types of line breaks
+        const paragraphs = content.split(/\r\n|\n|\r/).map(line => {
             return new docx.Paragraph({
                 children: [
                     new docx.TextRun(line)
@@ -105,6 +117,7 @@ export async function convertDocument(file, format) {
         return;
     }
 
+    // PDF output
     const pdfDoc = await PDFLib.PDFDocument.create();
 
     pdfDoc.registerFontkit(fontkit);
