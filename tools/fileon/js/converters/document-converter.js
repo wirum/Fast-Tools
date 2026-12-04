@@ -10,7 +10,12 @@ export async function convertDocument(file, format) {
     const content = await file.text();
 
     const pdfDoc = await PDFLib.PDFDocument.create();
-    const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+    pdfDoc.registerFontkit(fontkit);
+
+    const fontBytes = await fetch("../../assets/FileOn/fonts/NotoSans-Regular.ttf").then(response => response.arrayBuffer());
+
+    const font = await pdfDoc.embedFont(fontBytes);
 
     const page = pdfDoc.addPage();
     const { width, height } = page.getSize();

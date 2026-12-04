@@ -12,6 +12,10 @@ import {
     convertText
 } from "./converters/text-converter.js";
 
+import {
+    convertDocument
+} from "./converters/document-converter.js";
+
 
 const converters = [
     {
@@ -28,6 +32,7 @@ const converters = [
         icon: "description",
         formats: ["pdf", "docx", "txt"],
         conversions: ["pdf", "docx", "txt"],
+        convert: convertDocument
     },
     {
         id: "text",
