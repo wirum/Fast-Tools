@@ -1,13 +1,18 @@
 import {
     downloadFile
-} from "../script.js"
+} from "../script.js";
+
+import {
+    decodeText
+} from "../utils/text-decoder.js";
 
 export async function convertDocument(file, format) {
     if (format !== "pdf") {
         throw new Error("Unsupported conversion format");
     }
 
-    const content = await file.text();
+    const buffer = await file.arrayBuffer();
+    const content = decodeText(buffer);
 
     const pdfDoc = await PDFLib.PDFDocument.create();
 
@@ -26,10 +31,10 @@ export async function convertDocument(file, format) {
 
     let y = height - margin;
 
-    const lines = wrappedLines;
-
+    const originalLines = content.split("\n");
     const wrappedLines = [];
-    for (const line of lines) {
+
+    for (const line of originalLines) {
         const words = line.split(" ");
         let currentLine = "";
 
@@ -48,6 +53,8 @@ export async function convertDocument(file, format) {
 
         wrappedLines.push(currentLine);
     }
+
+    const lines = wrappedLines;
 
     for (const line of lines) {
         if (y < margin) {
