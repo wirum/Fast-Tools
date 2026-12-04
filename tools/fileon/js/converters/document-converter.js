@@ -17,16 +17,55 @@ export async function convertDocument(file, format) {
 
     const font = await pdfDoc.embedFont(fontBytes);
 
-    const page = pdfDoc.addPage();
-    const { width, height } = page.getSize();
+    const fontSize = 11;
+    const margin = 50;
+    const lineHeight = 16;
 
-    page.drawText(content, {
-        x: 50,
-        y: height - 50,
-        size: 11,
-        font,
-        maxWidth: width - 100
-    });
+    let page = pdfDoc.addPage();
+    let { width, height } = page.getSize();
+
+    let y = height - margin;
+
+    const lines = wrappedLines;
+
+    const wrappedLines = [];
+    for (const line of lines) {
+        const words = line.split(" ");
+        let currentLine = "";
+
+        for (const word of words) {
+            const testLine = currentLine ? `${currentLine} ${word}` : word;
+
+            const textWidth = font.widthOfTextAtSize(testLine, fontSize);
+
+            if (textWidth > width - margin * 2 && currentLine) {
+                wrappedLines.push(currentLine);
+                currentLine = word;
+            } else {
+                currentLine = testLine;
+            }
+        }
+
+        wrappedLines.push(currentLine);
+    }
+
+    for (const line of lines) {
+        if (y < margin) {
+            page = pdfDoc.addPage();
+            ({ width, height } = page.getSize());
+            y = height - margin;
+        }
+
+        page.drawText(line, {
+            x: margin,
+            y,
+            size: fontSize,
+            font,
+            maxWidth: width - margin * 2
+        });
+
+        y -= lineHeight;
+    }
 
     const pdfBytes = await pdfDoc.save();
 
