@@ -21,6 +21,46 @@ export async function convertDocument(file, format) {
         content = decodeText(buffer);
     }
 
+    if (format == "docx" && file.name.toLowerCase().endsWith(".pdf")) {
+        const buffer = await file.arrayBuffer();
+
+        const pdf = await pdfjsLib.getDocument({
+            data: buffer
+        }).promise;
+
+        let content = "";
+
+        for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const textContent = await page.getTextContext();
+
+            const lines = textContent.items.filter(item => item.str !== undefined).map(item => item.str);
+
+            content += lines.join(" ") + "\n";
+        }
+
+        const paragraphs = content.split("\n").map(line => {
+            return new docx.Paragraph({
+                children: [
+                    new docx.TextRun(line)
+                ]
+            });
+        });
+        const document = new docx.Document({
+            sections: [
+                {
+                    children: paragraphs
+
+                }
+            ]
+        });
+        const blob = await docx.Packer.toBlob(document);
+
+        const filename = `${file.name.split(".").slice(0, -1).join(".")}.docx`;
+
+        downloadFile(blob, filename);
+    }
+
 
     if (format === "txt") {
 
