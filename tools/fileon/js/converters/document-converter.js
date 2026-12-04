@@ -7,12 +7,38 @@ import {
 } from "../utils/text-decoder.js";
 
 export async function convertDocument(file, format) {
-    if (format !== "pdf") {
+    if (format !== "pdf" && format !== "docx") {
         throw new Error("Unsupported conversion format");
     }
 
     const buffer = await file.arrayBuffer();
     const content = decodeText(buffer);
+
+    if (format === "docx") {
+        const paragraphs = content.split(/\r\n|\n|\r/).map(line => { //all types of line breaks
+            return new docx.Paragraph({
+                children: [
+                    new docx.TextRun(line)
+                ]
+            });
+        });
+
+        const document = new docx.Document({
+            sections: [
+                {
+                    children: paragraphs
+                }
+            ]
+        });
+
+        const blob = await docx.Packer.toBlob(document);
+
+        const filename = `${file.name.split(".").slice(0, -1).join(".")}.docx`;
+
+        downloadFile(blob, filename);
+
+        return;
+    }
 
     const pdfDoc = await PDFLib.PDFDocument.create();
 
