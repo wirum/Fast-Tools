@@ -7,12 +7,37 @@ import {
 } from "../utils/text-decoder.js";
 
 export async function convertDocument(file, format) {
+
+    let content;
+
+    if (file.name.endsWith(".docx")) {
+        const result = await mammoth.extractRawText({
+            arrayBuffer: await file.arrayBuffer()
+        });
+
+        content = result.value;
+    } else {
+        const buffer = await file.arrayBuffer();
+        content = decodeText(buffer);
+    }
+
+
+    if (format === "txt") {
+
+        const blob = new Blob([content], {
+            type: "text/plain;charset=utf-8"
+        });
+
+        const filename = `${file.name.split(".").slice(0, -1).join(".")}.txt`;
+
+        downloadFile(blob, filename);
+
+        return;
+    }
+
     if (format !== "pdf" && format !== "docx") {
         throw new Error("Unsupported conversion format");
     }
-
-    const buffer = await file.arrayBuffer();
-    const content = decodeText(buffer);
 
     if (format === "docx") {
         const paragraphs = content.split(/\r\n|\n|\r/).map(line => { //all types of line breaks
