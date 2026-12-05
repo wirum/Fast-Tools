@@ -16,6 +16,9 @@ import {
     convertDocument
 } from "./converters/document-converter.js";
 
+import {
+    convertData
+} from "./converters/data-converter.js";
 
 const converters = [
     {
@@ -48,6 +51,7 @@ const converters = [
         icon: "database",
         formats: ["json", "xml", "csv"],
         conversions: ["json", "xml", "csv"],
+        convert: convertData
     },
     {
         id: "archive",

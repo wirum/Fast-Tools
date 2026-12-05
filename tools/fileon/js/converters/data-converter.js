@@ -24,6 +24,68 @@ function parseXML(node) {
     return result;
 }
 
+function parseCSV(input) {
+    let content = input.replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [];
+    let value = "";
+    let insideQuotes = false;
+
+    for (let i = 0; i < content.length; i++) {
+        const char = content[i];
+        const next = content[i + 1];
+
+        if (char === '"') {
+            if (insideQuotes && next === '"') {
+                value += '"';
+                i++;
+            } else {
+                insideQuotes = !insideQuotes;
+            }
+        }
+
+        else if (char === "," && !insideQuotes) {
+            row.push(value);
+            value = "";
+        }
+
+        else if ((char === "\n" || char === "\r") && !insideQuotes) {
+            if (char === "\r" && next === "\n") {
+                i++;
+            }
+
+            if (row.length > 0 || value !== "") {
+                row.push(value);
+                rows.push(row);
+            }
+
+            row = [];
+            value = "";
+        }
+
+        else {
+            value += char;
+        }
+    }
+
+    if (value || row.length > 0) {
+        row.push(value);
+        rows.push(row);
+    }
+
+    const headers = rows.shift();
+
+    return rows.map(values => {
+        const entry = {};
+
+        headers.forEach((header, index) => {
+            entry[header] = values[index] ?? "";
+        });
+
+        return entry;
+    });
+}
+
 export async function convertData(file, format) {
     const extension = file.name.split(".").pop().toLowerCase();
 
@@ -48,20 +110,7 @@ export async function convertData(file, format) {
     }
 
     else if (extension === "csv") {
-        const rows = content.trim().split(/\r?\n/);
-
-        const headers = rows[0].split(",");
-
-        data = rows.slice(1).map(row => {
-            const values = row.split(",");
-            const entry = {};
-
-            headers.forEach((header, index) => {
-                entry[header] = values[index];
-            });
-
-            return entry;
-        });
+        data = parseCSV(content);
     }
 
     else {
@@ -75,18 +124,71 @@ export async function convertData(file, format) {
     }
 
     else if (format === "xml") {
-        const serializer = new XMLSerializer();
+        function createXML(data, tagName) {
+            if (typeof data === "object" && data !== null) {
+                let content = "";
 
-        output = serializer.serializeToString(data);
+                Object.keys(data).forEach(key => {
+                    if (Array.isArray(data[key])) {
+                        data[key].forEach(item => {
+                            content += createXML(item, key);
+                        });
+                    } else {
+                        content += createXML(data[key], key);
+                    }
+                });
+
+                return `<${tagName}>${content}</${tagName}>`;
+            }
+
+            return `<${tagName}>${data}</${tagName}>`;
+        }
+
+        output = createXML(data, "root");
     }
 
     else if (format === "csv") {
+        if (!Array.isArray(data) || data.length === 0) {
+            throw new Error("CSV output requires a non-empty array");
+        }
+
+        if (typeof data[0] !== "object" || data[0] === null || Array.isArray(data[0])) {
+            throw new Error("Invalid data structure for CSV");
+        }
+
         const headers = Object.keys(data[0]);
 
+        const escapeCSV = value => {
+            const text = String(value ?? "");
+
+            if (/[",\r\n]/.test(text)) {
+                return `"${text.replace(/"/g, '""')}"`;
+            }
+
+            return text;
+        };
+
         const rows = data.map(entry => {
-            return headers.map(header => entry[header]).join(",");
+            return headers.map(header => {
+                return escapeCSV(entry[header]);
+            }).join(",");
         });
 
-        output = [headers.join(","), ...rows].join("\n");
+        output = [
+            headers.map(escapeCSV).join(","),
+            ...rows
+        ].join("\n");
     }
+
+    else {
+        throw new Error("Unsupported output format");
+    }
+
+    const blob = new Blob(["\uFEFF", output], {
+        type: "text/csv;charset=utf-8"
+    });
+
+    const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
+
+    downloadFile(blob, filename);
 }
