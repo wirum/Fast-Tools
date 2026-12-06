@@ -86,6 +86,34 @@ function parseCSV(input) {
     });
 }
 
+function escapeXML(value) { //caracteres especiais
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+}
+
+function createXML(data, tagName) {
+    if (!/^[a-zA-Z_][\w.:-]*$/.test(tagName)) {
+        throw new Error(`Invalid XML tag name: ${tagName}`);
+    }
+
+    if (typeof data === "object" && data !== null) {
+        let content = "";
+
+        Object.keys(data).forEach(key => {
+            if (Array.isArray(data[key])) {
+                data[key].forEach(item => {
+                    content += createXML(item, key);
+                });
+            } else {
+                content += createXML(data[key], key);
+            }
+        });
+
+        return `<${tagName}>${content}</${tagName}>`;
+    }
+
+    return `<${tagName}>${escapeXML(data)}</${tagName}>`;
+}
+
 export async function convertData(file, format) {
     const extension = file.name.split(".").pop().toLowerCase();
 
@@ -124,26 +152,6 @@ export async function convertData(file, format) {
     }
 
     else if (format === "xml") {
-        function createXML(data, tagName) {
-            if (typeof data === "object" && data !== null) {
-                let content = "";
-
-                Object.keys(data).forEach(key => {
-                    if (Array.isArray(data[key])) {
-                        data[key].forEach(item => {
-                            content += createXML(item, key);
-                        });
-                    } else {
-                        content += createXML(data[key], key);
-                    }
-                });
-
-                return `<${tagName}>${content}</${tagName}>`;
-            }
-
-            return `<${tagName}>${data}</${tagName}>`;
-        }
-
         output = createXML(data, "root");
     }
 
@@ -174,18 +182,31 @@ export async function convertData(file, format) {
             }).join(",");
         });
 
-        output = [
-            headers.map(escapeCSV).join(","),
-            ...rows
-        ].join("\n");
+        output = [headers.map(escapeCSV).join(","), ...rows].join("\n");
     }
 
     else {
         throw new Error("Unsupported output format");
     }
 
-    const blob = new Blob(["\uFEFF", output], {
-        type: "text/csv;charset=utf-8"
+    let mimeType = "text/plain;charset=utf-8";
+    let fileContent = output;
+
+    if (format === "json") {
+        mimeType = "application/json;charset=utf-8";
+    }
+
+    else if (format === "xml") {
+        mimeType = "application/xml;charset=utf-8";
+    }
+
+    else if (format === "csv") {
+        mimeType = "text/csv;charset=utf-8";
+        fileContent = "\uFEFF" + output;
+    }
+
+    const blob = new Blob([fileContent], {
+        type: mimeType
     });
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;

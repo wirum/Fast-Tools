@@ -1,0 +1,104 @@
+[1mdiff --git a/tools/fileon/js/converters/data-converter.js b/tools/fileon/js/converters/data-converter.js[m
+[1mindex e23a2aa..efe4a2a 100644[m
+[1m--- a/tools/fileon/js/converters/data-converter.js[m
+[1m+++ b/tools/fileon/js/converters/data-converter.js[m
+[36m@@ -86,6 +86,34 @@[m [mfunction parseCSV(input) {[m
+     });[m
+ }[m
+ [m
+[32m+[m[32mfunction escapeXML(value) { //caracteres especiais[m
+[32m+[m[32m    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mfunction createXML(data, tagName) {[m
+[32m+[m[32m    if (!/^[a-zA-Z_][\w.-]*$/.test(tagName)) {[m
+[32m+[m[32m        throw new Error(`Invalid XML tag name: ${tagName}`);[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    if (typeof data === "object" && data !== null) {[m
+[32m+[m[32m        let content = "";[m
+[32m+[m
+[32m+[m[32m        Object.keys(data).forEach(key => {[m
+[32m+[m[32m            if (Array.isArray(data[key])) {[m
+[32m+[m[32m                data[key].forEach(item => {[m
+[32m+[m[32m                    content += createXML(item, key);[m
+[32m+[m[32m                });[m
+[32m+[m[32m            } else {[m
+[32m+[m[32m                content += createXML(data[key], key);[m
+[32m+[m[32m            }[m
+[32m+[m[32m        });[m
+[32m+[m
+[32m+[m[32m        return `<${tagName}>${content}</${tagName}>`;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    return `<${tagName}>${escapeXML(data)}</${tagName}>`;[m
+[32m+[m[32m}[m
+[32m+[m
+ export async function convertData(file, format) {[m
+     const extension = file.name.split(".").pop().toLowerCase();[m
+ [m
+[36m@@ -124,26 +152,6 @@[m [mexport async function convertData(file, format) {[m
+     }[m
+ [m
+     else if (format === "xml") {[m
+[31m-        function createXML(data, tagName) {[m
+[31m-            if (typeof data === "object" && data !== null) {[m
+[31m-                let content = "";[m
+[31m-[m
+[31m-                Object.keys(data).forEach(key => {[m
+[31m-                    if (Array.isArray(data[key])) {[m
+[31m-                        data[key].forEach(item => {[m
+[31m-                            content += createXML(item, key);[m
+[31m-                        });[m
+[31m-                    } else {[m
+[31m-                        content += createXML(data[key], key);[m
+[31m-                    }[m
+[31m-                });[m
+[31m-[m
+[31m-                return `<${tagName}>${content}</${tagName}>`;[m
+[31m-            }[m
+[31m-[m
+[31m-            return `<${tagName}>${data}</${tagName}>`;[m
+[31m-        }[m
+[31m-[m
+         output = createXML(data, "root");[m
+     }[m
+ [m
+[36m@@ -174,18 +182,31 @@[m [mexport async function convertData(file, format) {[m
+             }).join(",");[m
+         });[m
+ [m
+[31m-        output = [[m
+[31m-            headers.map(escapeCSV).join(","),[m
+[31m-            ...rows[m
+[31m-        ].join("\n");[m
+[32m+[m[32m        output = [headers.map(escapeCSV).join(","), ...rows].join("\n");[m
+     }[m
+ [m
+     else {[m
+         throw new Error("Unsupported output format");[m
+     }[m
+ [m
+[31m-    const blob = new Blob(["\uFEFF", output], {[m
+[31m-        type: "text/csv;charset=utf-8"[m
+[32m+[m[32m    let mimeType = "text/plain;charset=utf-8";[m
+[32m+[m[32m    let fileContent = output;[m
+[32m+[m
+[32m+[m[32m    if (format === "json") {[m
+[32m+[m[32m        mimeType = "application/json;charset=utf-8";[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    else if (format === "xml") {[m
+[32m+[m[32m        mimeType = "application/xml;charset=utf-8";[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    else if (format === "csv") {[m
+[32m+[m[32m        mimeType = "text/csv.charset=utf-8";[m
+[32m+[m[32m        fileContent = "\uFEFF" + output;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    const blob = new Blob([fileContent], {[m
+[32m+[m[32m        type: mimeType[m
+     });[m
+ [m
+     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;[m
