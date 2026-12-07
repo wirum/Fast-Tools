@@ -1,58 +1,113 @@
 # Fast Tools
 
-A Simple tools hub with a big use on a daily routine!
+A collection of lightweight browser-based tools designed to make everyday tasks easier. Fast Tools brings together different utilities in one place, focusing on simplicity, accessibility, and practical functionality.
 
-Fast Tools is a collection of small tools I made to make everyday tasks a little easier. It currently has Chrono, a time utility; Calcify, a calculator with its own expression engine and step-by-step calculations; and Odd or Even, a simple number checker. I built everything using HTML, CSS, and JavaScript, with Lucide and Bootstrap for icons and some styling. You don't need to install anything to use it, just open the [website](https://wirum.github.io/Fast-Tools/), pick a tool and start using it!
+The project currently includes five tools: Chrono, Calcify, Odd or Even, Graph, and FileOn. Each tool has its own purpose and interface, and everything runs directly in the browser without requiring installation.
 
-## Features
+**Website:** [Open Fast Tools](https://wirum.github.io/Fast-Tools/)
 
-- Timer and chronometer on Chrono, with lap times and real time clock (based on your UTC time)
-- Step-by-step calculation on Calcify with **HowTo**
-- Odd/even checker
+## Tools
+
+### Chrono
+
+A time utility combining several features in one interface.
+
+- Stopwatch with lap tracking
+- Countdown timer
+- Pomodoro timer
+- Live local clock
+
+![Chrono screenshot](assets/Chrono/Current1.png)
+
+### Calcify
+
+A calculator with a custom-built expression engine, designed to provide more than just numerical results.
+
+- Mathematical expression evaluation
+- Step-by-step calculations with **HowTo**
+- Calculation history
+- Tools for everyday mathematics
+
+![Calcify screenshot](tools/calcify/assets/images/Current.png)
+
+### Odd or Even
+
+A simple number checker that determines whether an integer is odd or even.
+
+- Instant number checking
+- Straightforward interface
+- Quick results
+
+![Odd or Even screenshot](assets/Odd/Current.png)
+
+### Graph
+
+A chart creation tool for building and customizing data visualizations.
+
+- Multiple chart types and visualization options
+- Customizable datasets
+- Independent chart configuration
+- Data import and export
+- Customizable chart appearance
+
+![Graph screenshot](assets/Graph/Current1.png)
+
+### FileOn
+
+A browser-based file converter that processes files locally without uploading them to an external server.
+
+- Image conversions (PNG, JPG, JPEG, WEBP)
+- Document conversions (PDF, DOCX, TXT)
+- Data conversions (JSON, XML, CSV)
+- Drag-and-drop file selection
+- Multiple file selection
+
+Some data conversions are still partially implemented. Archive conversions are not currently supported.
+
+![FileOn screenshot](assets/FileOn/Current.png)
 
 ## Technologies
+
+Fast Tools is built primarily with:
 
 - HTML
 - CSS
 - JavaScript
 
-Uses Bootstrap for the icons and some other styling.
+**Libraries and frameworks:**
+
+- Bootstrap
+- Lucide
+- ApexCharts
+- pdf-lib
+- PDF.js
+- Mammoth
+- DOCX
+
+Different tools use different libraries depending on their functionality.
 
 ## How to use
 
-Open the first index or open the website [Here!](https://wirum.github.io/Fast-Tools/)
+You can access Fast Tools directly through the [website](https://wirum.github.io/Fast-Tools/).
 
-## Screenshots
+1. Open the website.
+2. Browse the available tools.
+3. Select the tool you want to use.
+4. Follow the instructions provided by its interface.
 
-### Current
+No installation is required.
 
-![Current FastTools](assets/images/Current.png)
+## Running locally
 
-### Current Calcify
+You can clone or download this repository and open the main `index.html` file in your browser.
 
-![CalcifyV3 screenshot](tools/calcify/assets/images/Current.png)
+For local development, you can also use a development server such as VS Code Live Server.
 
-A custom-built calculator with a dedicated expression engine, calculation history, and useful tools for everyday math.
+Some features rely on external libraries, which may require an internet connection depending on how they are loaded.
 
-### Current Odd or Even
+## AI declarations
 
-![Odd or Even screenshot](assets/Odd/Current.png)
-
-A simple tool that checks whether a number is odd or even, with a clean and straightforward interface.
-
-### Current Chrono
-
-![Odd or Even screenshot](assets/Chrono/Current1.png)
-
-A time utility featuring a live local clock, stopwatch with lap tracking, countdown timer, and Pomodoro timer.
-
-### Current Graph
-
-A versatile chart creation tool featuring multiple visualization types, customizable datasets, independent chart configuration, and data import/export capabilities.
-
-![Graph screenshot](assets/Graph/Current1.png)
-
-### Current FileOn
+AI was used for debugging assistance and as a guide for technical research. All project code is original.
 
 ## License
 
