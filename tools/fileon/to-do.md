@@ -1,0 +1,70 @@
+# Bugs encountered
+
+## Landing page card
+
+- Missing mobile responsitivity, the icons dont work on mobile
+    - Check the CSS rules
+
+## Page
+
+- Missing favicon
+    - Create one and add 
+
+## Archive Conversions
+
+- Not even implemented yet
+    - Add archive conversion
+
+## Data Conversions
+
+- No JSON --> XML (Error: Invalid XML tag name: 0)
+- No CSV --> XML (Error: Invalid XML tag name: 0)
+    - Need to add xml conversions
+
+## Document Conversions
+
+- No .odt conversion
+    - Add it to documents
+
+## Left sidebar conversion buttons
+
+- Clickable, but doesn't takes you anywhere.
+    - Need to make it bring you to specific conversions
+
+## Mobile
+
+- Everything works, but it is not responsive, as the drag'n drop wont ever work on a mobile.
+    - Remove the drag drop feature for mobile and add a side menu and a variable dropdown click zone and remove the drop zone 
+
+# To - Do
+
+## Phase 1
+
+[ ] Add a favicon (easy)
+[ ] Research .ODT possibility
+[ ] Check the CSS rules
+
+## Phase 2
+
+[ ] Left sidebar Conversion buttons working
+[ ] Mobile responsiveness
+[ ] Mobile icon problem in landing page
+
+## Phase 3
+
+[ ] Solve the XML conversion
+[ ] Add archive conversion
+
+## Phase 4
+
+[ ] Add .ODT (if possible)
+
+# Features (maybe)
+
+- Add a preview of the file you have chosen (images)
+    - On case of files use icons
+
+- Multiple conversion
+    - Add lots of files to convert everything in a batch
+
+- Add high resolution .ICO conversion (till 256×256)
