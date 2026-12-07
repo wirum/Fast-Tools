@@ -297,7 +297,8 @@ header {
 .calcify-art,
 .terra-art,
 .chrono-art,
-.graph-art {
+.graph-art,
+.fileon-art {
     position: absolute;
     right: 55px;
     top: 50%;
@@ -322,7 +323,8 @@ header {
 .calcify-art span,
 .terra-art span,
 .chrono-art span,
-.graph-art span {
+.graph-art span,
+.fileon-art span {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -330,7 +332,8 @@ header {
 .tool-card:hover .calcify-art,
 .tool-card:hover .terra-art,
 .tool-card:hover .chrono-art,
-.tool-card:hover .graph-art {
+.tool-card:hover .graph-art,
+.tool-card:hover .fileon-art {
     opacity: 0.16;
 }
 
@@ -371,7 +374,9 @@ header {
 }
 
 .terra-art i,
-.chrono-art i {
+.chrono-art i,
+.graph-art i,
+.fileon-art i {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
 }
@@ -425,21 +430,12 @@ header {
     transform: rotate(4deg) translate(-6px, 32px) scale(1.08);
 }
 
-.graph-art .bi {
-    display: inline-block;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+.tool-card:hover .graph-art i:nth-child(1) {
+    transform: rotate(-12deg) translate(-14px, -20px);
 }
 
-.tool-card:hover .graph-art .bi:nth-child(1) {
-    transform: rotate(-12deg) translateY(-5px);
-}
-
-.tool-card:hover .graph-art .bi:nth-child(2) {
-    transform: rotate(10deg) translateY(4px);
-}
-
-.tool-card:hover .graph-art .bi:nth-child(3) {
-    transform: rotate(-8deg) translateY(-3px);
+.tool-card:hover .graph-art i:nth-child(2) {
+    transform: rotate(10deg) translate(16px, 18px);
 }
 
 .odd-art {
@@ -466,6 +462,27 @@ header {
 
 .tool-card:hover .sign-icon {
     transform: rotate(-8deg) translate(10px, 45px) scale(1.17);
+}
+
+.fileon-art {
+    gap: 28px;
+    font-size: 4.8rem;
+}
+
+.fileon-art i:nth-child(1) {
+    transform: rotate(-12deg) translate(-5px, -8px);
+}
+
+.fileon-art i:nth-child(2) {
+    transform: rotate(8deg) translate(5px, 8px);
+}
+
+.tool-card:hover .fileon-art i:nth-child(1) {
+    transform: rotate(-12deg) translate(-18px, -22px);
+}
+
+.tool-card:hover .fileon-art i:nth-child(2) {
+    transform: rotate(12deg) translate(18px, 20px);
 }
 
 .about-section h2 {
@@ -539,52 +556,4 @@ footer p {
 
 .development .tool-status {
     font-weight: 600;
-}
-
-.fileon-art {
-    position: absolute;
-    right: 55px;
-    top: 50%;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transform: translateY(-50%);
-    font-size: 4rem;
-    color: var(--accent);
-    opacity: 0.09;
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-}
-
-.fileon-art i {
-    display: inline-block;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.tool-card:hover .fileon-art {
-    opacity: 0.16;
-}
-
-.tool-card:hover .fileon-art i:nth-child(1) {
-    transform: translate(-12px, -18px) rotate(-12deg);
-}
-
-.tool-card:hover .fileon-art i:nth-child(2) {
-    transform: translate(8px, 14px) rotate(12deg);
-}
-
-.tool-card:hover .fileon-art i:nth-child(3) {
-    transform: translate(16px, -12px) rotate(-10deg);
-}
-
-.tool-card:hover .graph-art .bi:nth-child(1) {
-    transform: rotate(-20deg) translate(-14px, -20px);
-}
-
-.tool-card:hover .graph-art .bi:nth-child(2) {
-    transform: rotate(16deg) translate(12px, 18px);
-}
-
-.tool-card:hover .graph-art .bi:nth-child(3) {
-    transform: rotate(-14deg) translate(20px, -16px);
 }
