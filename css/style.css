@@ -540,3 +540,51 @@ footer p {
 .development .tool-status {
     font-weight: 600;
 }
+
+.fileon-art {
+    position: absolute;
+    right: 55px;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(-50%);
+    font-size: 4rem;
+    color: var(--accent);
+    opacity: 0.09;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.fileon-art i {
+    display: inline-block;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tool-card:hover .fileon-art {
+    opacity: 0.16;
+}
+
+.tool-card:hover .fileon-art i:nth-child(1) {
+    transform: translate(-12px, -18px) rotate(-12deg);
+}
+
+.tool-card:hover .fileon-art i:nth-child(2) {
+    transform: translate(8px, 14px) rotate(12deg);
+}
+
+.tool-card:hover .fileon-art i:nth-child(3) {
+    transform: translate(16px, -12px) rotate(-10deg);
+}
+
+.tool-card:hover .graph-art .bi:nth-child(1) {
+    transform: rotate(-20deg) translate(-14px, -20px);
+}
+
+.tool-card:hover .graph-art .bi:nth-child(2) {
+    transform: rotate(16deg) translate(12px, 18px);
+}
+
+.tool-card:hover .graph-art .bi:nth-child(3) {
+    transform: rotate(-14deg) translate(20px, -16px);
+}

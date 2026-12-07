@@ -202,7 +202,12 @@ footer img {
     gap: 4px;
 }
 
-.conversion-item {
+.observation {
+    font-style: italic;
+}
+
+.conversion-item,
+.observation {
     display: flex;
     align-items: center;
     gap: 12px;
