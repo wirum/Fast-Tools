@@ -1,4 +1,4 @@
-export function renderConverters(converters) {
+export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
     converters.forEach(converter => {
         const button = document.createElement("button");
@@ -6,12 +6,20 @@ export function renderConverters(converters) {
         button.classList.add("conversion-item");
         button.dataset.converter = converter.id;
 
+        button.addEventListener("click", () => {
+            if (currentPage) {
+                window.location.href = `../${converter.path}`;
+            } else {
+                window.location.href = converter.path;
+            }
+        });
+
         button.innerHTML = `
-                <span class="material-symbols-outlined">
-                    ${converter.icon}
-                </span>
-                ${converter.name}
-            `;
+                    <span class="material-symbols-outlined">
+                        ${converter.icon}
+                    </span>
+                    ${converter.name}
+                `;
 
         conversionList.appendChild(button);
     });

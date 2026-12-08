@@ -27,6 +27,7 @@ const converters = [
         icon: "image",
         formats: ["png", "jpg", "jpeg", "webp"],
         conversions: ["png", "jpg", "jpeg", "webp"],
+        path: "pages/images.html",
         convert: convertImage
     },
     {
@@ -35,6 +36,7 @@ const converters = [
         icon: "description",
         formats: ["pdf", "docx", "txt"],
         conversions: ["pdf", "docx", "txt"],
+        path: "pages/documents.html",
         convert: convertDocument
     },
     {
@@ -43,6 +45,7 @@ const converters = [
         icon: "text_fields",
         formats: ["txt", "md", "html"],
         conversions: ["txt", "md", "html"],
+        path: "pages/texts.html",
         convert: convertText
     },
     {
@@ -51,14 +54,16 @@ const converters = [
         icon: "database",
         formats: ["json", "xml", "csv"],
         conversions: ["json", "xml", "csv"],
+        path: "pages/data.html",
         convert: convertData
     },
     {
-        id: "archive",
-        name: "Archive Converter",
+        id: "compresseds",
+        name: "Compressed files Converter",
         icon: "folder_zip",
         formats: ["zip", "tar", "gz"],
         conversions: ["zip", "tar", "gz"],
+        path: "pages/compresseds.html"
     }
 ];
 
@@ -78,6 +83,8 @@ export function downloadFile(blob, filename) {
     }, 1000);
 }
 
-renderConverters(converters);
+const currentPage = document.body.dataset.page;
+
+renderConverters(converters, currentPage);
 setupDropdown();
 setupFileUpload(converters);

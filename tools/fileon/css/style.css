@@ -108,6 +108,54 @@ footer img {
     height: auto;
 }
 
+/* Botões */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+
+    border: 2px solid transparent;
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.button,
+.button:hover {
+    text-decoration: none;
+}
+
+/*fundo claro, texto escuro*/
+.button-primary {
+    background: var(--accent);
+    color: var(--bg-primary);
+    border-color: var(--accent);
+}
+
+.button-primary:hover {
+    filter: brightness(1.1);
+}
+
+/*fundo escuro, texto claro*/
+.button-secondary {
+    background: var(--bg-accent-surface);
+    color: var(--accent);
+    border-color: var(--border);
+}
+
+.button-secondary:hover {
+    background: var(--bg-surface);
+    border-color: var(--accent);
+}
+
 .logo-icon {
     color: var(--accent);
     font-size: 28px;
