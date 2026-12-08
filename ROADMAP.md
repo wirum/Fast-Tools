@@ -68,10 +68,10 @@
 
 ## FileOn (useful!)
 
-- [ ] Define supported formats
-- [ ] Build interface
-- [ ] Implement first conversions
-- [ ] Download converted files
+- [x] Define supported formats
+- [x] Build interface
+- [x] Implement first conversions
+- [x] Download converted files
 
 ## Terra Tracker (this boutta be fire)
 

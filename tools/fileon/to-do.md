@@ -40,15 +40,15 @@
 
 ## Phase 1
 
-[ ] Add a favicon (easy)
-[ ] Research .ODT possibility
-[ ] Check the CSS rules
+- [o] ~~Add a favicon (easy)~~ (later on)
+- [x] Research .ODT possibility (possible!)
+- [x] Check the CSS rules (not found any problem atm)
 
 ## Phase 2
 
-[ ] Left sidebar Conversion buttons working
+[x] Left sidebar Conversion buttons working
 [ ] Mobile responsiveness
-[ ] Mobile icon problem in landing page
+[x] Mobile icon problem in landing page (not found any problem atm)
 
 ## Phase 3
 
