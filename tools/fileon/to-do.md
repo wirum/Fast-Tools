@@ -46,13 +46,24 @@
 
 ## Phase 2
 
-[x] Left sidebar Conversion buttons working
-[ ] Mobile responsiveness
+[o] Left sidebar Conversion buttons working
+    [x] Images
+    [ ] Archive
+    [ ] Documents
+    [x] Data
+    [ ] Text
+[o] Add errorModal to the dedicated conversion pages
+    [x] Images
+    [ ] Archive
+    [ ] Documents
+    [ ] Data
+    [ ] Text
+[?] Mobile responsiveness
 [x] Mobile icon problem in landing page (not found any problem atm)
 
 ## Phase 3
 
-[ ] Solve the XML conversion
+[x] Solve the XML conversion
 [ ] Add archive conversion
 
 ## Phase 4
