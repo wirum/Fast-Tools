@@ -5,7 +5,7 @@ import {
 function parseXML(node) {
     const result = {};
 
-    node.children.forEach(child => {
+    for (const child of node.children) {
         if (result[child.tagName]) {
             if (!Array.isArray(result[child.tagName])) {
                 result[child.tagName] = [result[child.tagName]];
@@ -15,7 +15,7 @@ function parseXML(node) {
         } else {
             result[child.tagName] = parseXML(child);
         }
-    });
+    };
 
     if (Object.keys(result).length === 0) {
         return node.textContent;
@@ -90,9 +90,22 @@ function escapeXML(value) { //caracteres especiais
     return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
+
 function createXML(data, tagName) {
+    console.log("[FileOn] XML tag name:", tagName);
+
     if (!/^[a-zA-Z_][\w.:-]*$/.test(tagName)) {
         throw new Error(`Invalid XML tag name: ${tagName}`);
+    }
+
+    if (Array.isArray(data)) {
+        let content = "";
+
+        for (const item of data) {
+            content += createXML(item, "item");
+        }
+
+        return `<${tagName}>${content}</${tagName}>`;
     }
 
     if (typeof data === "object" && data !== null) {
@@ -111,39 +124,39 @@ function createXML(data, tagName) {
         return `<${tagName}>${content}</${tagName}>`;
     }
 
-    return `<${tagName}>${escapeXML(data)}</${tagName}>`;
+    return `<${tagName}>${escapeXML(data ?? "")}</${tagName}>`;
 }
 
 export async function convertData(file, format) {
     const extension = file.name.split(".").pop().toLowerCase();
 
-    const content = await file.text();
+    console.log("[FileOn] File received:", file.name);
+    console.log("[FileOn] File extension:", extension);
+    console.log("[FileOn] Output format:", format);
+
+    const content = await file.text()
+    console.log("[FileOn] Input content:", content.slice(0, 100));
 
     let data;
 
     if (extension === "json") {
         data = JSON.parse(content);
-    }
-
-    else if (extension === "xml") {
+    } else if (extension === "xml") {
         const parser = new DOMParser();
-
         const xml = parser.parseFromString(content, "application/xml");
 
         if (xml.querySelector("parsererror")) {
-            throw new Error("Invalid XML file");
+            throw new Error("Invalid XML file.");
         }
 
         data = parseXML(xml.documentElement);
-    }
-
-    else if (extension === "csv") {
+    } else if (extension === "csv") {
         data = parseCSV(content);
+    } else {
+        throw new Error(`Unsupported input format: ${extension}`);
     }
 
-    else {
-        throw new Error("Unsupported input format");
-    }
+    console.log("[FileOn] Conversion data:", data);
 
     let output;
 
@@ -157,11 +170,11 @@ export async function convertData(file, format) {
 
     else if (format === "csv") {
         if (!Array.isArray(data) || data.length === 0) {
-            throw new Error("CSV output requires a non-empty array");
+            throw new Error("CSV output requires a non-empty array.");
         }
 
         if (typeof data[0] !== "object" || data[0] === null || Array.isArray(data[0])) {
-            throw new Error("Invalid data structure for CSV");
+            throw new Error("Invalid data structure for CSV.");
         }
 
         const headers = Object.keys(data[0]);
@@ -186,11 +199,10 @@ export async function convertData(file, format) {
     }
 
     else {
-        throw new Error("Unsupported output format");
+        throw new Error(`Unsupported output format: ${format}`);
     }
 
     let mimeType = "text/plain;charset=utf-8";
-    let fileContent = output;
 
     if (format === "json") {
         mimeType = "application/json;charset=utf-8";
@@ -202,12 +214,15 @@ export async function convertData(file, format) {
 
     else if (format === "csv") {
         mimeType = "text/csv;charset=utf-8";
+    }
+
+    let fileContent = output;
+
+    if (format === "csv") {
         fileContent = "\uFEFF" + output;
     }
 
-    const blob = new Blob([fileContent], {
-        type: mimeType
-    });
+    const blob = new Blob([fileContent], { type: mimeType });
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
