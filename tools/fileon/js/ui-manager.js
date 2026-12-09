@@ -107,6 +107,10 @@ export function setupFileUpload(converters) {
                 return converter.formats.includes(extension);
             });
 
+            console.log("[FileOn] File received:", file.name);
+            console.log("[FileOn] File extension:", extension);
+            console.log("[FileOn] Converter selected:", converter ? converter.id : "none");
+
             const fileInfo = fileTemplate.content.cloneNode(true);
 
             const fileActions = fileInfo.querySelector(".file-actions");
@@ -125,6 +129,8 @@ export function setupFileUpload(converters) {
                     button.addEventListener("click", async () => {
                         button.disabled = true;
                         button.textContent = "Converting...";
+
+                        console.log("[FileOn] Conversion selected:", format);
 
                         await new Promise(resolve => setTimeout(resolve, 500));
 

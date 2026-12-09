@@ -102,6 +102,8 @@ export function downloadFile(blob, filename) {
     link.click();
     link.remove();
 
+    console.log("[FileOn] Conversion completed:", filename);
+
     setTimeout(() => {
         URL.revokeObjectURL(fileURL);
     }, 1000);

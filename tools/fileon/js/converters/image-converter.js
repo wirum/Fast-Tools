@@ -2,6 +2,11 @@ import { getFileType } from "../script.js";
 import { showError } from "../utils/errors.js";
 
 export function convertImage(file, format) {
+    console.log("[FileOn] File received:", file.name);
+    console.log("[FileOn] File extension:", file.name.split(".").pop().toLowerCase());
+    console.log("[FileOn] Input content:", "(binary image; text preview unavailable)");
+    console.log("[FileOn] Output format:", format);
+
     return new Promise((resolve, reject) => {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
@@ -40,6 +45,7 @@ export function convertImage(file, format) {
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
+                console.log("[FileOn] Conversion completed:", link.download);
                 resolve(blob);
 
                 setTimeout(() => {

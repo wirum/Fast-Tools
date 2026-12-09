@@ -8,6 +8,10 @@ import {
 } from "../utils/text-decoder.js";
 
 export async function convertDocument(file, format) {
+    console.log("[FileOn] File received:", file.name);
+    console.log("[FileOn] File extension:", file.name.split(".").pop().toLowerCase());
+    console.log("[FileOn] Output format:", format);
+
     let content;
 
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
@@ -71,6 +75,8 @@ export async function convertDocument(file, format) {
         const buffer = await file.arrayBuffer();
         content = decodeText(buffer);
     }
+
+    console.log("[FileOn] Input content:", content.slice(0, 100));
 
     // TXT output
     if (format === "txt") {
