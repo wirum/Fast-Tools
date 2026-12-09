@@ -56,7 +56,7 @@
     [x] Images
     [ ] Archive
     [ ] Documents
-    [ ] Data
+    [x] Data
     [ ] Text
 [?] Mobile responsiveness
 [x] Mobile icon problem in landing page (not found any problem atm)
