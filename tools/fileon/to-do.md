@@ -48,10 +48,10 @@
 
 [o] Left sidebar Conversion buttons working
     [x] Images
-    [ ] Archive
-    [ ] Documents
+    [x] Archive
+    [x] Documents
     [x] Data
-    [ ] Text
+    [x] Text
 [o] Add errorModal to the dedicated conversion pages
     [x] Images
     [ ] Archive
@@ -69,7 +69,7 @@
 
 ## Phase 4
 
-[ ] Add .ODT (if possible)
+[x] Add .ODT
 
 # Features (maybe)
 

@@ -16,6 +16,7 @@ export async function convertDocument(file, format) {
 
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
     const isDocx = file.name.toLowerCase().endsWith(".docx");
+    const isODT = file.name.toLowerCase().endsWith(".odt");
 
     if (isDocx) {
         const result = await mammoth.extractRawText({
@@ -23,6 +24,8 @@ export async function convertDocument(file, format) {
         });
 
         content = result.value;
+    } else if (isODT) {
+        content = await extractODT(file);
     } else if (isPdf && (format === "docx" || format === "txt")) {
         const buffer = await file.arrayBuffer();
 
@@ -192,4 +195,62 @@ export async function convertDocument(file, format) {
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.pdf`;
 
     downloadFile(blob, filename);
+}
+
+
+// what the hell is this thing bruh
+const textNamespace = "urn:oasis:names:tc:opendocument:xmlns:text:1.0";
+
+function extractODTText(node) {
+    let text = "";
+
+    for (const child of node.childNodes) {
+        if (child.nodeType === Node.TEXT_NODE) {
+            text += child.textContent;
+        } else if (child.nodeType === Node.ELEMENT_NODE) {
+            if (child.namespaceURI === textNamespace) {
+                if (child.localName === "s") {
+                    const count = Number(child.getAttributeNS(textNamespace, "c")) || 1;
+                    text += " ".repeat(count);
+                } else if (child.localName === "tab") {
+                    text += "\t";
+                } else if (child.localName === "line-break") {
+                    text += "\n";
+                } else {
+                    text += extractODTText(child);
+                }
+            } else {
+                text += extractODTText(child);
+            }
+        }
+    }
+
+    return text;
+}
+
+async function extractODT(file) {
+    const archive = await JSZip.loadAsync(await file.arrayBuffer());
+    const contentFile = archive.file("content.xml");
+
+    if (!contentFile) {
+        throw new Error("Invalid ODT file: content.xml not found.");
+    }
+
+    const xmlContent = await contentFile.async("text");
+    const parser = new DOMParser();
+    const xml = parser.parseFromString(xmlContent, "application/xml");
+
+    if (xml.querySelector("parsererror")) {
+        throw new Error("Invalid ODT content.xml.");
+    }
+
+    const paragraphs = Array.from(xml.getElementsByTagName("*"))
+        .filter(element =>
+            element.namespaceURI === textNamespace &&
+            (element.localName === "p" || element.localName === "h")
+        );
+
+    return paragraphs
+        .map(paragraph => extractODTText(paragraph))
+        .join("\n");
 }

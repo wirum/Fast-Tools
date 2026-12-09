@@ -34,7 +34,7 @@ const converters = [
         id: "document",
         name: "Document Converter",
         icon: "description",
-        formats: ["pdf", "docx", "txt"],
+        formats: ["pdf", "docx", "txt", "odt"],
         conversions: ["pdf", "docx", "txt"],
         path: "pages/documents.html",
         convert: convertDocument
