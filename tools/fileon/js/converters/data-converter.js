@@ -1,5 +1,5 @@
 import {
-    downloadFile
+    downloadFile,
 } from "../script.js";
 
 function parseXML(node) {

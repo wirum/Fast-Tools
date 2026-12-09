@@ -98,6 +98,29 @@ export function setupFileUpload(converters) {
             }
         }
 
+        if (document.body.dataset.page === "data") {
+            const dataConverter = converters.find(converter => converter.id === "data");
+
+            if (!dataConverter) {
+                throw new Error("Data converter configuration is missing.");
+            }
+
+            const unsupportedFile = selectedFiles.find(file => {
+                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+                return !dataConverter.formats.includes(extension);
+            });
+
+            if (unsupportedFile) {
+                showError(
+                    "Invalid file type",
+                    "This file is not supported by the data converter.",
+                    `File received: ${unsupportedFile.name}`
+                );
+
+                return;
+            }
+        }
+
         fileList.innerHTML = "";
 
         selectedFiles.forEach(file => {
@@ -138,7 +161,11 @@ export function setupFileUpload(converters) {
                             await converter.convert(file, format);
                             returnPanel.hidden = false;
                         } catch (error) {
-                            console.error(error);
+                            showError(
+                                "Conversion failed",
+                                "An error occurred while converting this file.",
+                                error.message
+                            );
                         } finally {
                             button.disabled = false;
                             button.textContent = `Convert to ${format.toUpperCase()}`;

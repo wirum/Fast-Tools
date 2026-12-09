@@ -64,6 +64,7 @@
 ## Phase 3
 
 [x] Solve the XML conversion
+[ ] Check if dedicated pages's dropdown still works
 [ ] Add archive conversion
 
 ## Phase 4
