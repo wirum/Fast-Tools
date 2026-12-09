@@ -1,3 +1,6 @@
+import { getFileType } from "../script.js";
+import { showError } from "../utils/errors.js";
+
 export function convertImage(file, format) {
     return new Promise((resolve, reject) => {
         const image = new Image();
@@ -53,3 +56,40 @@ export function convertImage(file, format) {
 
     });
 }
+
+function setupImageConverter() {
+    const convertButton = document.querySelector(".convert-files");
+
+    convertButton.addEventListener("click", async () => {
+        const fileInput = document.querySelector(".file-input");
+        const files = fileInput.files;
+
+        if (files.length === 0) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        const file = files[0];
+        const extension = file.name.split(".").pop().toLowerCase();
+        const extensionType = getFileType(extension);
+
+        if (extensionType !== "image") {
+            showError(
+                "Invalid file type",
+                "This file is not supported by the image converter.",
+                `File received: ${file.name}`
+            );
+
+            return;
+        }
+
+        const outputFormat = document.querySelector(".output-format").value;
+
+        await convertImage(file, outputFormat)
+    });
+}
+
+if (document.body.dataset.page === "images") {
+    setupImageConverter();
+}
+

@@ -1,3 +1,5 @@
+import { showError } from "./utils/errors.js";
+
 export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
     converters.forEach(converter => {
@@ -72,6 +74,28 @@ export function setupFileUpload(converters) {
 
         if (selectedFiles.length === 0) {
             return;
+        }
+
+        if (document.body.dataset.page === "images") {
+            const imageConverter = converters.find(converter => converter.id === "image");
+
+            if (!imageConverter) {
+                throw new Error("Image converter configuration is missing.");
+            }
+
+            const unsupportedFile = selectedFiles.find(file => {
+                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+                return !imageConverter.formats.includes(extension);
+            });
+
+            if (unsupportedFile) {
+                showError(
+                    "Invalid file type",
+                    "This file is not supported by the image converter.",
+                    `File received: ${unsupportedFile.name}`
+                );
+                return;
+            }
         }
 
         fileList.innerHTML = "";

@@ -67,6 +67,30 @@ const converters = [
     }
 ];
 
+export function getFileType(extension) {
+    if (["png", "jpg", "jpeg", "webp"].includes(extension)) {
+        return "image";
+    }
+
+    if (["pdf", "docx", "txt", "odt"].includes(extension)) {
+        return "document";
+    }
+
+    if (["txt", "md", "html"].includes(extension)) {
+        return "text";
+    }
+
+    if (["json", "xml", "csv"].includes(extension)) {
+        return "data";
+    }
+
+    if (["zip", "tar", "gz"].includes(extension)) {
+        return "compresseds";
+    }
+
+    return null;
+}
+
 export function downloadFile(blob, filename) {
     const fileURL = URL.createObjectURL(blob);
 
