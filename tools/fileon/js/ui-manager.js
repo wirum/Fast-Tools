@@ -121,6 +121,29 @@ export function setupFileUpload(converters) {
             }
         }
 
+        if (document.body.dataset.page === "documents") {
+            const documentConverter = converters.find(converter => converter.id === "document");
+
+            if (!documentConverter) {
+                throw new Error("Document converter configuration is missing.");
+            }
+
+            const unsupportedFile = selectedFiles.find(file => {
+                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+                return !documentConverter.formats.includes(extension);
+            });
+
+            if (unsupportedFile) {
+                showError(
+                    "Invalid file type",
+                    "This file is not supported by the document converter.",
+                    `File received: ${unsupportedFile.name}`
+                );
+                return;
+            }
+        }
+
+
         fileList.innerHTML = "";
 
         selectedFiles.forEach(file => {

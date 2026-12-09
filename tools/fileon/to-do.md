@@ -55,7 +55,7 @@
 [o] Add errorModal to the dedicated conversion pages
     [x] Images
     [ ] Archive
-    [ ] Documents
+    [x] Documents
     [x] Data
     [ ] Text
 [?] Mobile responsiveness
@@ -64,7 +64,7 @@
 ## Phase 3
 
 [x] Solve the XML conversion
-[ ] Check if dedicated pages's dropdown still works
+[x] Check if dedicated pages's dropdown still works
 [ ] Add archive conversion
 
 ## Phase 4
