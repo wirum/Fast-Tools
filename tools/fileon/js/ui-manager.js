@@ -143,15 +143,47 @@ export function setupFileUpload(converters) {
             }
         }
 
+        if (document.body.dataset.page === "texts") {
+            const textConverter = converters.find(converter => converter.id === "text");
+
+            if (!textConverter) {
+                throw new Error("Text converter configuration is missing.");
+            }
+
+            const unsupportedFile = selectedFiles.find(file => {
+                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+                return !textConverter.formats.includes(extension);
+            });
+
+            if (unsupportedFile) {
+                showError(
+                    "Invalid file type",
+                    "This file is not supported by the text converter.",
+                    `File received: ${unsupportedFile.name}`
+                );
+                return;
+            }
+        }
+
 
         fileList.innerHTML = "";
 
         selectedFiles.forEach(file => {
             const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
 
-            const converter = converters.find(converter => {
-                return converter.formats.includes(extension);
-            });
+            let converter;
+
+            if (document.body.dataset.page === "texts") {
+                converter = converters.find(converter => converter.id === "text");
+            } else if (document.body.dataset.page === "documents") {
+                converter = converters.find(converter => converter.id === "document");
+            } else if (document.body.dataset.page === "data") {
+                converter = converters.find(converter => converter.id === "data");
+            } else if (document.body.dataset.page === "images") {
+                converter = converters.find(converter => converter.id === "image");
+            } else {
+                converter = converters.find(converter => converter.formats.includes(extension));
+            }
 
             console.log("[FileOn] File received:", file.name);
             console.log("[FileOn] File extension:", extension);

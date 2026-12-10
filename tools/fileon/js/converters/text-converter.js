@@ -14,3 +14,4 @@ export async function convertText(file, format) {
 
     downloadFile(blob, filename);
 }
+

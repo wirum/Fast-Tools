@@ -46,30 +46,30 @@
 
 ## Phase 2
 
-[o] Left sidebar Conversion buttons working
-    [x] Images
-    [x] Archive
-    [x] Documents
-    [x] Data
-    [x] Text
-[o] Add errorModal to the dedicated conversion pages
-    [x] Images
-    [ ] Archive
-    [x] Documents
-    [x] Data
-    [ ] Text
-[?] Mobile responsiveness
-[x] Mobile icon problem in landing page (not found any problem atm)
+- [x] Left sidebar Conversion buttons working
+    - [x] Images
+    - [x] Archive
+    - [x] Documents
+    - [x] Data
+    - [x] Text
+- [o] Add errorModal to the dedicated conversion pages
+    - [x] Images
+    - [ ] Archive
+    - [x] Documents
+    - [x] Data
+    - [x] Text
+- [?] Mobile responsiveness
+- [x] Mobile icon problem in landing page (not found any problem atm)
 
 ## Phase 3
 
-[x] Solve the XML conversion
-[x] Check if dedicated pages's dropdown still works
-[ ] Add archive conversion
+- [x] Solve the XML conversion
+- [x] Check if dedicated pages's dropdown still works
+- [ ] Add archive conversion
 
 ## Phase 4
 
-[x] Add .ODT
+- [x] Add .ODT
 
 # Features (maybe)
 
