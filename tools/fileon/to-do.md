@@ -75,7 +75,7 @@
 - [x] Make all the converters refuse the extensions that are not supported in FileOn, not only the non-dedicated-page ones
 - [x] Add ICO Conversion
     - Add high resolution .ICO conversion (till 256×256)
-- [ ] File preview
+- [x] File preview
     - Add a preview of the file you have chosen (images)
         - On case of files use icons
 
@@ -86,3 +86,11 @@
 - [ ] Add a favicon (easy)
 - [ ] Enhance the README.md
 
+## Batch 
+
+- [ ] Batch processing optimization
+    - Process one file at a time (sequential queue)
+    - Display individual file progress
+    - Handle conversion failures without stopping the queue
+    - Allow batch cancellation
+    - Handle large files safely

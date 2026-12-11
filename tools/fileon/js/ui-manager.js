@@ -266,6 +266,51 @@ export function setupFileUpload(converters) {
 
             const fileActions = fileInfo.querySelector(".file-actions");
 
+            const filePreview = fileInfo.querySelector(".file-preview");
+
+            if (file.type.startsWith("image/")) {
+
+                const previewImage = document.createElement("img");
+                const fileIcon = document.createElement("span");
+                const fileType = document.createElement("span");
+                const fileLabel = document.createElement("div");
+
+                previewImage.src = URL.createObjectURL(file);
+                previewImage.alt = file.name;
+
+                fileIcon.className = "material-symbols-outlined";
+                fileIcon.textContent = converter.icon;
+
+                fileType.className = "file-type";
+                fileType.textContent = "IMAGE";
+
+                fileLabel.className = "file-preview-label";
+                fileLabel.append(fileIcon, fileType);
+
+                filePreview.append(previewImage, fileLabel);
+            } else {
+                const fileIcon = document.createElement("span");
+                const fileType = document.createElement("span");
+
+                fileIcon.className = "material-symbols-outlined";
+
+                fileType.className = "file-type";
+
+                if (converter) {
+                    fileIcon.textContent = converter.icon;
+                    if (converter.id === "compresseds") {
+                        fileType.textContent = "ARCHIVE";
+                    } else {
+                        fileType.textContent = converter.name.replace(" Converter", "").toUpperCase();
+                    }
+                } else {
+                    fileIcon.textContent = "insert_drive_file";
+                    fileType.textContent = "FILE";
+                }
+
+                filePreview.append(fileIcon, fileType);
+            }
+
             if (converter && converter.convert) {
                 converter.conversions.forEach(format => {
                     if (format === extension) {
