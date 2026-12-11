@@ -7,25 +7,16 @@
 }
 
 :root {
-    --bg-primary: #0B0E14;
-    --bg-secondary: #0F131A;
-    --bg-surface: #131721;
-    --bg-accent-surface: #1B2030;
+    --bg-primary: #0F1423;
+    --bg-secondary: #151B2D;
+    --bg-surface: #1D2438;
+    --bg-accent-surface: #272F48;
 
-    --text-primary: #EDEBE4;
-    --text-secondary: #a9bbdd;
+    --text-primary: #EEEDF2;
+    --text-secondary: #AEB4CC;
 
-    --accent: #81d1ff;
-
-    --accent-error: #FFB4AB;
-    --bg-error: #B3261E;
-
-    --rsod-danger: #5C0F0F;
-    --rsod-danger-hover: #7A1414;
-    --rsod-primary: #D9534F;
-    --rsod-primary-hover: #E8706C;
-
-    --border: #1B20308c;
+    --accent: #FF8A7A;
+    --border: #FFFFFF0A;
 
     --transition: 0.2s ease;
     --transition-slow: 0.3s ease;
@@ -44,6 +35,7 @@ body {
     min-height: 100vh;
     background: var(--bg-primary);
     color: var(--text-primary);
+    overflow-x: hidden;
 }
 
 
@@ -168,6 +160,7 @@ footer img {
     padding: 32px;
 
     background: var(--bg-primary);
+    min-width: 0;
 }
 
 .workspace-title {
@@ -355,7 +348,8 @@ footer img {
 
     border: 2px solid var(--border);
 
-    width: 800px;
+    width: 100%;
+    max-width: 800px;
     min-height: 280px;
 
     display: flex;
@@ -379,6 +373,7 @@ footer img {
     flex-direction: column;
     gap: 12px;
 
+    width: 100%;
     max-width: 800px;
     margin: 40px auto 0;
 
@@ -467,65 +462,79 @@ footer img {
     border-radius: 12px;
     padding: 24px;
 
-    width: 800px;
+    width: 100%;
+    max-width: 800px;
     margin: 16px auto 0;
 }
 
 .error-modal {
-    width: min(560px, calc(100vw - 32px));
-    min-height: 180px;
+    width: min(480px, calc(100vw - 32px));
     margin: auto;
-    padding: 28px 32px;
-    box-sizing: border-box;
+    padding: 28px;
 
-    background-color: var(--bg-secondary);
+    background: var(--bg-surface);
     color: var(--text-primary);
 
-    border: 2px solid var(--border);
-    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    box-shadow: 0 20px 60px var(--overlay);
 }
 
-.error-modal::backdrop,
-.conversion-error-modal::backdrop {
-    background-color: rgba(0, 0, 0, 0.65);
-    backdrop-filter: blur(3px);
+.error-modal::backdrop {
+    background: rgba(5, 8, 14, 0.78);
+    backdrop-filter: blur(6px);
 }
 
-.error-modal h2h2 {
+.error-modal h2 {
     margin: 0 0 10px;
+
+    font-size: 1.25rem;
     font-weight: 600;
+    letter-spacing: -0.3px;
+
+    color: var(--text-primary);
 }
 
-.error-modal pp {
+.error-modal p {
     margin: 0;
+
+    font-size: 0.95rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .modal-actions {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-    margin-top: 24px;
+
+    margin-top: 28px;
 }
 
 .modal-actions button {
-    padding: 9px 18px;
+    padding: 10px 18px;
 
-    border: none;
-    border-radius: 20px;
+    border: 2px solid transparent;
+    border-radius: 8px;
 
     font-family: inherit;
     font-size: 0.9rem;
-    font-weight: 500;
+    font-weight: 550;
 
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: var(--transition);
 }
 
 .modal-actions button[type="button"] {
-    background-color: transparent;
-    color: var(--text-primary);
+    background: var(--bg-accent-surface);
+    color: var(--accent);
+    border-color: var(--border);
+}
+
+.modal-actions button[type="button"]:hover {
+    background: var(--bg-surface);
+    border-color: var(--accent);
 }
 
 .modal-actions button:hover {

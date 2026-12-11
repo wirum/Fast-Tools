@@ -58,7 +58,7 @@
     - [x] Documents
     - [x] Data
     - [x] Text
-- [?] Mobile responsiveness
+- [o] Mobile responsiveness
 - [x] Mobile icon problem in landing page (not found any problem atm)
 
 ## Phase 3
