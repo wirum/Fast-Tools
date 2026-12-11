@@ -52,9 +52,9 @@
     - [x] Documents
     - [x] Data
     - [x] Text
-- [o] Add errorModal to the dedicated conversion pages
+- [X] Add errorModal to the dedicated conversion pages
     - [x] Images
-    - [ ] Archive
+    - [X] Archive
     - [x] Documents
     - [x] Data
     - [x] Text
@@ -65,7 +65,7 @@
 
 - [x] Solve the XML conversion
 - [x] Check if dedicated pages's dropdown still works
-- [ ] Add archive conversion
+- [X] Add archive conversion
 
 ## Phase 4
 

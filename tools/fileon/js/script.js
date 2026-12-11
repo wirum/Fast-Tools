@@ -20,6 +20,10 @@ import {
     convertData
 } from "./converters/data-converter.js";
 
+import {
+    convertArchive
+} from "./converters/archive-converter.js";
+
 const converters = [
     {
         id: "image",
@@ -34,7 +38,7 @@ const converters = [
         id: "document",
         name: "Document Converter",
         icon: "description",
-        formats: ["pdf", "docx", "txt", "odt"],
+        formats: ["pdf", "docx", "txt", "odt"], // --> TXT Here and in the text is proposital, because it can be a document and a text at once.
         conversions: ["pdf", "docx", "txt"],
         path: "pages/documents.html",
         convert: convertDocument
@@ -43,7 +47,7 @@ const converters = [
         id: "text",
         name: "Text Converter",
         icon: "text_fields",
-        formats: ["txt", "md", "html"],
+        formats: ["txt", "md", "html"], // --> TXT Here and in the document is proposital, because it can be a document and a text at once.
         conversions: ["txt", "md", "html"],
         path: "pages/texts.html",
         convert: convertText
@@ -61,9 +65,10 @@ const converters = [
         id: "compresseds",
         name: "Compressed files Converter",
         icon: "folder_zip",
-        formats: ["zip", "tar", "gz"],
-        conversions: ["zip", "tar", "gz"],
-        path: "pages/compresseds.html"
+        formats: ["zip", "tar.gz"],
+        conversions: ["zip", "tar.gz"],
+        path: "pages/compresseds.html",
+        convert: convertArchive
     }
 ];
 

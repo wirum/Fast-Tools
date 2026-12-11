@@ -76,6 +76,31 @@ export function setupFileUpload(converters) {
             return;
         }
 
+        if (document.body.dataset.page === "compresseds") {
+            const archiveConverter = converters.find(converter => converter.id === "compresseds");
+
+            const unsupportedFile = selectedFiles.find(file => {
+                const lowerName = file.name.toLowerCase();
+
+                let extension = lowerName.split(".").pop();
+
+                if (lowerName.endsWith(".tar.gz")) {
+                    extension = "tar.gz";
+                }
+
+                return !archiveConverter.formats.includes(extension);
+            });
+
+            if (unsupportedFile) {
+                showError(
+                    "Invalid file type",
+                    "This file is not supported by the archive converter.",
+                    `File received: ${unsupportedFile.name}`
+                );
+                return;
+            }
+        }
+
         if (document.body.dataset.page === "images") {
             const imageConverter = converters.find(converter => converter.id === "image");
 
@@ -169,7 +194,12 @@ export function setupFileUpload(converters) {
         fileList.innerHTML = "";
 
         selectedFiles.forEach(file => {
-            const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+            const lowerName = file.name.toLowerCase();
+            let extension = lowerName.includes(".") ? lowerName.split(".").pop() : "";
+
+            if (lowerName.endsWith(".tar.gz")) {
+                extension = "tar.gz";
+            }
 
             let converter;
 
