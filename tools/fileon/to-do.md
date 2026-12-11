@@ -75,15 +75,14 @@
 - [x] Make all the converters refuse the extensions that are not supported in FileOn, not only the non-dedicated-page ones
 - [x] Add ICO Conversion
     - Add high resolution .ICO conversion (till 256×256)
-- [ ] Batch conversions
-    - Multiple conversion
-        - Add lots of files to convert everything in a batch
-
-## Phase 6
-
 - [ ] File preview
     - Add a preview of the file you have chosen (images)
         - On case of files use icons
+
+## Phase 6
+- [ ] Batch conversions
+    - Multiple conversion
+        - Add lots of files to convert everything in a batch
 - [ ] Add a favicon (easy)
 - [ ] Enhance the README.md
 
