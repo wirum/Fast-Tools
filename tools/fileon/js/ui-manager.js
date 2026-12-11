@@ -90,6 +90,20 @@ export function setupFileUpload(converters) {
             return;
         }
 
+        const unsupportedICO = selectedFiles.find(file => {
+            return getFileExtension(file) === "ico";
+        });
+
+        if (unsupportedICO) {
+            showError(
+                "Hold on there!",
+                "The ICO format is not supported for conversion. Only for output.",
+                `File received: ${unsupportedICO.name}`
+            );
+
+            return;
+        }
+
         const unsupportedFile = selectedFiles.find(file => {
             const extension = getFileExtension(file);
 

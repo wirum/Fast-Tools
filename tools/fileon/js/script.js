@@ -30,7 +30,7 @@ const converters = [
         name: "Image Converter",
         icon: "image",
         formats: ["png", "jpg", "jpeg", "webp"],
-        conversions: ["png", "jpg", "jpeg", "webp"],
+        conversions: ["png", "jpg", "jpeg", "webp", "ico"],
         path: "pages/images.html",
         convert: convertImage
     },
