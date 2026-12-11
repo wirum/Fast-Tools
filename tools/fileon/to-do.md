@@ -40,7 +40,6 @@
 
 ## Phase 1
 
-- [o] ~~Add a favicon (easy)~~ (later on)
 - [x] Research .ODT possibility (possible!)
 - [x] Check the CSS rules (not found any problem atm)
 
@@ -71,12 +70,20 @@
 
 - [x] Add .ODT
 
-# Features (maybe)
+## Phase 5
 
-- Add a preview of the file you have chosen (images)
-    - On case of files use icons
+- [ ] Make all the converters refuse the extensions that are not supported in FileOn, not only the non-dedicated-page ones
+- [ ] Add ICO Conversion
+    - Add high resolution .ICO conversion (till 256×256)
+- [ ] Batch conversions
+    - Multiple conversion
+        - Add lots of files to convert everything in a batch
 
-- Multiple conversion
-    - Add lots of files to convert everything in a batch
+## Phase 6
 
-- Add high resolution .ICO conversion (till 256×256)
+- [ ] File preview
+    - Add a preview of the file you have chosen (images)
+        - On case of files use icons
+- [ ] Add a favicon (easy)
+- [ ] Enhance the README.md
+
