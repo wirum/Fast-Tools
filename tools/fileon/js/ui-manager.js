@@ -53,6 +53,20 @@ export function setupFileUpload(converters) {
 
     const fileTemplate = document.querySelector("#file-template");
 
+    function getFileExtension(file) {
+        const lowerName = file.name.toLowerCase();
+
+        if (lowerName.endsWith(".tar.gz")) {
+            return "tar.gz";
+        }
+
+        if (!lowerName.includes(".")) {
+            return "";
+        }
+
+        return lowerName.split(".").pop();
+    }
+
     function formatSize(bytes) {
         if (bytes < 1024) {
             return `${bytes} B`;
@@ -73,6 +87,21 @@ export function setupFileUpload(converters) {
         const selectedFiles = Array.from(files);
 
         if (selectedFiles.length === 0) {
+            return;
+        }
+
+        const unsupportedFile = selectedFiles.find(file => {
+            const extension = getFileExtension(file);
+
+            return !converters.some(converter => converter.formats.includes(extension));
+        });
+
+        if (unsupportedFile) {
+            showError(
+                "Invalid file type",
+                "This file is not supported by FileOn yet.",
+                `File received: ${unsupportedFile.name}`
+            );
             return;
         }
 

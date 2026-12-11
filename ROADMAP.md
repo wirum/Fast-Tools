@@ -73,26 +73,6 @@
 - [x] Implement first conversions
 - [x] Download converted files
 
-## Terra Tracker (this boutta be fire)
-
-- [ ] Weekly hour goal
-- [ ] Daily availability
-- [ ] Weekly plan generation
-- [ ] Hours completed
-- [ ] Weekly hour balance
-- [ ] Automatic redistribution
-- [ ] Daily/weekly graphs
-- [ ] Local storage
-
-### Hackatime Integration
-
-- [ ] Research API/authentication
-- [ ] Connect account
-- [ ] Import coding time
-- [ ] Filter Terra projects
-- [ ] Sync daily hours
-- [ ] Handle API errors
-
 ## Chrono / Timer (integrate with terra tracker(i think))
 
 - [x] Stopwatch

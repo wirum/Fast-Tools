@@ -72,7 +72,7 @@
 
 ## Phase 5
 
-- [ ] Make all the converters refuse the extensions that are not supported in FileOn, not only the non-dedicated-page ones
+- [x] Make all the converters refuse the extensions that are not supported in FileOn, not only the non-dedicated-page ones
 - [ ] Add ICO Conversion
     - Add high resolution .ICO conversion (till 256×256)
 - [ ] Batch conversions
