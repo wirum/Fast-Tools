@@ -585,6 +585,10 @@ footer img {
         padding: 24px 16px;
     }
 
+    .workspace>.button {
+        margin-bottom: 20px;
+    }
+
     .workspace-title {
         font-size: 1.3rem;
         margin-bottom: 20px;
@@ -635,6 +639,10 @@ footer img {
 
     .modal-actions button {
         flex: 1;
+    }
+
+    .return-home {
+        margin-bottom: 20px;
     }
 
     footer {
