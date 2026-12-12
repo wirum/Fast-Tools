@@ -1,79 +1,104 @@
 # FileOn
 
-A browser-based file converter designed to make file conversion simple, straightforward, and accessible. FileOn allows users to convert images, documents, and structured data files directly in their browser, without uploading files to an external server. Completely free.
+**A simple, browser-based file conversion tool.**
+
+FileOn is a free file converter designed to make file conversion simple, accessible, and straightforward. It allows users to convert different file formats directly in their browser, without uploading files to external servers.
 
 ## Features
 
-- Image conversions (PNG, JPG, JPEG, WEBP)
-- Document conversions (PDF, DOCX, TXT)
-- Data conversions (JSON, XML, CSV)*
-- Drag-and-drop file selection
-- Support for selecting multiple files
-- Browser-based file processing
-- Archive conversions are not supported yet.
+- **Image Conversion:** PNG, JPG, JPEG, and WEBP, with ICO available as an output format.
+- **Document Conversion:** PDF, DOCX, TXT, and ODT.
+- **Text Conversion:** TXT, Markdown (MD), and HTML.
+- **Data Conversion:** JSON, XML, and CSV.
+- **Archive Conversion:** ZIP and TAR.GZ support.
+- Drag-and-drop file selection.
+- Multiple file selection.
+- Individual conversion options for selected files.
+- Browser-based file processing.
 
-*Some data conversions are still partially implemented.
+*Some conversion features are still under development.*
 
 ## Technologies
 
-- HTML
-- CSS
-- JavaScript
+- HTML5
+- CSS3
+- JavaScript (ES Modules)
 
-**Conversion libraries:**
-- pdf-lib
-- PDF.js
-- Mammoth 1.11.0
-- DOCX 9.5.3
+### Conversion Libraries
 
-## How it works
+- **PDF-lib** 1.17.1
+- **Fontkit** 1.1.1
+- **DOCX** 9.5.3
+- **Mammoth.js** 1.11.0
+- **PDF.js** 3.11.174
+- **JSZip** 3.10.1
+- **fflate** 0.8.2
 
-FileOn uses JavaScript and specialized conversion libraries to process files directly within the browser.
+### External resources
 
-The application identifies supported input formats, checks compatible output formats, and performs the conversion locally. Once completed, the converted file is made available for download.
+- **Google Fonts** (Material Symbols)
 
-No external server is required for file conversion.
+## How It Works
 
-## How to use
+FileOn uses JavaScript and specialized libraries to process files directly within the browser.
 
-1. Drag and drop your files into the upload area or click **Select Files** to choose one or more files.
-2. Select a compatible output format using the available format buttons.
-3. Wait for the conversion process to finish.
-4. Download your converted files from your browser.
+The application identifies supported input formats, determines compatible output formats, and performs conversions locally.
 
-To convert additional files, click **Go Back** to return to the initial screen.
+Once the conversion is complete, the resulting file becomes available for download.
+
+No external server is required for file processing.
+
+## How to Use
+
+1. Drag and drop files into the upload area or click **Select Files** to browse your device.
+2. Select a compatible output format from the available conversion options.
+3. Wait for the conversion to finish.
+4. Download the converted file.
+
+To return to the initial screen and select additional files, click **Go Back**.
 
 ## Screenshots
 
-### Current version
+### Current Version
 
 ![FileOn screenshot](../../assets/FileOn/Current.png)
 
-## Running locally
+## Running Locally
 
-You can clone or download this repository and open `index.html` directly in your browser.
+Clone or download the repository:
 
-You can also access the live version here:
+```bash
+git clone https://github.com/wirum/Fast-Tools.git
+```
 
-[Open FileOn](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
+Open the project directory and navigate to:
+
+```text
+tools/fileon/index.html
+```
+
+For the best experience, run the project using a local development server, such as the VS Code Live Server extension.
+
+You can also access the live version:
+
+[**Open FileOn**](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
 
 No installation or build process is currently required.
 
 ## Observations
 
-- When converting files to WEBP or PDF, your browser may open a new tab. This behavior is browser-dependent and cannot currently be controlled by FileOn.
-- FileOn also works on mobile devices, but the experience is not fully optimized for mobile screens.
-- Some data conversions are still partially implemented.
-- Archive conversions are not currently available.
+- When converting files to WEBP or PDF, your browser may open a new tab. This behavior depends on the browser and cannot currently be controlled by FileOn.
 
 ## Privacy
 
-FileOn processes files directly in your browser. Files are not uploaded to an external server for conversion.
+FileOn processes files locally within the browser. Files are not uploaded to external servers for conversion.
 
-## AI declarations
+Your files remain on your device throughout the conversion process.
 
-AI was used for debugging assistance and as a guide for research. All project code is original.
+## AI Declarations
+
+AI tools were used for debugging assistance, technical guidance, and research. All project code is original.
 
 ## License
 
-MIT License.
+This project is licensed under the MIT License.
