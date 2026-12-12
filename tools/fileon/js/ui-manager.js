@@ -53,6 +53,8 @@ export function setupFileUpload(converters) {
 
     const fileTemplate = document.querySelector("#file-template");
 
+    const converterHeader = document.querySelector(".converter-header");
+
     function getFileExtension(file) {
         const lowerName = file.name.toLowerCase();
 
@@ -375,6 +377,7 @@ export function setupFileUpload(converters) {
         });
 
         fileUpload.classList.add("fade-out");
+        converterHeader.classList.add("fade-out");
 
         setTimeout(() => {
             fileUpload.hidden = true;
@@ -419,6 +422,7 @@ export function setupFileUpload(converters) {
 
         fileUpload.hidden = false;
         fileUpload.classList.remove("fade-out");
+        converterHeader.classList.remove("fade-out");
 
         fileInput.value = "";
     });
