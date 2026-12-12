@@ -262,7 +262,7 @@ export function setupFileUpload(converters) {
             console.log("[FileOn] File extension:", extension);
             console.log("[FileOn] Converter selected:", converter ? converter.id : "none");
 
-            const fileInfo = fileTemplate.content.cloneNode(true);
+            const fileInfo = fileTemplate.content.cloneNode(true).querySelector(".file-info");
 
             const fileActions = fileInfo.querySelector(".file-actions");
 
@@ -326,14 +326,30 @@ export function setupFileUpload(converters) {
                         button.disabled = true;
                         button.textContent = "Converting...";
 
+                        const fileProgress = fileInfo.querySelector(".file-progress");
+                        console.log(fileInfo.innerHTML);
+                        const progressStatus = fileInfo.querySelector(".progress-status");
+                        const progressBar = fileInfo.querySelector(".progress-bar");
+
+                        fileProgress.hidden = false;
+                        progressStatus.textContent = `Converting ${extension.toUpperCase()} to ${format.toUpperCase()}...`;
+                        progressBar.value = 0;
+
                         console.log("[FileOn] Conversion selected:", format);
 
                         await new Promise(resolve => setTimeout(resolve, 500));
 
                         try {
+                            console.log("[FileOn] Conversion started");
+
                             await converter.convert(file, format);
+
+                            console.log("[FileOn] Conversion finished");
+                            progressStatus.textContent = `Conversion to ${format.toUpperCase()} completed!`;
+                            progressBar.value = 100;
                             returnPanel.hidden = false;
                         } catch (error) {
+                            progressStatus.textContent = `Conversion failed: ${error.message}`;
                             showError(
                                 "Conversion failed",
                                 "An error occurred while converting this file.",

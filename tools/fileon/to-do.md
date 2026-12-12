@@ -80,6 +80,10 @@
         - On case of files use icons
 
 ## Phase 6
+
+- {x] Add a progression bar for the conversions
+    - Batch conversion would have a list of each progress of each file
+
 - [ ] Batch conversions
      - [ ] Batch processing optimization
         - Process one file at a time (sequential queue)
@@ -91,11 +95,5 @@
     - Add lots of files to convert everything in a batch
 - [ ] Add a favicon (easy)
 - [ ] Enhance the README.md
-
-## Maybe
-
-- Add a progression bar for the conversions
-    - Batch conversion would have a list of each progress of each file
-
 
 

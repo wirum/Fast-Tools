@@ -140,6 +140,11 @@
 
                         <p>Last modified: <span class="file-date"></span></p>
 
+                        <div class="file-progress" hidden>
+                            <p class="progress-status">Waiting..</p>
+                            <progress class="progress-bar" value="0" max="100"></progress>
+                        </div>
+
                         <div class="file-actions"></div>
 
                     </div>
@@ -163,14 +168,6 @@
                     <button class="convert-files" type="button">
                         Convert
                     </button>
-
-                </div>
-
-                <div class="conversion-progress" hidden>
-
-                    <p class="progress-status">Preparing conversion...</p>
-
-                    <progress class="progress-bar" value="0" max="100"></progress>
 
                 </div>
 

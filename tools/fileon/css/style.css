@@ -412,6 +412,53 @@ footer img {
     color: var(--text-secondary);
 }
 
+.file-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-top: 8px;
+    padding: 12px 14px;
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.file-progress .progress-status {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.file-progress .progress-bar {
+    appearance: none;
+    width: 100%;
+    height: 7px;
+
+    overflow: hidden;
+    background: var(--bg-accent-surface);
+    border: none;
+    border-radius: 10px;
+}
+
+.file-progress .progress-bar::-webkit-progress-bar {
+    background: var(--bg-accent-surface);
+    border-radius: 10px;
+}
+
+.file-progress .progress-bar::-webkit-progress-value {
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.file-progress .progress-bar::-moz-progress-bar {
+    background: var(--accent);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
 .file-preview {
     width: 100%;
     height: 180px;
