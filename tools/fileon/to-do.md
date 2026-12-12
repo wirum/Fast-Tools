@@ -81,16 +81,21 @@
 
 ## Phase 6
 - [ ] Batch conversions
+     - [ ] Batch processing optimization
+        - Process one file at a time (sequential queue)
+        - Display individual file progress
+        - Handle conversion failures without stopping the queue
+        - Allow batch cancellation
+        - Handle large files safely
     - Multiple conversion
-        - Add lots of files to convert everything in a batch
+    - Add lots of files to convert everything in a batch
 - [ ] Add a favicon (easy)
 - [ ] Enhance the README.md
 
-## Batch 
+## Maybe
 
-- [ ] Batch processing optimization
-    - Process one file at a time (sequential queue)
-    - Display individual file progress
-    - Handle conversion failures without stopping the queue
-    - Allow batch cancellation
-    - Handle large files safely
+- Add a progression bar for the conversions
+    - Batch conversion would have a list of each progress of each file
+
+
+
