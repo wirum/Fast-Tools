@@ -127,14 +127,16 @@ function createXML(data, tagName) {
     return `<${tagName}>${escapeXML(data ?? "")}</${tagName}>`;
 }
 
-export async function convertData(file, format) {
+export async function convertData(file, format, onProgress) {
     const extension = file.name.split(".").pop().toLowerCase();
 
     console.log("[FileOn] File received:", file.name);
     console.log("[FileOn] File extension:", extension);
     console.log("[FileOn] Output format:", format);
 
+    onProgress?.(5, "Reading data file...");
     const content = await file.text()
+    onProgress?.(20, "Parsing input data...");
     console.log("[FileOn] Input content:", content.slice(0, 100));
 
     let data;
@@ -157,6 +159,7 @@ export async function convertData(file, format) {
     }
 
     console.log("[FileOn] Conversion data:", data);
+    onProgress?.(50, "Preparing output...");
 
     let output;
 
@@ -189,7 +192,11 @@ export async function convertData(file, format) {
             return text;
         };
 
-        const rows = data.map(entry => {
+        const rows = data.map((entry, index) => {
+            if (index % Math.max(1, Math.ceil(data.length / 20)) === 0) {
+                onProgress?.(55 + (index / data.length) * 30, `Converting row ${index + 1} of ${data.length}...`);
+            }
+
             return headers.map(header => {
                 return escapeCSV(entry[header]);
             }).join(",");
@@ -226,5 +233,6 @@ export async function convertData(file, format) {
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
+    onProgress?.(90, "Preparing download...");
     downloadFile(blob, filename);
 }

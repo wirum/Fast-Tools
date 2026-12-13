@@ -1,23 +1,25 @@
 import { getFileType } from "../script.js";
 import { showError } from "../utils/errors.js";
 
-export function convertImage(file, format) {
+export function convertImage(file, format, onProgress) {
     console.log("[FileOn] File received:", file.name);
     console.log("[FileOn] File extension:", file.name.split(".").pop().toLowerCase());
     console.log("[FileOn] Input content:", "(binary image; text preview unavailable)");
     console.log("[FileOn] Output format:", format);
 
     if (format === "ico") {
-        return conversionToICO(file);
+        return conversionToICO(file, onProgress);
     }
 
     return new Promise((resolve, reject) => {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
 
+        onProgress?.(10, "Loading image...");
         image.src = imageURL;
 
         image.onload = () => {
+            onProgress?.(35, "Preparing image...");
             const canvas = document.createElement("canvas");
             const context = canvas.getContext("2d");
 
@@ -25,6 +27,7 @@ export function convertImage(file, format) {
             canvas.height = image.height;
 
             context.drawImage(image, 0, 0);
+            onProgress?.(60, "Generating output...");
 
             URL.revokeObjectURL(imageURL);
 
@@ -39,6 +42,7 @@ export function convertImage(file, format) {
                     reject(new Error("Falha ao converter a imagem"));
                     return;
                 }
+                onProgress?.(90, "Preparing download...");
 
                 const link = document.createElement("a");
                 const fileURL = URL.createObjectURL(blob);
@@ -67,11 +71,12 @@ export function convertImage(file, format) {
     });
 }
 
-function conversionToICO(file) {
+function conversionToICO(file, onProgress) {
     return new Promise((resolve, reject) => {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
 
+        onProgress?.(10, "Loading image...");
         image.src = imageURL;
 
         image.onload = async () => {
@@ -79,7 +84,9 @@ function conversionToICO(file) {
                 const sizes = [16, 24, 32, 40, 48, 64, 128, 256];
                 const images = [];
 
-                for (const size of sizes) {
+                onProgress?.(20, "Preparing ICO images...");
+                for (let i = 0; i < sizes.length; i++) {
+                    const size = sizes[i];
                     const canvas = document.createElement("canvas");
                     const context = canvas.getContext("2d");
 
@@ -100,6 +107,7 @@ function conversionToICO(file) {
                         size,
                         blob
                     });
+                    onProgress?.(20 + ((i + 1) / sizes.length) * 40, `Generating ICO image ${i + 1} of ${sizes.length}...`);
                 }
 
                 const headerSize = 6 + (images.length * 16);
@@ -128,9 +136,11 @@ function conversionToICO(file) {
                     directoryView.setUint16(entryOffset + 6, 32, true);
                     directoryView.setUint32(entryOffset + 8, imageData.byteLength, true);
                     directoryView.setUint32(entryOffset + 12, imageOffset, true);
+                    // why so many..
 
                     imageBuffers.push(imageData);
                     imageOffset += imageData.byteLength;
+                    onProgress?.(60 + ((i + 1) / images.length) * 25, `Building ICO file ${i + 1} of ${images.length}...`);
                 }
 
                 const icoBlob = new Blob(
@@ -138,6 +148,7 @@ function conversionToICO(file) {
                     { type: "image/x-icon" }
                 );
 
+                onProgress?.(90, "Preparing download...");
                 const link = document.createElement("a");
                 const fileURL = URL.createObjectURL(icoBlob);
 

@@ -2,7 +2,7 @@ import {
     downloadFile
 } from "../script.js";
 
-export async function convertArchive(file, format) {
+export async function convertArchive(file, format, onProgress) {
     const lowerName = file.name.toLowerCase();
     let extension = lowerName.split(".").pop();
 
@@ -21,23 +21,29 @@ export async function convertArchive(file, format) {
     console.log("[FileOn] Input format:", extension);
     console.log("[FileOn] Output format:", format);
 
+    onProgress?.(5, "Reading archive...");
+
     let output, outputName, mimeType;
 
     if (extension === "zip" && format === "tar.gz") {
-        const files = await readZip(file);
+        const files = await readZip(file, onProgress);
 
-        const tar = createTar(files);
+        onProgress?.(50, "Creating TAR archive...");
+        const tar = createTar(files, onProgress);
 
+        onProgress?.(80, "Compressing archive...");
         output = fflate.gzipSync(tar);
 
         outputName = `${name}.tar.gz`;
         mimeType = "application/gzip";
     } else if (extension === "tar.gz" && format === "zip") {
+        onProgress?.(15, "Decompressing archive...");
         const compressed = new Uint8Array(await file.arrayBuffer());
         const tar = fflate.gunzipSync(compressed);
 
-        const files = readTar(tar);
+        const files = readTar(tar, onProgress);
 
+        onProgress?.(55, "Building ZIP archive...");
         const archive = new JSZip();
 
         for (const file of files) {
@@ -46,6 +52,8 @@ export async function convertArchive(file, format) {
 
         output = await archive.generateAsync({
             type: "uint8array"
+        }, metadata => {
+            onProgress?.(55 + metadata.percent * 0.3, "Building ZIP archive...");
         });
 
         outputName = `${name}.zip`;
@@ -60,33 +68,35 @@ export async function convertArchive(file, format) {
         type: mimeType
     });
 
+    onProgress?.(90, "Preparing download...");
     downloadFile(blob, outputName);
 }
 
-async function readZip(file) {
+async function readZip(file, onProgress) {
     const archive = await JSZip.loadAsync(file);
 
     const files = [];
+    const entries = Object.entries(archive.files).filter(([, entry]) => !entry.dir);
+    let completed = 0;
 
-    for (const [path, entry] of Object.entries(archive.files)) {
-        if (entry.dir) {
-            continue;
-        }
-
+    for (const [path, entry] of entries) {
         const content = await entry.async("uint8array");
 
         files.push({
             name: path,
             content
         });
+        completed++;
+        onProgress?.(10 + (completed / entries.length) * 35, `Extracting file ${completed} of ${entries.length}...`);
     }
     return files;
 }
 
-function createTar(files) {
+function createTar(files, onProgress) {
     const blocks = [];
 
-    for (const file of files) {
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
         const header = new Uint8Array(512);
 
         function writeString(str, offset, length) {
@@ -128,6 +138,8 @@ function createTar(files) {
         if (padding > 0) {
             blocks.push(new Uint8Array(padding));
         }
+
+        onProgress?.(50 + ((i + 1) / files.length) * 25, `Adding file ${i + 1} of ${files.length}...`);
     }
 
     blocks.push(new Uint8Array(1024));
@@ -145,7 +157,7 @@ function createTar(files) {
     return tar;
 }
 
-function readTar(tar) {
+function readTar(tar, onProgress) {
     const files = [];
     const decoder = new TextDecoder();
 
@@ -174,6 +186,7 @@ function readTar(tar) {
         }
 
         offset += 512 + Math.ceil(size / 512) * 512;
+        onProgress?.(15 + (offset / tar.length) * 35, "Extracting TAR archive...");
     }
     return files;
 }

@@ -7,7 +7,7 @@ import {
     decodeText
 } from "../utils/text-decoder.js";
 
-export async function convertDocument(file, format) {
+export async function convertDocument(file, format, onProgress) {
     console.log("[FileOn] File received:", file.name);
     console.log("[FileOn] File extension:", file.name.split(".").pop().toLowerCase());
     console.log("[FileOn] Output format:", format);
@@ -17,16 +17,22 @@ export async function convertDocument(file, format) {
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
     const isDocx = file.name.toLowerCase().endsWith(".docx");
     const isODT = file.name.toLowerCase().endsWith(".odt");
+    onProgress?.(5, "Reading document...");
 
     if (isDocx) {
+        onProgress?.(20, "Extracting DOCX content...");
         const result = await mammoth.extractRawText({
             arrayBuffer: await file.arrayBuffer()
         });
 
         content = result.value;
+        onProgress?.(60, "Document content extracted...");
     } else if (isODT) {
+        onProgress?.(20, "Extracting ODT content...");
         content = await extractODT(file);
+        onProgress?.(60, "Document content extracted...");
     } else if (isPdf && (format === "docx" || format === "txt")) {
+        onProgress?.(20, "Reading PDF...");
         const buffer = await file.arrayBuffer();
 
         const pdf = await pdfjsLib.getDocument({
@@ -34,10 +40,14 @@ export async function convertDocument(file, format) {
         }).promise;
 
         content = "";
+        onProgress?.(30, "Extracting PDF pages...");
 
         for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const textContent = await page.getTextContent();
+
+            const progress = 30 + (i / pdf.numPages) * 30;
+            onProgress?.(progress, `Extracting page ${i} of ${pdf.numPages}...`);
 
             console.log(textContent.items.slice(0, 15));
 
@@ -75,13 +85,15 @@ export async function convertDocument(file, format) {
             content += pageLines.join("\n") + "\n";
         }
     } else {
+        onProgress?.(20, "Reading file content...");
         const buffer = await file.arrayBuffer();
         content = decodeText(buffer);
+        onProgress?.(60, "File content extracted...");
     }
 
     console.log("[FileOn] Input content:", content.slice(0, 100));
 
-    // TXT output
+    onProgress?.(70, "Preparing output...");
     if (format === "txt") {
         const blob = new Blob([content], {
             type: "text/plain;charset=utf-8"
@@ -89,6 +101,7 @@ export async function convertDocument(file, format) {
 
         const filename = `${file.name.split(".").slice(0, -1).join(".")}.txt`;
 
+        onProgress?.(90, "Preparing download...");
         downloadFile(blob, filename);
 
         return;
@@ -98,8 +111,8 @@ export async function convertDocument(file, format) {
         throw new Error("Unsupported conversion format");
     }
 
-    // DOCX output
     if (format === "docx") {
+        onProgress?.(75, "Generating DOCX...");
         const paragraphs = content.split(/\r\n|\n|\r/).map(line => {
             return new docx.Paragraph({
                 children: [
@@ -116,16 +129,18 @@ export async function convertDocument(file, format) {
             ]
         });
 
+        onProgress?.(85, "Building DOCX file...");
         const blob = await docx.Packer.toBlob(document);
 
         const filename = `${file.name.split(".").slice(0, -1).join(".")}.docx`;
 
+        onProgress?.(90, "Preparing download...");
         downloadFile(blob, filename);
 
         return;
     }
 
-    // PDF output
+    onProgress?.(75, "Generating PDF...");
     const pdfDoc = await PDFLib.PDFDocument.create();
 
     pdfDoc.registerFontkit(fontkit);
@@ -143,6 +158,7 @@ export async function convertDocument(file, format) {
 
     let y = height - margin;
 
+    onProgress?.(80, "Formatting PDF content...");
     const originalLines = content.split("\n");
     const wrappedLines = [];
 
@@ -168,6 +184,7 @@ export async function convertDocument(file, format) {
 
     const lines = wrappedLines;
 
+    onProgress?.(85, "Rendering PDF pages...");
     for (const line of lines) {
         if (y < margin) {
             page = pdfDoc.addPage();
@@ -186,6 +203,7 @@ export async function convertDocument(file, format) {
         y -= lineHeight;
     }
 
+    onProgress?.(90, "Finalizing PDF...");
     const pdfBytes = await pdfDoc.save();
 
     const blob = new Blob([pdfBytes], {
@@ -194,6 +212,7 @@ export async function convertDocument(file, format) {
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.pdf`;
 
+    onProgress?.(95, "Preparing download...");
     downloadFile(blob, filename);
 }
 

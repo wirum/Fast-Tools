@@ -81,7 +81,7 @@
 
 ## Phase 6
 
-- {x] Add a progression bar for the conversions
+- [x] Add a progression bar for the conversions
     - Batch conversion would have a list of each progress of each file
 
 - [ ] Batch conversions
@@ -94,6 +94,6 @@
     - Multiple conversion
     - Add lots of files to convert everything in a batch
 - [ ] Add a favicon (easy)
-- [ ] Enhance the README.md
+- [x] Enhance the README.md
 
 

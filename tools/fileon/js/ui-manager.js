@@ -344,7 +344,10 @@ export function setupFileUpload(converters) {
                         try {
                             console.log("[FileOn] Conversion started");
 
-                            await converter.convert(file, format);
+                            await converter.convert(file, format, (progress, status) => {
+                                progressBar.value = progress;
+                                progressStatus.textContent = status;
+                            });
 
                             console.log("[FileOn] Conversion finished");
                             progressStatus.textContent = `Conversion to ${format.toUpperCase()} completed!`;
