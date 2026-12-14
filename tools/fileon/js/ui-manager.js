@@ -359,20 +359,7 @@ export function setupFileUpload(converters) {
 
                     button.classList.add("file-action");
                     button.textContent = `Convert to ${format.toUpperCase()}`;
-
-                    if (extension === "svg" && format === "ico") {
-                        const actionGroup = document.createElement("div");
-                        const warning = document.createElement("p");
-
-                        actionGroup.classList.add("file-action-experimental");
-                        warning.classList.add("file-action-warning");
-                        warning.setAttribute("role", "note");
-                        warning.textContent = "Experimental: SVG to ICO conversion may have limited compatibility with some SVG files.";
-                        actionGroup.append(button, warning);
-                        fileActions.appendChild(actionGroup);
-                    } else {
-                        fileActions.appendChild(button);
-                    }
+                    fileActions.appendChild(button);
 
                     button.addEventListener("click", async () => {
                         button.disabled = true;
@@ -424,6 +411,22 @@ export function setupFileUpload(converters) {
             fileInfo.querySelector(".file-size").textContent = formatSize(file.size);
             fileInfo.querySelector(".file-mime").textContent = file.type || "Unknown";
             fileInfo.querySelector(".file-date").textContent = new Date(file.lastModified).toLocaleString("en-US");
+
+            if (converter && converter.id === "image" && extension === "svg") {
+                const note = document.createElement("p");
+                const icon = document.createElement("span");
+                const message = document.createElement("span");
+
+                note.classList.add("experimental-conversion-note");
+                note.setAttribute("role", "note");
+                icon.className = "material-symbols-outlined";
+                icon.setAttribute("aria-hidden", "true");
+                icon.textContent = "science";
+                message.textContent = "Experimental: SVG to ICO conversion may have limited compatibility with some SVG files.";
+
+                note.append(icon, message);
+                fileInfo.querySelector(".file-date").parentElement.after(note);
+            }
 
             fileList.appendChild(fileInfo);
         });

@@ -7,6 +7,7 @@ FileOn is a free file converter designed to make file conversion simple, accessi
 ## Features
 
 - **Image Conversion:** PNG, JPG, JPEG, and WEBP, with ICO available as an output format.
+- **Experimental SVG Support:** SVG files can be converted to multi-resolution ICO icons. Compatibility with some SVG files may be limited.
 - **Document Conversion:** PDF, DOCX, TXT, and ODT.
 - **Text Conversion:** TXT, Markdown (MD), and HTML.
 - **Data Conversion:** JSON, XML, and CSV.
@@ -16,7 +17,7 @@ FileOn is a free file converter designed to make file conversion simple, accessi
 - Individual conversion options for selected files.
 - Browser-based file processing.
 
-*Some conversion features are still under development.*
+*Some conversion features are still under development. SVG to ICO conversion is currently experimental.*
 
 ## Technologies
 
@@ -34,7 +35,7 @@ FileOn is a free file converter designed to make file conversion simple, accessi
 - **JSZip** 3.10.1
 - **fflate** 0.8.2
 
-### External resources
+### External Resources
 
 - **Google Fonts** (Material Symbols)
 
