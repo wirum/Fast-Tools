@@ -1,4 +1,5 @@
 import { showError } from "./utils/errors.js";
+import { QueueManager } from "./utils/queue-manager.js";
 
 export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
@@ -54,6 +55,41 @@ export function setupFileUpload(converters) {
     const fileTemplate = document.querySelector("#file-template");
 
     const converterHeader = document.querySelector(".converter-header");
+
+    const queueManager = new QueueManager();
+
+    function addToQueue(file, converter, format, fileInfo) {
+        queueManager.addFiles([{
+            file: file,
+            converter: converter,
+            format: format,
+            fileInfo: fileInfo
+        }]);
+
+        console.log("[FileOn] Conversion added to queue:", file.name, format);
+    }
+
+    async function startBatch() {
+        await queueManager.processQueue(async (item, onProgress) => {
+            await item.converter.convert(
+                item.file,
+                item.format,
+                onProgress
+            );
+        });
+    }
+
+    queueManager.onUpdate = (queue) => {
+        queue.forEach(item => {
+            const fileProgress = item.fileInfo.querySelector(".file-progress");
+            const progressStatus = item.fileInfo.querySelector(".progress-status");
+            const progressBar = item.fileInfo.querySelector(".progress-bar");
+
+            fileProgress.hidden = false;
+            progressBar.value = item.progress;
+            progressStatus.textContent = item.message || "Waiting...";
+        });
+    }
 
     function getFileExtension(file) {
         const lowerName = file.name.toLowerCase();
