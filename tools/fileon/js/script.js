@@ -29,7 +29,7 @@ const converters = [
         id: "image",
         name: "Image Converter",
         icon: "image",
-        formats: ["png", "jpg", "jpeg", "webp"],
+        formats: ["png", "jpg", "jpeg", "webp", "svg"],
         conversions: ["png", "jpg", "jpeg", "webp", "ico"],
         path: "pages/images.html",
         convert: convertImage
@@ -73,7 +73,7 @@ const converters = [
 ];
 
 export function getFileType(extension) {
-    if (["png", "jpg", "jpeg", "webp"].includes(extension)) {
+    if (["png", "jpg", "jpeg", "webp", "svg"].includes(extension)) {
         return "image";
     }
 

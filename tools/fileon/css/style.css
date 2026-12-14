@@ -568,6 +568,27 @@ footer img {
     transition: var(--transition);
 }
 
+.file-action-experimental {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 100%;
+}
+
+.file-info .file-action-warning {
+    max-width: 320px;
+    padding: 7px 10px;
+
+    background: var(--bg-surface);
+    border-left: 2px solid var(--accent);
+    border-radius: 4px;
+
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
 .return-panel {
     background: var(--bg-secondary);
     border: 2px solid var(--border);

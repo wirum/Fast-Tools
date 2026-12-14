@@ -360,6 +360,20 @@ export function setupFileUpload(converters) {
                     button.classList.add("file-action");
                     button.textContent = `Convert to ${format.toUpperCase()}`;
 
+                    if (extension === "svg" && format === "ico") {
+                        const actionGroup = document.createElement("div");
+                        const warning = document.createElement("p");
+
+                        actionGroup.classList.add("file-action-experimental");
+                        warning.classList.add("file-action-warning");
+                        warning.setAttribute("role", "note");
+                        warning.textContent = "Experimental: SVG to ICO conversion may have limited compatibility with some SVG files.";
+                        actionGroup.append(button, warning);
+                        fileActions.appendChild(actionGroup);
+                    } else {
+                        fileActions.appendChild(button);
+                    }
+
                     button.addEventListener("click", async () => {
                         button.disabled = true;
                         button.textContent = "Converting...";
@@ -402,7 +416,6 @@ export function setupFileUpload(converters) {
                         }
                     });
 
-                    fileActions.appendChild(button);
                 });
             }
 
