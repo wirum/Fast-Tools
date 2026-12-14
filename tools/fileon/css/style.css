@@ -397,6 +397,126 @@ footer img {
     text-align: left;
 }
 
+.batch-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.batch-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    padding: 20px;
+
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+}
+
+.batch-group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.batch-group-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.batch-group-count {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.batch-group-conversion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.batch-group-conversion select {
+    padding: 9px 12px;
+
+    background: var(--bg-accent-surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+}
+
+.batch-group-files {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.batch-file {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px 12px;
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.batch-file-name {
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.batch-file-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    background: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.batch-file-remove:hover {
+    background: #D9534F22;
+    color: #D9534F;
+}
+
+.start-batch {
+    width: 100%;
+    padding: 12px 20px;
+
+    background: var(--accent);
+    color: var(--bg-primary);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.start-batch:hover {
+    filter: brightness(1.1);
+}
+
 .file-info {
     display: flex;
     flex-direction: column;
@@ -741,6 +861,19 @@ footer img {
 
     .file-list {
         margin-top: 24px;
+    }
+
+    .batch-group {
+        padding: 14px;
+    }
+
+    .batch-group-conversion {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .batch-group-conversion select {
+        max-width: 55%;
     }
 
     .file-info {
