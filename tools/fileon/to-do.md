@@ -83,6 +83,10 @@
 
 - [x] Add a progression bar for the conversions
     - Batch conversion would have a list of each progress of each file
+- [ ] Add a favicon (easy)
+- [x] Enhance the README.md
+
+## Postponed feature
 
 - [ ] Batch conversions
      - [ ] Batch processing optimization
@@ -93,7 +97,4 @@
         - Handle large files safely
     - Multiple conversion
     - Add lots of files to convert everything in a batch
-- [ ] Add a favicon (easy)
-- [x] Enhance the README.md
-
 
