@@ -48,6 +48,11 @@ export function setupFileUpload(converters) {
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
     const fileList = document.querySelector(".file-list");
+    const startBatchButton = document.createElement("button");
+
+    startBatchButton.classList.add("start-batch");
+    startBatchButton.textContent = "Start Batch";
+    startBatchButton.hidden = true;
 
     const returnPanel = document.querySelector(".return-panel");
     const returnHome = document.querySelector(".return-home");
@@ -58,12 +63,13 @@ export function setupFileUpload(converters) {
 
     const queueManager = new QueueManager();
 
-    function addToQueue(file, converter, format, fileInfo) {
+    function addToQueue(file, converter, format, fileInfo, button) {
         queueManager.addFiles([{
             file: file,
             converter: converter,
             format: format,
-            fileInfo: fileInfo
+            fileInfo: fileInfo,
+            button: button
         }]);
 
         console.log("[FileOn] Conversion added to queue:", file.name, format);
@@ -77,7 +83,10 @@ export function setupFileUpload(converters) {
                 onProgress
             );
         });
+        returnPanel.hidden = false;
     }
+
+    startBatchButton.addEventListener("click", startBatch);
 
     queueManager.onUpdate = (queue) => {
         queue.forEach(item => {
@@ -88,8 +97,27 @@ export function setupFileUpload(converters) {
             fileProgress.hidden = false;
             progressBar.value = item.progress;
             progressStatus.textContent = item.message || "Waiting...";
+
+            if (!item.button) {
+                return;
+            }
+
+            if (item.status === "processing") {
+                item.button.textContent = "Converting...";
+                item.button.disabled = true;
+            }
+
+            if (item.status === "completed") {
+                item.button.textContent = "Completed";
+                item.button.disabled = true;
+            }
+
+            if (item.status === "failed") {
+                item.button.textContent = "Failed";
+                item.button.disabled = false;
+            }
         });
-    }
+    };
 
     function getFileExtension(file) {
         const lowerName = file.name.toLowerCase();
@@ -362,6 +390,15 @@ export function setupFileUpload(converters) {
                     fileActions.appendChild(button);
 
                     button.addEventListener("click", async () => {
+                        if (selectedFiles.length >= 2) {
+                            addToQueue(file, converter, format, fileInfo, button);
+
+                            button.disabled = true;
+                            button.textContent = "Added to queue";
+
+                            startBatchButton.hidden = queueManager.queue.length < 2;
+                            return
+                        }
                         button.disabled = true;
                         button.textContent = "Converting...";
 
@@ -430,6 +467,9 @@ export function setupFileUpload(converters) {
 
             fileList.appendChild(fileInfo);
         });
+
+        fileList.appendChild(startBatchButton);
+
 
         fileUpload.classList.add("fade-out");
         converterHeader.classList.add("fade-out");

@@ -86,8 +86,7 @@
 - [x] Add a favicon (easy)
 - [x] Enhance the README.md
 
-## Postponed feature
-
+## Phase 7
 - [ ] Batch conversions
      - [ ] Batch processing optimization
         - Process one file at a time (sequential queue)
@@ -97,7 +96,3 @@
         - Handle large files safely
     - Multiple conversion
     - Add lots of files to convert everything in a batch
-
-## obs
-
-I started ICO since i couldn't do batch.

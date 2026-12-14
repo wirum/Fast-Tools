@@ -61,14 +61,10 @@ export function convertImage(file, format, onProgress) {
                 link.remove();
 
                 setTimeout(() => {
-                    URL.revokeObjectURL(downloadURL);
-                }, 1000);
-
-                resolve(icoBlob);
-
-                setTimeout(() => {
                     URL.revokeObjectURL(fileURL);
                 }, 1000);
+
+                resolve(blob);
 
             }, mimeType);
         };

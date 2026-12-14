@@ -7,14 +7,17 @@ export class QueueManager {
     }
 
     addFiles(files) {
-        for (const file of files) {
+        for (const task of files) {
             this.queue.push({
-                file: file,
+                file: task.file,
                 converter: task.converter,
                 format: task.format,
+                fileInfo: task.fileInfo,
+                button: task.button,
                 status: "pending",
                 progress: 0,
-                error: null
+                error: null,
+                message: "Waiting..."
             });
         }
         this.notifyUpdate();
@@ -40,40 +43,42 @@ export class QueueManager {
 
         this.isCancelled = false;
 
-        while (this.queue.some(item => item.status === "pending")) {
-            const item = this.queue.find(item => item.status === "pending");
+        try {
+            while (this.queue.some(item => item.status === "pending")) {
+                const item = this.queue.find(item => item.status === "pending");
 
-            if (this.isCancelled) {
-                break;
-            }
+                if (this.isCancelled) {
+                    break;
+                }
 
-            if (!item) {
-                break;
-            }
+                if (!item) {
+                    break;
+                }
 
-            item.status = "processing";
-            this.notifyUpdate();
+                item.status = "processing";
+                this.notifyUpdate();
 
-            try {
-                await convertFile(item, (progress, status) => {
-                    item.progress = progress;
-                    item.message = status;
+                try {
+                    await convertFile(item, (progress, status) => {
+                        item.progress = progress;
+                        item.message = status;
+                        this.notifyUpdate();
+                    });
+
+                    item.status = "completed";
+                    item.progress = 100;
                     this.notifyUpdate();
-                });
+                } catch (error) {
+                    item.status = "failed";
+                    item.error = error.message;
+                    this.notifyUpdate();
+                }
 
-                item.status = "completed";
-                item.progress = 100;
-                this.notifyUpdate();
-            } catch (error) {
-                item.status = "failed";
-                item.error = error.message;
-                this.notifyUpdate();
+
             }
-
-
+        } finally {
+            this.isProcessing = false;
+            this.notifyUpdate();
         }
-
-        this.isProcessing = false;
-        this.notifyUpdate();
     }
 }
