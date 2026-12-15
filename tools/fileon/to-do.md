@@ -66,15 +66,15 @@
 ## Phase 8 - Stability & Reliability
 - [x] Investigate queue count inconsistencies (selected files vs. queued files).
 - [x] Investigate missing or incorrectly reported conversion failures.
-- [o] Improve JSON validation and error handling.
+- [x] Improve JSON validation and error handling.
 - [x] Detect files whose extensions do not match their actual contents.
-- [o] Validate conversion outputs before marking files as completed.
-- [ ] Estimate the user's available device RAM using browser-supported APIs.
-    - [ ] 4 GB RAM: Show warning at 20 files.
-    - [ ] 8 GB RAM: Show warning at 40 files.
-    - [ ] 16 GB RAM: Show warning at 80 files.
-    - [ ] Scale the threshold proportionally for other detected RAM values.
-    - [ ] Use a reasonable fallback when RAM information is unavailable.
+- [x] Validate conversion outputs before marking files as completed.
+- [x] Estimate the user's available device RAM using browser-supported APIs.
+    - [x] 4 GB RAM: Show warning at 20 files.
+    - [x] 8 GB RAM: Show warning at 40 files.
+    - [x] 16 GB RAM: Show warning at 80 files.
+    - [x] Scale the threshold proportionally for other detected RAM values.
+    - [x] Use a reasonable fallback when RAM information is unavailable.
 - [x] Add a warning after uploading gigantic files
 - [ ] *TRY MY BEST to* prevent the browser from crashing on gigantic conversions.
 - [x] Retry failed files.

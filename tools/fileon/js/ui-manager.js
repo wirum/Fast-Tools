@@ -1,6 +1,7 @@
 import { showError } from "./utils/errors.js";
 import { QueueManager } from "./utils/queue-manager.js";
 import { validateFile } from "./utils/validation.js";
+import { getFileWarningThreshold } from "./utils/device-memory.js";
 
 export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
@@ -30,6 +31,9 @@ export function renderConverters(converters, currentPage) {
         conversionList.appendChild(button);
     });
     console.log("[FileOn] Converter navigation rendering finished:", currentPage);
+
+    console.log("[FileOn] Memory warning threshold:", getFileWarningThreshold(), "files.");
+    console.log("[FileOn] Device memory:", navigator.deviceMemory || "unknown", "GB.");
 }
 
 export function setupDropdown() {
@@ -610,8 +614,10 @@ export function setupFileUpload(converters) {
             warnings.push(`Total upload size: ${formatSize(totalSize)}.`);
         }
 
-        if (validFiles.length > 100) {
-            warnings.push(`Large file batch: ${validFiles.length} files selected.`);
+        const fileThreshold = getFileWarningThreshold();
+
+        if (validFiles.length >= fileThreshold) {
+            warnings.push(`Large file batch: ${validFiles.length} files selected. Device memory warning threshold: ${fileThreshold} files.`);
         }
 
         if (warnings.length > 0) {
