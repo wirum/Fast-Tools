@@ -87,8 +87,8 @@
 - [x] Enhance the README.md
 
 ## Phase 7
-- [ ] Batch conversions
-     - [ ] Batch processing optimization
+- [x] Batch conversions
+     - [x] Batch processing optimization
         - Process one file at a time (sequential queue)
         - Display individual file progress
         - Handle conversion failures without stopping the queue

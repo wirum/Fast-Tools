@@ -172,15 +172,18 @@ export function setupFileUpload(converters) {
                 console.log("[FileOn] Batch file remove button state changed:", button.disabled ? "disabled" : "enabled");
             }
         });
+
         queue.forEach(item => {
             if (!item.fileInfo) {
                 return;
             }
-            const fileProgress = item.fileInfo.querySelector(".batch-file-progress");
-            const progressStatus = item.fileInfo.querySelector(".batch-file-status");
+
+            const fileProgress = item.fileInfo.querySelector(".file-progress");
+            const progressBar = fileProgress.querySelector(".progress-bar");
+            const progressStatus = fileProgress.querySelector(".progress-status");
 
             fileProgress.hidden = false;
-            fileProgress.value = item.progress;
+            progressBar.value = item.progress;
             progressStatus.textContent = item.message || "Waiting...";
 
             if (!item.button) {
@@ -191,6 +194,7 @@ export function setupFileUpload(converters) {
                 if (item.button.textContent !== "Converting..." || !item.button.disabled) {
                     console.log("[FileOn] Conversion button state changed:", item.file.name, "Converting; disabled.");
                 }
+
                 item.button.textContent = "Converting...";
                 item.button.disabled = true;
             }
@@ -199,6 +203,7 @@ export function setupFileUpload(converters) {
                 if (item.button.textContent !== "Completed" || !item.button.disabled) {
                     console.log("[FileOn] Conversion button state changed:", item.file.name, "Completed; disabled.");
                 }
+
                 item.button.textContent = "Completed";
                 item.button.disabled = true;
             }
@@ -207,6 +212,7 @@ export function setupFileUpload(converters) {
                 if (item.button.textContent !== "Failed" || item.button.disabled) {
                     console.warn("[FileOn] Conversion button state changed:", item.file.name, "Failed; enabled for retry.");
                 }
+
                 item.button.textContent = "Failed";
                 item.button.disabled = false;
             }
@@ -337,15 +343,20 @@ export function setupFileUpload(converters) {
                 fileElement.classList.add("batch-file");
                 fileElement.fileReference = file;
 
-                const fileProgress = document.createElement("progress");
-                fileProgress.classList.add("batch-file-progress");
-                fileProgress.value = 0;
-                fileProgress.max = 100;
+                const fileProgress = document.createElement("div");
+                fileProgress.classList.add("file-progress");
                 fileProgress.hidden = true;
 
                 const progressStatus = document.createElement("span");
-                progressStatus.classList.add("batch-file-status");
+                progressStatus.classList.add("progress-status");
                 progressStatus.textContent = "Waiting...";
+
+                const progressBar = document.createElement("progress");
+                progressBar.classList.add("progress-bar");
+                progressBar.value = 0;
+                progressBar.max = 100;
+
+                fileProgress.append(progressStatus, progressBar);
 
                 const fileName = document.createElement("span");
                 fileName.classList.add("batch-file-name");
@@ -387,7 +398,7 @@ export function setupFileUpload(converters) {
                     }
                     renderBatchGroups();
                 });
-                fileElement.append(fileName, fileProgress, progressStatus, removeButton);
+                fileElement.append(fileName, fileProgress, removeButton);
                 filesContainer.appendChild(fileElement);
             });
             groupElement.append(header, conversion, filesContainer);
