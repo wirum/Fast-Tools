@@ -48,7 +48,30 @@ export class QueueManager {
         }
     }
 
-    async processQueue(convertFile) {
+    async retryItem(item, convertFile) {
+        if (this.isProcessing) {
+            console.warn("[FileOn] Queue item retry ignored: queue is already processing.");
+            return;
+        }
+
+        if (item.status !== "failed") {
+            console.warn("[FileOn] Retry ignored: item is not failed.");
+            return;
+        }
+
+        console.log("[FileOn] Retrying queue item:", item.file.name);
+
+        item.status = "pending";
+        item.progress = 0;
+        item.error = null;
+        item.message = "Waiting...";
+
+        this.notifyUpdate();
+
+        await this.processQueue(convertFile, item);
+    }
+
+    async processQueue(convertFile, targetItem = null) {
         if (this.isProcessing) {
             console.warn("[FileOn] Queue processing start ignored: queue is already processing.");
             return;
@@ -60,8 +83,12 @@ export class QueueManager {
         this.isCancelled = false;
 
         try {
-            while (this.queue.some(item => item.status === "pending")) {
-                const item = this.queue.find(item => item.status === "pending");
+            while (targetItem ? targetItem.status === "pending" : this.queue.some(item => item.status === "pending")) {
+                let item = targetItem;
+
+                if (!item) {
+                    item = this.queue.find(item => item.status === "pending");
+                }
 
                 if (this.isCancelled) {
                     break;

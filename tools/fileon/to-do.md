@@ -54,8 +54,8 @@
     - [x] Add multiple files to process everything in a batch.
 
 ## Phase 8 - Stability & Reliability
-- [ ] Investigate queue count inconsistencies (selected files vs. queued files).
-- [ ] Investigate missing or incorrectly reported conversion failures.
+- [x] Investigate queue count inconsistencies (selected files vs. queued files).
+- [x] Investigate missing or incorrectly reported conversion failures.
 - [ ] Improve JSON validation and error handling.
 - [ ] Detect files whose extensions do not match their actual contents.
 - [ ] Validate conversion outputs before marking files as completed.
@@ -67,9 +67,9 @@
     - [ ] Use a reasonable fallback when RAM information is unavailable.
 - [ ] Add a warning after uploading gigantic files or an enormous amount of files.
 - [ ] *TRY MY BEST to* prevent the browser from crashing on gigantic conversions.
-- [ ] Retry failed files.
-    - [ ] Add a retry icon to failed files.
-- [ ] Improve queue error handling and status management.
+- [x] Retry failed files.
+    - [x] Add a retry icon to failed files.
+- [o] Improve queue error handling and status management.
 
 ## Phase 9 - Logging & Diagnostics
 - [ ] Improve conversion logs.
@@ -102,3 +102,8 @@
 - [ ] Test retry functionality.
 - [ ] Monitor memory consumption and browser stability.
 - [ ] Verify log accuracy and completeness.
+
+
+## To add in a phase
+
+- [ ] When hovering over images on batch, staying over them for a few seconds a preview pops up over the file name

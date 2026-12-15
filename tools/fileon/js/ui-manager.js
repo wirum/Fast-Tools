@@ -97,6 +97,25 @@ export function setupFileUpload(converters) {
     async function startBatch() {
         const groups = Array.from(batchGroups.values());
 
+        const pendingFiles = groups.reduce((total, group) => {
+            return total + group.files.filter(file => {
+                const queueItem = queueManager.queue.find(item => item.file === file);
+                return !queueItem || queueItem.status === "pending";
+            }).length;
+        }, 0);
+
+        const expectedFiles = groups.reduce((total, group) => total + group.files.length, 0);
+
+        if (pendingFiles === 0 && queueManager.queue.length > 0) {
+            console.warn("[FileOn] Batch start ignored: no pending files in the queue.");
+            return;
+        }
+
+        console.log("[FileOn][Audit] Queue preparation:", {
+            groups: groups.length,
+            expectedFiles
+        });
+
         if (queueManager.isProcessing || groups.length === 0) {
             console.warn("[FileOn] Batch start ignored:", queueManager.isProcessing ? "queue already processing" : "no file groups");
             return;
@@ -119,10 +138,13 @@ export function setupFileUpload(converters) {
         console.log("[FileOn] Batch start button state changed: disabled.");
 
         try {
-            queueManager.clear();
-
             groups.forEach(group => {
                 group.files.forEach(file => {
+                    const existingItem = queueManager.queue.find(item => item.file === file);
+
+                    if (existingItem) {
+                        return;
+                    }
                     const fileElement = Array.from(document.querySelectorAll(".batch-file")).find(element => {
                         return element.fileReference === file;
                     });
@@ -135,9 +157,27 @@ export function setupFileUpload(converters) {
                 });
             });
 
+            const pendingQueue = queueManager.queue.filter(item => item.status === "pending");
+
+            console.log("[FileOn][Audit] Queue created:", {
+                expected: pendingFiles,
+                actual: pendingQueue.length,
+                matches: pendingFiles === pendingQueue.length
+            });
+
             await queueManager.processQueue(async (item, onProgress) => {
                 await item.converter.convert(item.file, item.format, onProgress);
             });
+
+            const queueSummary = {
+                total: queueManager.queue.length,
+                completed: queueManager.queue.filter(item => item.status === "completed").length,
+                failed: queueManager.queue.filter(item => item.status === "failed").length,
+                pending: queueManager.queue.filter(item => item.status === "pending").length,
+                processing: queueManager.queue.filter(item => item.status === "processing").length
+            };
+
+            console.log("[FileOn][Audit] Final queue summary:", queueSummary);
 
             returnPanel.hidden = false;
             const failedCount = queueManager.queue.filter(item => item.status === "failed").length;
@@ -156,8 +196,7 @@ export function setupFileUpload(converters) {
         } finally {
             startBatchButton.disabled = false;
             console.log("[FileOn] Batch start button state changed: enabled.");
-            queueManager.clear();
-            console.log("[FileOn] Batch processing finished.");
+            console.log("[FileOn] Batch processing finished. Queue preserved.");
         }
     }
 
@@ -184,7 +223,32 @@ export function setupFileUpload(converters) {
 
             fileProgress.hidden = false;
             progressBar.value = item.progress;
-            progressStatus.textContent = item.message || "Waiting...";
+
+            if (item.status === "pending") {
+                progressStatus.textContent = "Waiting...";
+            } else if (item.status === "processing") {
+                progressStatus.textContent = item.message || "Processing...";
+            } else if (item.status === "completed") {
+                progressStatus.textContent = "Completed!";
+                progressBar.value = 100;
+            } else if (item.status === "failed") {
+                progressStatus.textContent = `Failed: ${item.error || "Unknown error"}`;
+            }
+
+
+            const removeButton = item.fileInfo.querySelector(".batch-file-remove");
+
+            if (removeButton) {
+                const icon = removeButton.querySelector(".material-symbols-outlined");
+
+                if (item.status === "failed") {
+                    icon.textContent = "refresh";
+                    removeButton.setAttribute("aria-label", "Retry file");
+                } else {
+                    icon.textContent = "delete";
+                    removeButton.setAttribute("aria-label", "Remove file");
+                }
+            }
 
             if (!item.button) {
                 return;
@@ -270,6 +334,15 @@ export function setupFileUpload(converters) {
             }
             batchGroups.get(extension).files.push(file);
         });
+
+        const groupedFiles = Array.from(batchGroups.values()).reduce((total, group) => total + group.files.length, 0);
+
+        console.log("[FileOn][Audit] Grouping:", {
+            groups: batchGroups.size,
+            files: groupedFiles,
+            expected: files.length,
+            matches: groupedFiles === files.length
+        });
     }
 
     function renderBatchGroups() {
@@ -343,6 +416,12 @@ export function setupFileUpload(converters) {
                 fileElement.classList.add("batch-file");
                 fileElement.fileReference = file;
 
+                const queueItem = queueManager.queue.find(item => item.file === file);
+
+                if (queueItem) {
+                    queueItem.fileInfo = fileElement;
+                }
+
                 const fileProgress = document.createElement("div");
                 fileProgress.classList.add("file-progress");
                 fileProgress.hidden = true;
@@ -374,20 +453,31 @@ export function setupFileUpload(converters) {
 
                 removeButton.appendChild(removeIcon);
 
-                removeButton.addEventListener("click", () => {
+                removeButton.addEventListener("click", async () => {
                     if (queueManager.isProcessing) {
+                        return;
+                    }
+                    const queueItem = queueManager.queue.find(item => item.file === file);
+
+                    if (queueItem && queueItem.status === "failed") {
+                        console.log("[FileOn] Retry button clicked:", file.name);
+
+                        await queueManager.retryItem(queueItem, async (item, onProgress) => {
+                            await item.converter.convert(item.file, item.format, onProgress);
+                        });
                         return;
                     }
 
                     group.files = group.files.filter(item => item !== file);
 
-                    if (group.files.length === 0) {
-                        batchGroups.delete(group.extension);
+                    if (queueItem) {
+                        queueManager.queue = queueManager.queue.filter(item => item !== queueItem);
+                        queueManager.notifyUpdate();
                     }
 
-                    if (batchGroups.size === 0) {
+                    if (group.files.length === 0) {
                         fileList.hidden = true;
-                        fileList.remove("fade-in");
+                        fileList.classList.remove("fade-in");
 
                         fileUpload.hidden = false;
                         fileUpload.classList.remove("fade-out");
@@ -444,6 +534,11 @@ export function setupFileUpload(converters) {
 
     function handleFiles(files) {
         const selectedFiles = Array.from(files);
+
+        console.log("[FileOn][Audit] Selection:", {
+            selected: selectedFiles.length,
+            totalSize: selectedFiles.reduce((total, file) => total + file.size, 0)
+        });
 
         if (selectedFiles.length === 0) {
             console.log("[FileOn] File selection completed with no files.");
