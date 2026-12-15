@@ -13,6 +13,10 @@ export function convertImage(file, format, onProgress) {
         return conversionSvgToICO(file, onProgress);
     }
 
+    if (extension === "svg") {
+        return conversionSvgToImage(file, format, onProgress);
+    }
+
     if (format === "ico") {
         return conversionToICO(file, onProgress);
     }
@@ -141,9 +145,13 @@ function conversionSvgToICO(file, onProgress) {
                 link.href = downloadURL;
                 link.download = `${file.name.replace(/\.svg$/i, "")}.ico`;
 
+                document.body.appendChild(link);
                 link.click();
+                link.remove();
 
-                URL.revokeObjectURL(downloadURL);
+                setTimeout(() => {
+                    URL.revokeObjectURL(downloadURL);
+                }, 1000);
 
                 resolve(icoBlob);
 
@@ -164,6 +172,9 @@ function conversionSvgToICO(file, onProgress) {
 }
 
 async function buildICO(images, onProgress) {
+    if (images.length === 0 || images.length > 256) {
+        throw new Error("Invalid number of images for ICO file");
+    }
     const headerSize = 6 + (images.length * 16);
     let imageOffset = headerSize;
 
@@ -178,6 +189,9 @@ async function buildICO(images, onProgress) {
 
     for (let i = 0; i < images.length; i++) {
         const imageData = await images[i].blob.arrayBuffer();
+        if (imageData.byteLength === 0) {
+            throw new Error("Invalid image data");
+        }
         const size = images[i].size;
 
         const entryOffset = 6 + (i * 16);

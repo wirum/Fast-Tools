@@ -23,6 +23,16 @@ export class QueueManager {
         this.notifyUpdate();
     }
 
+    clear() {
+        if (this.isProcessing) {
+            return;
+        }
+
+        this.queue = [];
+        this.isCancelled = false;
+        this.notifyUpdate();
+    }
+
     cancelQueue() {
         this.isCancelled = true;
         this.notifyUpdate();

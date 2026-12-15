@@ -792,6 +792,10 @@ footer img {
     filter: brightness(1.12);
 }
 
+.error-details {
+    white-space: pre-line;
+}
+
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;

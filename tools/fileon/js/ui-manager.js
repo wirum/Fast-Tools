@@ -1,5 +1,6 @@
 import { showError } from "./utils/errors.js";
 import { QueueManager } from "./utils/queue-manager.js";
+import { validateFile } from "./utils/validation.js";
 
 export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
@@ -10,10 +11,10 @@ export function renderConverters(converters, currentPage) {
         button.dataset.converter = converter.id;
 
         button.addEventListener("click", () => {
-            if (currentPage) {
-                window.location.href = `../${converter.path}`;
-            } else {
+            if (currentPage === "index") {
                 window.location.href = converter.path;
+            } else {
+                window.location.href = `../${converter.path}`;
             }
         });
 
@@ -48,11 +49,23 @@ export function setupFileUpload(converters) {
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
     const fileList = document.querySelector(".file-list");
-    const startBatchButton = document.createElement("button");
 
-    startBatchButton.classList.add("start-batch");
-    startBatchButton.textContent = "Start Batch";
-    startBatchButton.hidden = true;
+    let batchContainer = fileList.querySelector(".batch-groups");
+    if (!batchContainer) {
+        batchContainer = document.createElement("div");
+        batchContainer.classList.add("batch-groups");
+        fileList.appendChild(batchContainer);
+    }
+
+    let startBatchButton = fileList.querySelector(".start-batch");
+    if (!startBatchButton) {
+        startBatchButton = document.createElement("button");
+        startBatchButton.classList.add("start-batch");
+        startBatchButton.type = "button";
+        startBatchButton.textContent = "Start Batch";
+        startBatchButton.hidden = true;
+        fileList.appendChild(startBatchButton);
+    }
 
     const returnPanel = document.querySelector(".return-panel");
     const returnHome = document.querySelector(".return-home");
@@ -62,13 +75,14 @@ export function setupFileUpload(converters) {
     const converterHeader = document.querySelector(".converter-header");
 
     const queueManager = new QueueManager();
+    const batchGroups = new Map();
 
-    function addToQueue(file, converter, format, fileInfo, button) {
+    function addToQueue(file, converter, format, fileElement, button) {
         queueManager.addFiles([{
             file: file,
             converter: converter,
             format: format,
-            fileInfo: fileInfo,
+            fileInfo: fileElement,
             button: button
         }]);
 
@@ -76,26 +90,76 @@ export function setupFileUpload(converters) {
     }
 
     async function startBatch() {
-        await queueManager.processQueue(async (item, onProgress) => {
-            await item.converter.convert(
-                item.file,
-                item.format,
-                onProgress
+        const groups = Array.from(batchGroups.values());
+
+        if (queueManager.isProcessing || groups.length === 0) {
+            return;
+        }
+
+        const invalidGroup = groups.find(group => !group.outputFormat);
+
+        if (invalidGroup) {
+            showError(
+                "Missing output format",
+                "Please select an output format for all file groups before starting the batch conversion.",
+                `File group: ${invalidGroup.extension.toUpperCase()}`
             );
-        });
-        returnPanel.hidden = false;
+            return;
+        }
+
+        startBatchButton.disabled = true;
+
+        try {
+            queueManager.clear();
+
+            groups.forEach(group => {
+                group.files.forEach(file => {
+                    const fileElement = Array.from(document.querySelectorAll(".batch-file")).find(element => {
+                        return element.fileReference === file;
+                    });
+
+                    if (!fileElement) {
+                        throw new Error(`Could not find the interface for ${file.name}`);
+                    }
+
+                    addToQueue(file, group.converter, group.outputFormat, fileElement, null);
+                });
+            });
+
+            await queueManager.processQueue(async (item, onProgress) => {
+                await item.converter.convert(item.file, item.format, onProgress);
+            });
+
+            returnPanel.hidden = false;
+        } catch (error) {
+            showError(
+                "Batch conversion failed",
+                "An unexpected error occurred during batch conversion.",
+                error.message
+            );
+        } finally {
+            startBatchButton.disabled = false;
+            queueManager.clear();
+        }
     }
 
     startBatchButton.addEventListener("click", startBatch);
 
     queueManager.onUpdate = (queue) => {
+        const removeButtons = document.querySelectorAll(".batch-file-remove");
+
+        removeButtons.forEach(button => {
+            button.disabled = queueManager.isProcessing;
+        });
         queue.forEach(item => {
-            const fileProgress = item.fileInfo.querySelector(".file-progress");
-            const progressStatus = item.fileInfo.querySelector(".progress-status");
-            const progressBar = item.fileInfo.querySelector(".progress-bar");
+            if (!item.fileInfo) {
+                return;
+            }
+            const fileProgress = item.fileInfo.querySelector(".batch-file-progress");
+            const progressStatus = item.fileInfo.querySelector(".batch-file-status");
 
             fileProgress.hidden = false;
-            progressBar.value = item.progress;
+            fileProgress.value = item.progress;
             progressStatus.textContent = item.message || "Waiting...";
 
             if (!item.button) {
@@ -133,6 +197,174 @@ export function setupFileUpload(converters) {
         return lowerName.split(".").pop();
     }
 
+    function createBatchGroups(files) {
+        batchGroups.clear();
+
+        files.forEach(file => {
+            const extension = getFileExtension(file);
+
+            if (!batchGroups.has(extension)) {
+                let converter;
+
+                if (document.body.dataset.page === "texts") {
+                    converter = converters.find(converter => converter.id === "text");
+                } else if (document.body.dataset.page === "documents") {
+                    converter = converters.find(converter => converter.id === "document");
+                } else if (document.body.dataset.page === "data") {
+                    converter = converters.find(converter => converter.id === "data");
+                } else if (document.body.dataset.page === "images") {
+                    converter = converters.find(converter => converter.id === "image");
+                } else if (document.body.dataset.page === "compresseds") {
+                    converter = converters.find(converter => converter.id === "compresseds");
+                } else {
+                    converter = converters.find(converter => converter.formats.includes(extension));
+                }
+
+                if (!converter) {
+                    throw new Error(`No converter is available for the ${extension.toUpperCase()} file group.`);
+                }
+
+                batchGroups.set(extension, {
+                    extension: extension,
+                    converter: converter,
+                    files: [],
+                    outputFormat: ""
+                });
+            }
+            batchGroups.get(extension).files.push(file);
+        });
+    }
+
+    function renderBatchGroups() {
+        batchContainer.innerHTML = "";
+
+        batchGroups.forEach(group => {
+            const groupElement = document.createElement("div");
+            groupElement.classList.add("batch-group");
+
+            const header = document.createElement("div");
+            header.classList.add("batch-group-header");
+
+            const title = document.createElement("h3");
+            title.classList.add("batch-group-title");
+            title.textContent = `${group.extension.toUpperCase()} (${group.converter.name.replace(" Converter", "").toUpperCase()})`;
+
+            const count = document.createElement("span");
+            count.classList.add("batch-group-count");
+            count.textContent = `${group.files.length} files`;
+
+            header.append(title, count);
+
+            const conversion = document.createElement("div");
+            conversion.classList.add("batch-group-conversion");
+
+            const label = document.createElement("span");
+            label.textContent = group.extension.toUpperCase();
+
+            const arrow = document.createElement("span");
+            arrow.className = "material-symbols-outlined";
+            arrow.textContent = "keyboard_double_arrow_right";
+
+            conversion.append(label, arrow);
+
+            const select = document.createElement("select");
+
+            const placeHolder = document.createElement("option");
+            placeHolder.value = "";
+            placeHolder.textContent = "Select format";
+            placeHolder.disabled = true;
+            placeHolder.selected = true;
+
+            select.appendChild(placeHolder);
+
+            group.converter.conversions.forEach(format => {
+                if (format === group.extension) {
+                    return;
+                }
+
+                const option = document.createElement("option");
+                option.value = format;
+                option.textContent = format.toUpperCase();
+                option.selected = format === group.outputFormat;
+
+                select.appendChild(option);
+            });
+            placeHolder.selected = !group.outputFormat;
+
+            select.addEventListener("change", () => {
+                group.outputFormat = select.value;
+            });
+
+            conversion.append(select);
+
+            const filesContainer = document.createElement("div");
+            filesContainer.classList.add("batch-group-files");
+
+            group.files.forEach(file => {
+                const fileElement = document.createElement("div");
+                fileElement.classList.add("batch-file");
+                fileElement.fileReference = file;
+
+                const fileProgress = document.createElement("progress");
+                fileProgress.classList.add("batch-file-progress");
+                fileProgress.value = 0;
+                fileProgress.max = 100;
+                fileProgress.hidden = true;
+
+                const progressStatus = document.createElement("span");
+                progressStatus.classList.add("batch-file-status");
+                progressStatus.textContent = "Waiting...";
+
+                const fileName = document.createElement("span");
+                fileName.classList.add("batch-file-name");
+                fileName.textContent = file.name;
+
+                const removeButton = document.createElement("button");
+                removeButton.classList.add("batch-file-remove");
+                removeButton.type = "button";
+                removeButton.disabled = queueManager.isProcessing;
+                removeButton.setAttribute("aria-label", "Remove file");
+
+                const removeIcon = document.createElement("span");
+                removeIcon.className = "material-symbols-outlined";
+                removeIcon.textContent = "delete";
+
+                removeButton.appendChild(removeIcon);
+
+                removeButton.addEventListener("click", () => {
+                    if (queueManager.isProcessing) {
+                        return;
+                    }
+
+                    group.files = group.files.filter(item => item !== file);
+
+                    if (group.files.length === 0) {
+                        batchGroups.delete(group.extension);
+                    }
+
+                    if (batchGroups.size === 0) {
+                        fileList.hidden = true;
+                        fileList.remove("fade-in");
+
+                        fileUpload.hidden = false;
+                        fileUpload.classList.remove("fade-out");
+                        converterHeader.classList.remove("fade-out");
+
+                        fileInput.value = "";
+                        return;
+                    }
+                    renderBatchGroups();
+                });
+                fileElement.append(fileName, fileProgress, progressStatus, removeButton);
+                filesContainer.appendChild(fileElement);
+            });
+            groupElement.append(header, conversion, filesContainer);
+            batchContainer.appendChild(groupElement);
+        });
+        startBatchButton.hidden = batchGroups.size === 0;
+    }
+
+
     function formatSize(bytes) {
         if (bytes < 1024) {
             return `${bytes} B`;
@@ -149,6 +381,21 @@ export function setupFileUpload(converters) {
         return `${(bytes / (1024 ** 3)).toFixed(2)} GB`;
     }
 
+    function transitionToFileList() {
+        fileUpload.classList.add("fade-out");
+        converterHeader.classList.add("fade-out");
+
+        setTimeout(() => {
+            fileUpload.hidden = true;
+            fileList.hidden = false;
+            returnPanel.hidden = true;
+
+            requestAnimationFrame(() => {
+                fileList.classList.add("fade-in");
+            });
+        }, 300);
+    }
+
     function handleFiles(files) {
         const selectedFiles = Array.from(files);
 
@@ -156,153 +403,60 @@ export function setupFileUpload(converters) {
             return;
         }
 
-        const unsupportedICO = selectedFiles.find(file => {
-            return getFileExtension(file) === "ico";
-        });
-
-        if (unsupportedICO) {
-            showError(
-                "Hold on there!",
-                "The ICO format is not supported for conversion. Only for output.",
-                `File received: ${unsupportedICO.name}`
-            );
-
-            return;
-        }
-
-        const unsupportedFile = selectedFiles.find(file => {
-            const extension = getFileExtension(file);
-
-            return !converters.some(converter => converter.formats.includes(extension));
-        });
-
-        if (unsupportedFile) {
-            showError(
-                "Invalid file type",
-                "This file is not supported by FileOn yet.",
-                `File received: ${unsupportedFile.name}`
-            );
-            return;
-        }
-
-        if (document.body.dataset.page === "compresseds") {
-            const archiveConverter = converters.find(converter => converter.id === "compresseds");
-
-            const unsupportedFile = selectedFiles.find(file => {
-                const lowerName = file.name.toLowerCase();
-
-                let extension = lowerName.split(".").pop();
-
-                if (lowerName.endsWith(".tar.gz")) {
-                    extension = "tar.gz";
-                }
-
-                return !archiveConverter.formats.includes(extension);
-            });
-
-            if (unsupportedFile) {
-                showError(
-                    "Invalid file type",
-                    "This file is not supported by the archive converter.",
-                    `File received: ${unsupportedFile.name}`
-                );
-                return;
-            }
-        }
-
-        if (document.body.dataset.page === "images") {
-            const imageConverter = converters.find(converter => converter.id === "image");
-
-            if (!imageConverter) {
-                throw new Error("Image converter configuration is missing.");
-            }
-
-            const unsupportedFile = selectedFiles.find(file => {
-                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
-                return !imageConverter.formats.includes(extension);
-            });
-
-            if (unsupportedFile) {
-                showError(
-                    "Invalid file type",
-                    "This file is not supported by the image converter.",
-                    `File received: ${unsupportedFile.name}`
-                );
-                return;
-            }
-        }
-
-        if (document.body.dataset.page === "data") {
-            const dataConverter = converters.find(converter => converter.id === "data");
-
-            if (!dataConverter) {
-                throw new Error("Data converter configuration is missing.");
-            }
-
-            const unsupportedFile = selectedFiles.find(file => {
-                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
-                return !dataConverter.formats.includes(extension);
-            });
-
-            if (unsupportedFile) {
-                showError(
-                    "Invalid file type",
-                    "This file is not supported by the data converter.",
-                    `File received: ${unsupportedFile.name}`
-                );
-
-                return;
-            }
-        }
-
-        if (document.body.dataset.page === "documents") {
-            const documentConverter = converters.find(converter => converter.id === "document");
-
-            if (!documentConverter) {
-                throw new Error("Document converter configuration is missing.");
-            }
-
-            const unsupportedFile = selectedFiles.find(file => {
-                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
-                return !documentConverter.formats.includes(extension);
-            });
-
-            if (unsupportedFile) {
-                showError(
-                    "Invalid file type",
-                    "This file is not supported by the document converter.",
-                    `File received: ${unsupportedFile.name}`
-                );
-                return;
-            }
-        }
-
-        if (document.body.dataset.page === "texts") {
-            const textConverter = converters.find(converter => converter.id === "text");
-
-            if (!textConverter) {
-                throw new Error("Text converter configuration is missing.");
-            }
-
-            const unsupportedFile = selectedFiles.find(file => {
-                const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
-                return !textConverter.formats.includes(extension);
-            });
-
-            if (unsupportedFile) {
-                showError(
-                    "Invalid file type",
-                    "This file is not supported by the text converter.",
-                    `File received: ${unsupportedFile.name}`
-                );
-                return;
-            }
-        }
-
-
-        fileList.innerHTML = "";
+        const validFiles = [];
+        const invalidFiles = [];
 
         selectedFiles.forEach(file => {
+            const result = validateFile(
+                file,
+                converters,
+                document.body.dataset.page
+            );
+
+            if (!result.valid) {
+                invalidFiles.push(result);
+                return;
+            }
+
+            validFiles.push(file);
+        });
+
+        if (invalidFiles.length === 1) {
+            const result = invalidFiles[0];
+
+            showError(
+                result.error.title,
+                result.error.message,
+                result.error.details
+            );
+        } else if (invalidFiles.length > 1) {
+            const fileNames = invalidFiles.map(item => item.error.details);
+
+            showError(
+                "Unsupported files",
+                "The following files can't be imported:",
+                fileNames.join("\n")
+            );
+        }
+
+        if (validFiles.length === 0) {
+            return;
+        }
+
+        queueManager.clear();
+        fileList.querySelectorAll(".file-info").forEach(fileInfo => fileInfo.remove());
+
+        if (selectedFiles.length >= 2) {
+            createBatchGroups(validFiles);
+            renderBatchGroups();
+            transitionToFileList();
+            return;
+        }
+
+        batchGroups.clear();
+        renderBatchGroups();
+
+        validFiles.forEach(file => {
             const lowerName = file.name.toLowerCase();
             let extension = lowerName.includes(".") ? lowerName.split(".").pop() : "";
 
@@ -390,15 +544,6 @@ export function setupFileUpload(converters) {
                     fileActions.appendChild(button);
 
                     button.addEventListener("click", async () => {
-                        if (selectedFiles.length >= 2) {
-                            addToQueue(file, converter, format, fileInfo, button);
-
-                            button.disabled = true;
-                            button.textContent = "Added to queue";
-
-                            startBatchButton.hidden = queueManager.queue.length < 2;
-                            return
-                        }
                         button.disabled = true;
                         button.textContent = "Converting...";
 
@@ -443,6 +588,8 @@ export function setupFileUpload(converters) {
                 });
             }
 
+
+
             fileInfo.querySelector(".file-name").textContent = file.name;
             fileInfo.querySelector(".file-format").textContent = extension;
             fileInfo.querySelector(".file-size").textContent = formatSize(file.size);
@@ -468,21 +615,7 @@ export function setupFileUpload(converters) {
             fileList.appendChild(fileInfo);
         });
 
-        fileList.appendChild(startBatchButton);
-
-
-        fileUpload.classList.add("fade-out");
-        converterHeader.classList.add("fade-out");
-
-        setTimeout(() => {
-            fileUpload.hidden = true;
-            fileList.hidden = false;
-            returnPanel.hidden = true;
-
-            requestAnimationFrame(() => {
-                fileList.classList.add("fade-in");
-            });
-        }, 300);
+        transitionToFileList();
     }
 
     selectFiles.addEventListener("click", () => {
@@ -511,6 +644,13 @@ export function setupFileUpload(converters) {
     });
 
     returnHome.addEventListener("click", () => {
+        queueManager.clear();
+        batchGroups.clear();
+
+        fileList.querySelectorAll(".file-info").forEach(fileInfo => fileInfo.remove());
+
+        renderBatchGroups();
+
         fileList.hidden = true;
         fileList.classList.remove("fade-in");
         returnPanel.hidden = true;
