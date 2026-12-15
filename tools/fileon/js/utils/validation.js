@@ -105,8 +105,12 @@ export async function validateFile(file, converters, currentPage) {
             return {
                 valid: false,
                 file: file,
-                extenion: extension,
-                error: error
+                extension: extension,
+                error: {
+                    title: "File extension mismatch",
+                    message: error.message,
+                    details: `File received: ${file.name}`
+                }
             };
         }
 

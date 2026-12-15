@@ -1,5 +1,15 @@
 # FileOn - To-Do Roadmap
 
+## How to read the roadmap?
+
+[ ] --> Not started yet
+[o] --> Partially made
+[x] --> Completed
+[?] --> Needs review/check
+
+- [ ] This is the title
+    - [ ] This is the steps in detail for the goal
+
 ## Phase 1 - Initial Research
 - [x] Research .ODT possibility (possible!)
 - [x] Check the CSS rules.
@@ -56,9 +66,9 @@
 ## Phase 8 - Stability & Reliability
 - [x] Investigate queue count inconsistencies (selected files vs. queued files).
 - [x] Investigate missing or incorrectly reported conversion failures.
-- [ ] Improve JSON validation and error handling.
-- [ ] Detect files whose extensions do not match their actual contents.
-- [ ] Validate conversion outputs before marking files as completed.
+- [o] Improve JSON validation and error handling.
+- [x] Detect files whose extensions do not match their actual contents.
+- [o] Validate conversion outputs before marking files as completed.
 - [ ] Estimate the user's available device RAM using browser-supported APIs.
     - [ ] 4 GB RAM: Show warning at 20 files.
     - [ ] 8 GB RAM: Show warning at 40 files.
@@ -69,10 +79,10 @@
 - [ ] *TRY MY BEST to* prevent the browser from crashing on gigantic conversions.
 - [x] Retry failed files.
     - [x] Add a retry icon to failed files.
-- [o] Improve queue error handling and status management.
+- [x] Improve queue error handling and status management.
 
 ## Phase 9 - Logging & Diagnostics
-- [ ] Improve conversion logs.
+- [o] Improve conversion logs.
     - [ ] Replace full file contents in logs with relevant metadata.
     - [ ] Introduce INFO, WARN and ERROR log levels.
     - [ ] Ensure every queued file has a traceable final status.
@@ -81,10 +91,10 @@
     - [ ] Support TXT and CSV exports.
 
 ## Phase 10 - Archive Tools
-- [ ] Online ZIP / UNZIP tool.
+- [o] Online ZIP / UNZIP tool.
 - [ ] Convert TAR to TAR.GZ and TAR.GZ to TAR.
-- [ ] Support drag and drop.
-- [ ] Extract archives.
+- [x] Support drag and drop.
+- [o] Extract archives.
 - [ ] Download extracted files individually or all at once.
 - [ ] Batch download as ZIP after 20 files.
     - [ ] Package multiple results into a ZIP to reduce browser lag.
@@ -107,3 +117,11 @@
 ## To add in a phase
 
 - [ ] When hovering over images on batch, staying over them for a few seconds a preview pops up over the file name
+
+- [ ] Implement automatic file extension correction based on detected file format.
+  - Detect when the actual file format differs from its extension.
+  - Automatically rename the file using the detected format.
+  - Preserve the original filename for logging and reference.
+  - Pass the corrected file to the selected converter.
+  - Handle compound extensions such as `.tar.gz`.
+  - Avoid automatic correction when format detection is inconclusive.
