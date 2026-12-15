@@ -2,22 +2,23 @@
 
 **A simple, browser-based file conversion tool.**
 
-FileOn is a free file converter designed to make file conversion simple, accessible, and straightforward. It allows users to convert different file formats directly in their browser, without uploading files to external servers.
+FileOn is a free file converter designed to make file conversion simple, accessible, and straightforward. It supports multiple file formats and processes files directly in your browser, without uploading them to external servers.
 
 ## Features
 
 - **Image Conversion:** PNG, JPG, JPEG, and WEBP, with ICO available as an output format.
-- **Experimental SVG Support:** SVG files can be converted to multi-resolution ICO icons. Compatibility with some SVG files may be limited.
+- **SVG Support:** Convert SVG files into raster images and multi-resolution ICO icons. Compatibility with some SVG files may be limited.
 - **Document Conversion:** PDF, DOCX, TXT, and ODT.
 - **Text Conversion:** TXT, Markdown (MD), and HTML.
 - **Data Conversion:** JSON, XML, and CSV.
 - **Archive Conversion:** ZIP and TAR.GZ support.
-- Drag-and-drop file selection.
-- Multiple file selection.
-- Individual conversion options for selected files.
-- Browser-based file processing.
+- **Batch Processing:** Convert multiple files in a single operation using a conversion queue.
+- **Individual Conversion Options:** Choose output formats independently for each file group.
+- **Drag-and-Drop:** Easily add files by dragging them into the upload area.
+- **File Validation:** Automatically identifies unsupported file formats before processing.
+- **Browser-Based Processing:** Files are processed locally on your device.
 
-*Some conversion features are still under development. SVG to ICO conversion is currently experimental.*
+*Some conversion features are still under development. SVG conversion is currently experimental.*
 
 ## Technologies
 
@@ -37,7 +38,7 @@ FileOn is a free file converter designed to make file conversion simple, accessi
 
 ### External Resources
 
-- **Google Fonts** (Material Symbols)
+- **Google Fonts:** Material Symbols
 
 ## How It Works
 
@@ -45,16 +46,19 @@ FileOn uses JavaScript and specialized libraries to process files directly withi
 
 The application identifies supported input formats, determines compatible output formats, and performs conversions locally.
 
-Once the conversion is complete, the resulting file becomes available for download.
+For batch operations, files are organized into groups and processed through a conversion queue. Each file has its own conversion status and progress information.
+
+Once a conversion is complete, the resulting file becomes available for download.
 
 No external server is required for file processing.
 
 ## How to Use
 
 1. Drag and drop files into the upload area or click **Select Files** to browse your device.
-2. Select a compatible output format from the available conversion options.
-3. Wait for the conversion to finish.
-4. Download the converted file.
+2. Select a compatible output format for each available file group.
+3. Start the conversion process.
+4. Wait for the queue to finish processing.
+5. Download the converted files.
 
 To return to the initial screen and select additional files, click **Go Back**.
 
@@ -66,7 +70,7 @@ To return to the initial screen and select additional files, click **Go Back**.
 
 ## Running Locally
 
-Clone or download the repository:
+Clone the repository:
 
 ```bash
 git clone https://github.com/wirum/Fast-Tools.git
@@ -88,7 +92,9 @@ No installation or build process is currently required.
 
 ## Observations
 
+- Large files and batch operations may require significant browser memory, depending on file size, format, and conversion complexity.
 - When converting files to WEBP or PDF, your browser may open a new tab. This behavior depends on the browser and cannot currently be controlled by FileOn.
+- Conversion compatibility may vary depending on the source file and its internal structure.
 
 ## Privacy
 
