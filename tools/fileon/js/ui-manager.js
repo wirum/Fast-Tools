@@ -532,7 +532,7 @@ export function setupFileUpload(converters) {
         }, 300);
     }
 
-    function handleFiles(files) {
+    async function handleFiles(files) {
         const selectedFiles = Array.from(files);
 
         console.log("[FileOn][Audit] Selection:", {
@@ -549,8 +549,8 @@ export function setupFileUpload(converters) {
         const validFiles = [];
         const invalidFiles = [];
 
-        selectedFiles.forEach(file => {
-            const result = validateFile(
+        for (const file of selectedFiles) {
+            const result = await validateFile(
                 file,
                 converters,
                 document.body.dataset.page
@@ -559,12 +559,12 @@ export function setupFileUpload(converters) {
             if (!result.valid) {
                 console.warn("[FileOn] Upload rejected:", file.name, "Extension:", result.extension || "unknown", "MIME type:", file.type || "unknown", "Reason:", result.error.message);
                 invalidFiles.push(result);
-                return;
+                continue;
             }
 
             console.log("[FileOn] Upload accepted:", file.name, "Extension:", result.extension, "MIME type:", file.type || "unknown", "Converter:", result.converter.id);
             validFiles.push(file);
-        });
+        }
         console.log("[FileOn] File validation summary:", validFiles.length, "accepted;", invalidFiles.length, "rejected.");
 
         if (invalidFiles.length === 1) {
