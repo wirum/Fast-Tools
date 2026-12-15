@@ -65,7 +65,7 @@
     - [ ] 16 GB RAM: Show warning at 80 files.
     - [ ] Scale the threshold proportionally for other detected RAM values.
     - [ ] Use a reasonable fallback when RAM information is unavailable.
-- [ ] Add a warning after uploading gigantic files or an enormous amount of files.
+- [x] Add a warning after uploading gigantic files
 - [ ] *TRY MY BEST to* prevent the browser from crashing on gigantic conversions.
 - [x] Retry failed files.
     - [x] Add a retry icon to failed files.

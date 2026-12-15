@@ -72,6 +72,16 @@ export class QueueManager {
     }
 
     async processQueue(convertFile, targetItem = null) {
+        if (typeof convertFile !== "function") {
+            console.error("[FileOn] Queue processing aborted: invalid conversion callback.");
+            return;
+        }
+
+        if (targetItem && !this.queue.includes(targetItem)) {
+            console.error("[FileOn] Queue processing aborted: target item does not belong to this queue.");
+            return;
+        }
+
         if (this.isProcessing) {
             console.warn("[FileOn] Queue processing start ignored: queue is already processing.");
             return;
@@ -104,7 +114,8 @@ export class QueueManager {
 
                 try {
                     let nextProgressMilestone = 25;
-                    await convertFile(item, (progress, status) => {
+
+                    const output = await convertFile(item, (progress, status) => {
                         item.progress = progress;
                         item.message = status;
                         if (progress >= nextProgressMilestone) {
@@ -113,14 +124,20 @@ export class QueueManager {
                         }
                         this.notifyUpdate();
                     });
+                    if (!(output instanceof Blob)) {
+                        throw new Error("Conversion did not produce a valid output file.");
+                    }
+
+                    console.log("[FileOn] Queue output validated:", item.file.name, "Size:", output.size, "MIME type:", output.type || "unknown");
 
                     item.status = "completed";
+
                     item.progress = 100;
                     console.log("[FileOn] Queue item completed:", item.file.name, "Output format:", item.format);
                     this.notifyUpdate();
                 } catch (error) {
                     item.status = "failed";
-                    item.error = error.message;
+                    item.error = error instanceof Error ? error.message : String(error || "Unknown error");
                     console.error("[FileOn] Queue item failed:", item.file.name, "Extension:", item.file.name.split(".").pop().toLowerCase(), "MIME type:", item.file.type || "unknown", "Converter:", item.converter.id, "Output format:", item.format, "Error:", error);
                     this.notifyUpdate();
                 }

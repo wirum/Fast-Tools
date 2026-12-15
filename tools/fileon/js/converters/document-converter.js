@@ -145,7 +145,7 @@ export async function convertDocument(file, format, onProgress) {
         downloadFile(blob, filename);
         console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
 
-        return;
+        return blob;
     }
 
     onProgress?.(75, "Generating PDF...");
@@ -223,6 +223,8 @@ export async function convertDocument(file, format, onProgress) {
     onProgress?.(95, "Preparing download...");
     downloadFile(blob, filename);
     console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
+
+    return blob;
 }
 
 

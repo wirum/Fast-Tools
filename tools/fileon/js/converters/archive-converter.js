@@ -77,6 +77,8 @@ export async function convertArchive(file, format, onProgress) {
     onProgress?.(90, "Preparing download...");
     downloadFile(blob, outputName);
     console.log("[FileOn] Conversion finished:", file.name, "Output:", outputName, "MIME type:", blob.type);
+
+    return blob;
 }
 
 async function readZip(file, onProgress) {

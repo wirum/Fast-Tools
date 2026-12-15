@@ -242,4 +242,6 @@ export async function convertData(file, format, onProgress) {
     onProgress?.(90, "Preparing download...");
     downloadFile(blob, filename);
     console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
+
+    return blob;
 }

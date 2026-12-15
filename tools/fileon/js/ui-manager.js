@@ -166,7 +166,7 @@ export function setupFileUpload(converters) {
             });
 
             await queueManager.processQueue(async (item, onProgress) => {
-                await item.converter.convert(item.file, item.format, onProgress);
+                return await item.converter.convert(item.file, item.format, onProgress);
             });
 
             const queueSummary = {
@@ -463,7 +463,7 @@ export function setupFileUpload(converters) {
                         console.log("[FileOn] Retry button clicked:", file.name);
 
                         await queueManager.retryItem(queueItem, async (item, onProgress) => {
-                            await item.converter.convert(item.file, item.format, onProgress);
+                            return await item.converter.convert(item.file, item.format, onProgress);
                         });
                         return;
                     }
@@ -588,6 +588,40 @@ export function setupFileUpload(converters) {
         if (validFiles.length === 0) {
             console.warn("[FileOn] File selection ended without valid files.");
             return;
+        }
+
+        const totalSize = validFiles.reduce((total, file) => {
+            return total + file.size;
+        }, 0);
+
+        const giganticFiles = validFiles.filter(file => {
+            return file.size > 100 * 1024 ** 2;
+        });
+
+        const warnings = [];
+
+        if (giganticFiles.length > 0) {
+            warnings.push(
+                `${giganticFiles.length} file(s) exceed 100 MB: ${giganticFiles.map(file => file.name).join(", ")}`
+            );
+        }
+
+        if (totalSize > 500 * 1024 ** 2) {
+            warnings.push(`Total upload size: ${formatSize(totalSize)}.`);
+        }
+
+        if (validFiles.length > 100) {
+            warnings.push(`Large file batch: ${validFiles.length} files selected.`);
+        }
+
+        if (warnings.length > 0) {
+            console.warn("[FileOn] Large upload warning:", warnings);
+
+            showError(
+                "Large upload warning",
+                "This upload may consume significant memory and affect browser performance. You can still continue with the conversion.",
+                warnings.join("\n")
+            );
         }
 
         queueManager.clear();
