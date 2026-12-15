@@ -97,6 +97,7 @@ export function getFileType(extension) {
 }
 
 export function downloadFile(blob, filename) {
+    console.log("[FileOn] Download started:", filename, "MIME type:", blob.type || "unknown", "Size:", blob.size, "bytes.");
     const fileURL = URL.createObjectURL(blob);
 
     const link = document.createElement("a");
@@ -107,7 +108,7 @@ export function downloadFile(blob, filename) {
     link.click();
     link.remove();
 
-    console.log("[FileOn] Conversion completed:", filename);
+    console.log("[FileOn] Conversion completed:", filename, "MIME type:", blob.type || "unknown");
 
     setTimeout(() => {
         URL.revokeObjectURL(fileURL);

@@ -4,6 +4,7 @@ import { validateFile } from "./utils/validation.js";
 
 export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
+    console.log("[FileOn] Converter navigation rendering started:", currentPage, converters.length, "converter(s).");
     converters.forEach(converter => {
         const button = document.createElement("button");
 
@@ -11,6 +12,7 @@ export function renderConverters(converters, currentPage) {
         button.dataset.converter = converter.id;
 
         button.addEventListener("click", () => {
+            console.log("[FileOn] Converter navigation selected:", converter.id, "Page:", currentPage);
             if (currentPage === "index") {
                 window.location.href = converter.path;
             } else {
@@ -27,6 +29,7 @@ export function renderConverters(converters, currentPage) {
 
         conversionList.appendChild(button);
     });
+    console.log("[FileOn] Converter navigation rendering finished:", currentPage);
 }
 
 export function setupDropdown() {
@@ -35,12 +38,14 @@ export function setupDropdown() {
 
     dropdownContent.classList.add("open");
     dropdownHeader.setAttribute("aria-expanded", "true");
+    console.log("[FileOn] Dropdown state changed: open.");
 
     dropdownHeader.addEventListener("click", () => {
         const isOpen = dropdownHeader.getAttribute("aria-expanded") === "true";
 
         dropdownContent.classList.toggle("open");
         dropdownHeader.setAttribute("aria-expanded", String(!isOpen));
+        console.log("[FileOn] Dropdown state changed:", !isOpen ? "open" : "closed");
     });
 }
 
@@ -93,12 +98,15 @@ export function setupFileUpload(converters) {
         const groups = Array.from(batchGroups.values());
 
         if (queueManager.isProcessing || groups.length === 0) {
+            console.warn("[FileOn] Batch start ignored:", queueManager.isProcessing ? "queue already processing" : "no file groups");
             return;
         }
 
+        console.log("[FileOn] Batch processing started:", groups.reduce((count, group) => count + group.files.length, 0), "file(s) across", groups.length, "group(s).");
         const invalidGroup = groups.find(group => !group.outputFormat);
 
         if (invalidGroup) {
+            console.warn("[FileOn] Batch rejected: output format missing for", invalidGroup.extension.toUpperCase());
             showError(
                 "Missing output format",
                 "Please select an output format for all file groups before starting the batch conversion.",
@@ -108,6 +116,7 @@ export function setupFileUpload(converters) {
         }
 
         startBatchButton.disabled = true;
+        console.log("[FileOn] Batch start button state changed: disabled.");
 
         try {
             queueManager.clear();
@@ -131,7 +140,14 @@ export function setupFileUpload(converters) {
             });
 
             returnPanel.hidden = false;
+            const failedCount = queueManager.queue.filter(item => item.status === "failed").length;
+            if (failedCount > 0) {
+                console.warn("[FileOn] Batch processing finished with failed item(s):", failedCount, "of", queueManager.queue.length);
+            } else {
+                console.log("[FileOn] Batch processing completed:", queueManager.queue.length, "item(s).");
+            }
         } catch (error) {
+            console.error("[FileOn] Batch processing failed:", "Files:", groups.reduce((count, group) => count + group.files.length, 0), "Error:", error);
             showError(
                 "Batch conversion failed",
                 "An unexpected error occurred during batch conversion.",
@@ -139,7 +155,9 @@ export function setupFileUpload(converters) {
             );
         } finally {
             startBatchButton.disabled = false;
+            console.log("[FileOn] Batch start button state changed: enabled.");
             queueManager.clear();
+            console.log("[FileOn] Batch processing finished.");
         }
     }
 
@@ -149,7 +167,10 @@ export function setupFileUpload(converters) {
         const removeButtons = document.querySelectorAll(".batch-file-remove");
 
         removeButtons.forEach(button => {
-            button.disabled = queueManager.isProcessing;
+            if (button.disabled !== queueManager.isProcessing) {
+                button.disabled = queueManager.isProcessing;
+                console.log("[FileOn] Batch file remove button state changed:", button.disabled ? "disabled" : "enabled");
+            }
         });
         queue.forEach(item => {
             if (!item.fileInfo) {
@@ -167,16 +188,25 @@ export function setupFileUpload(converters) {
             }
 
             if (item.status === "processing") {
+                if (item.button.textContent !== "Converting..." || !item.button.disabled) {
+                    console.log("[FileOn] Conversion button state changed:", item.file.name, "Converting; disabled.");
+                }
                 item.button.textContent = "Converting...";
                 item.button.disabled = true;
             }
 
             if (item.status === "completed") {
+                if (item.button.textContent !== "Completed" || !item.button.disabled) {
+                    console.log("[FileOn] Conversion button state changed:", item.file.name, "Completed; disabled.");
+                }
                 item.button.textContent = "Completed";
                 item.button.disabled = true;
             }
 
             if (item.status === "failed") {
+                if (item.button.textContent !== "Failed" || item.button.disabled) {
+                    console.warn("[FileOn] Conversion button state changed:", item.file.name, "Failed; enabled for retry.");
+                }
                 item.button.textContent = "Failed";
                 item.button.disabled = false;
             }
@@ -224,6 +254,7 @@ export function setupFileUpload(converters) {
                     throw new Error(`No converter is available for the ${extension.toUpperCase()} file group.`);
                 }
 
+                console.log("[FileOn] Batch converter selected:", converter.id, "Extension:", extension);
                 batchGroups.set(extension, {
                     extension: extension,
                     converter: converter,
@@ -293,6 +324,7 @@ export function setupFileUpload(converters) {
 
             select.addEventListener("change", () => {
                 group.outputFormat = select.value;
+                console.log("[FileOn] Batch output format selected:", group.extension, "to", group.outputFormat);
             });
 
             conversion.append(select);
@@ -362,6 +394,7 @@ export function setupFileUpload(converters) {
             batchContainer.appendChild(groupElement);
         });
         startBatchButton.hidden = batchGroups.size === 0;
+        console.log("[FileOn] Batch interface updated:", batchGroups.size, "group(s); start button", startBatchButton.hidden ? "hidden" : "visible");
     }
 
 
@@ -384,11 +417,13 @@ export function setupFileUpload(converters) {
     function transitionToFileList() {
         fileUpload.classList.add("fade-out");
         converterHeader.classList.add("fade-out");
+        console.log("[FileOn] Interface transition started: upload panel to file list.");
 
         setTimeout(() => {
             fileUpload.hidden = true;
             fileList.hidden = false;
             returnPanel.hidden = true;
+            console.log("[FileOn] Interface visibility changed: upload hidden, file list visible, return panel hidden.");
 
             requestAnimationFrame(() => {
                 fileList.classList.add("fade-in");
@@ -400,9 +435,11 @@ export function setupFileUpload(converters) {
         const selectedFiles = Array.from(files);
 
         if (selectedFiles.length === 0) {
+            console.log("[FileOn] File selection completed with no files.");
             return;
         }
 
+        console.log("[FileOn] File selection started:", selectedFiles.length, "file(s); page:", document.body.dataset.page);
         const validFiles = [];
         const invalidFiles = [];
 
@@ -414,12 +451,15 @@ export function setupFileUpload(converters) {
             );
 
             if (!result.valid) {
+                console.warn("[FileOn] Upload rejected:", file.name, "Extension:", result.extension || "unknown", "MIME type:", file.type || "unknown", "Reason:", result.error.message);
                 invalidFiles.push(result);
                 return;
             }
 
+            console.log("[FileOn] Upload accepted:", file.name, "Extension:", result.extension, "MIME type:", file.type || "unknown", "Converter:", result.converter.id);
             validFiles.push(file);
         });
+        console.log("[FileOn] File validation summary:", validFiles.length, "accepted;", invalidFiles.length, "rejected.");
 
         if (invalidFiles.length === 1) {
             const result = invalidFiles[0];
@@ -440,13 +480,15 @@ export function setupFileUpload(converters) {
         }
 
         if (validFiles.length === 0) {
+            console.warn("[FileOn] File selection ended without valid files.");
             return;
         }
 
         queueManager.clear();
         fileList.querySelectorAll(".file-info").forEach(fileInfo => fileInfo.remove());
 
-        if (selectedFiles.length >= 2) {
+        if (validFiles.length >= 2) {
+            console.log("[FileOn] Batch mode selected:", validFiles.length, "valid file(s).");
             createBatchGroups(validFiles);
             renderBatchGroups();
             transitionToFileList();
@@ -480,6 +522,7 @@ export function setupFileUpload(converters) {
 
             console.log("[FileOn] File received:", file.name);
             console.log("[FileOn] File extension:", extension);
+            console.log("[FileOn] File MIME type:", file.type || "unknown");
             console.log("[FileOn] Converter selected:", converter ? converter.id : "none");
 
             const fileInfo = fileTemplate.content.cloneNode(true).querySelector(".file-info");
@@ -540,15 +583,25 @@ export function setupFileUpload(converters) {
                     const button = document.createElement("button");
 
                     button.classList.add("file-action");
+                    button.dataset.format = format;
                     button.textContent = `Convert to ${format.toUpperCase()}`;
                     fileActions.appendChild(button);
 
                     button.addEventListener("click", async () => {
+                        console.log("[FileOn] Conversion selected:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter:", converter.id, "Output format:", format);
                         button.disabled = true;
                         button.textContent = "Converting...";
+                        console.log("[FileOn] Conversion button state changed:", file.name, "disabled; text: Converting...");
+
+                        const actionButtons = fileInfo.querySelectorAll(".file-action");
+
+                        actionButtons.forEach(actionButton => {
+                            actionButton.disabled = true;
+                        });
+                        console.log("[FileOn] File action buttons disabled:", file.name, actionButtons.length);
 
                         const fileProgress = fileInfo.querySelector(".file-progress");
-                        console.log(fileInfo.innerHTML);
+                        console.log("[FileOn] File interface before conversion:", fileInfo.innerHTML);
                         const progressStatus = fileInfo.querySelector(".progress-status");
                         const progressBar = fileInfo.querySelector(".progress-bar");
 
@@ -556,23 +609,27 @@ export function setupFileUpload(converters) {
                         progressStatus.textContent = `Converting ${extension.toUpperCase()} to ${format.toUpperCase()}...`;
                         progressBar.value = 0;
 
-                        console.log("[FileOn] Conversion selected:", format);
-
                         await new Promise(resolve => setTimeout(resolve, 500));
 
                         try {
-                            console.log("[FileOn] Conversion started");
+                            console.log("[FileOn] Conversion started:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Output format:", format);
+                            let nextProgressMilestone = 25;
 
                             await converter.convert(file, format, (progress, status) => {
                                 progressBar.value = progress;
                                 progressStatus.textContent = status;
+                                if (progress >= nextProgressMilestone) {
+                                    console.log("[FileOn] Conversion progress:", file.name, Math.min(100, Math.floor(progress)), "%", status);
+                                    nextProgressMilestone = (Math.floor(progress / 25) + 1) * 25;
+                                }
                             });
 
-                            console.log("[FileOn] Conversion finished");
+                            console.log("[FileOn] Conversion finished:", file.name, "Extension:", extension, "Output format:", format);
                             progressStatus.textContent = `Conversion to ${format.toUpperCase()} completed!`;
                             progressBar.value = 100;
                             returnPanel.hidden = false;
                         } catch (error) {
+                            console.error("[FileOn] Conversion failed:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter:", converter.id, "Output format:", format, "Error:", error);
                             progressStatus.textContent = `Conversion failed: ${error.message}`;
                             showError(
                                 "Conversion failed",
@@ -580,8 +637,11 @@ export function setupFileUpload(converters) {
                                 error.message
                             );
                         } finally {
-                            button.disabled = false;
-                            button.textContent = `Convert to ${format.toUpperCase()}`;
+                            actionButtons.forEach(actionButton => {
+                                actionButton.disabled = false;
+                                actionButton.textContent = `Convert to ${actionButton.dataset.format.toUpperCase()}`;
+                            });
+                            console.log("[FileOn] File action buttons enabled:", file.name, actionButtons.length);
                         }
                     });
 
@@ -619,31 +679,37 @@ export function setupFileUpload(converters) {
     }
 
     selectFiles.addEventListener("click", () => {
+        console.log("[FileOn] File picker opened.");
         fileInput.click();
     });
 
     fileInput.addEventListener("change", () => {
+        console.log("[FileOn] File picker selection received:", fileInput.files.length, "file(s).");
         handleFiles(fileInput.files);
     });
 
     fileUpload.addEventListener("dragover", event => {
         event.preventDefault();
         fileUpload.classList.add("drag-over");
+        console.log("[FileOn] Upload drop zone state changed: drag-over.");
     });
 
     fileUpload.addEventListener("dragleave", event => {
         event.preventDefault();
         fileUpload.classList.remove("drag-over");
+        console.log("[FileOn] Upload drop zone state changed: drag-over cleared.");
     });
 
     fileUpload.addEventListener("drop", event => {
         event.preventDefault();
         fileUpload.classList.remove("drag-over");
 
+        console.log("[FileOn] Files dropped:", event.dataTransfer.files.length, "file(s).");
         handleFiles(event.dataTransfer.files);
     });
 
     returnHome.addEventListener("click", () => {
+        console.log("[FileOn] Returning to upload interface.");
         queueManager.clear();
         batchGroups.clear();
 
@@ -660,6 +726,7 @@ export function setupFileUpload(converters) {
         converterHeader.classList.remove("fade-out");
 
         fileInput.value = "";
+        console.log("[FileOn] Interface state restored: upload visible, file list and return panel hidden.");
     });
 }
 

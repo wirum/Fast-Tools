@@ -1,5 +1,5 @@
 export function showError(title, description, details = "") {
-    console.log("Error:", title, description, details);
+    console.log("[FileOn] Error shown:", title, description, details);
     const errorModal = document.querySelector(".error-modal");
 
     errorModal.hidden = false;

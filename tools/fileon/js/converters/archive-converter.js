@@ -20,23 +20,27 @@ export async function convertArchive(file, format, onProgress) {
     console.log("[FileOn] Archive received:", file.name);
     console.log("[FileOn] Input format:", extension);
     console.log("[FileOn] Output format:", format);
+    console.log("[FileOn] Conversion started:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter: archive", "Output format:", format);
 
     onProgress?.(5, "Reading archive...");
 
     let output, outputName, mimeType;
 
     if (extension === "zip" && format === "tar.gz") {
+        console.log("[FileOn] Archive conversion step: reading ZIP entries.", file.name);
         const files = await readZip(file, onProgress);
 
         onProgress?.(50, "Creating TAR archive...");
         const tar = createTar(files, onProgress);
 
         onProgress?.(80, "Compressing archive...");
+        console.log("[FileOn] Archive conversion step: compressing TAR output.", file.name);
         output = fflate.gzipSync(tar);
 
         outputName = `${name}.tar.gz`;
         mimeType = "application/gzip";
     } else if (extension === "tar.gz" && format === "zip") {
+        console.log("[FileOn] Archive conversion step: decompressing TAR.GZ input.", file.name);
         onProgress?.(15, "Decompressing archive...");
         const compressed = new Uint8Array(await file.arrayBuffer());
         const tar = fflate.gunzipSync(compressed);
@@ -44,6 +48,7 @@ export async function convertArchive(file, format, onProgress) {
         const files = readTar(tar, onProgress);
 
         onProgress?.(55, "Building ZIP archive...");
+        console.log("[FileOn] Archive conversion step: building ZIP output.", file.name);
         const archive = new JSZip();
 
         for (const file of files) {
@@ -68,8 +73,10 @@ export async function convertArchive(file, format, onProgress) {
         type: mimeType
     });
 
+    console.log("[FileOn] Archive output prepared:", outputName, "MIME type:", mimeType);
     onProgress?.(90, "Preparing download...");
     downloadFile(blob, outputName);
+    console.log("[FileOn] Conversion finished:", file.name, "Output:", outputName, "MIME type:", blob.type);
 }
 
 async function readZip(file, onProgress) {

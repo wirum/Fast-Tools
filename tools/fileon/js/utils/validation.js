@@ -2,6 +2,8 @@ export function validateFile(file, converters, currentPage) {
     const lowerName = file.name.toLowerCase();
     let extension = "";
 
+    console.log("[FileOn] Validation started:", file.name, "MIME type:", file.type || "unknown", "Page:", currentPage);
+
     if (lowerName.endsWith(".tar.gz")) {
         extension = "tar.gz";
     } else if (lowerName.includes(".")) {
@@ -9,6 +11,7 @@ export function validateFile(file, converters, currentPage) {
     }
 
     if (extension === "ico") {
+        console.warn("[FileOn] File rejected:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Reason: ICO is supported only as an output format.");
         return {
             valid: false,
             extension: extension,
@@ -38,6 +41,7 @@ export function validateFile(file, converters, currentPage) {
     }
 
     if (!converter) {
+        console.warn("[FileOn] File rejected:", file.name, "Extension:", extension || "unknown", "MIME type:", file.type || "unknown", "Reason: no matching converter.");
         return {
             valid: false,
             extension: extension,
@@ -57,6 +61,7 @@ export function validateFile(file, converters, currentPage) {
             converterName = converter.name.toLowerCase();
         }
 
+        console.warn("[FileOn] File rejected:", file.name, "Extension:", extension || "unknown", "MIME type:", file.type || "unknown", "Converter:", converter.id, "Reason: unsupported by selected converter.");
         return {
             valid: false,
             extension: extension,
@@ -69,6 +74,7 @@ export function validateFile(file, converters, currentPage) {
         };
     }
 
+    console.log("[FileOn] Validation completed:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter:", converter.id);
     return {
         valid: true,
         extension: extension,
