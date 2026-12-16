@@ -101,7 +101,7 @@
 - [x] Extract archives.
 - [o] Download extracted files individually or all at once.
 
-- [ ] Review CSS rules
+- [o] Review CSS rules
 
 ## Phase 11
 - [ ] Simplify queue display for large batches (100+ files).

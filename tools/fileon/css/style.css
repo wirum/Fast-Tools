@@ -91,9 +91,8 @@ footer {
 }
 
 footer p,
-img {
-    margin-top: 10px;
-    margin-bottom: 10px;
+footer img {
+    margin: 10px 0;
 }
 
 footer img {
@@ -358,22 +357,24 @@ footer img {
 }
 
 .file-upload {
-    margin-top: 40px;
-    background: var(--bg-secondary);
-    border-radius: 10px;
-    margin: 40px auto 0;
-
-    border: 2px solid var(--border);
-
-    width: 100%;
-    max-width: 800px;
-    min-height: 280px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    transition: var(--transition);
+
+    width: 100%;
+    max-width: 800px;
+    min-height: 280px;
+    margin: 40px auto 0;
+
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+
+    opacity: 1;
+    transform: translateY(0);
+
+    transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .file-upload.drag-over {
@@ -383,18 +384,6 @@ footer img {
 
 [hidden] {
     display: none !important;
-}
-
-.file-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    width: 100%;
-    max-width: 800px;
-    margin: 40px auto 0;
-
-    text-align: left;
 }
 
 .batch-groups {
@@ -692,12 +681,6 @@ footer img {
     color: var(--accent);
 }
 
-.file-upload {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
 .file-upload.fade-out {
     opacity: 0;
     transform: translateY(-12);
@@ -705,14 +688,25 @@ footer img {
 }
 
 .file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 800px;
+    margin: 40px auto 0;
+
+    text-align: left;
+
     opacity: 0;
     transform: translateY(12px);
+
     transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 .file-list.fade-in {
     opacity: 1;
-    transform: translateY(0)
+    transform: translateY(0);
 }
 
 .file-actions {
