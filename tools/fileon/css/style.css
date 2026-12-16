@@ -845,6 +845,47 @@ footer img {
     white-space: pre-line;
 }
 
+.report-export {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.report-export h3 {
+    width: 100%;
+    color: var(--text-primary);
+    font-size: 18px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.export-report {
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.export-report:hover {
+    background: var(--bg-accent-surface);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.export-report:active {
+    transform: translateY(0);
+}
+
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;

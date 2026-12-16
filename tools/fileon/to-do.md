@@ -86,11 +86,11 @@
     - [x] Replace full file contents in logs with relevant metadata.
     - [x] Introduce INFO, WARN and ERROR log levels.
     - [x] Ensure every queued file has a traceable final status.
-- [ ] Conversion log / Conversion summary.
-    - [ ] Display all processing information in a file.
-    - [ ] Support TXT and CSV exports.
-    - [ ] HTML exports.
-        - [ ] Generate a styled HTML report with processing statistics and conversion history.
+- [x] Conversion log / Conversion summary.
+    - [x] Display all processing information in a file.
+    - [x] Support TXT and CSV exports.
+    - [x] HTML exports.
+        - [x] Generate a styled HTML report with processing statistics and conversion history.
 
 ## Phase 10
 - [o] Online ZIP / UNZIP tool.

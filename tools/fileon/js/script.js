@@ -24,6 +24,10 @@ import {
     convertArchive
 } from "./converters/archive-converter.js";
 
+import {
+    setupReportExport
+} from "./utils/conversion-report.js";
+
 const converters = [
     {
         id: "image",
@@ -117,3 +121,4 @@ const currentPage = document.body.dataset.page;
 renderConverters(converters, currentPage);
 setupDropdown();
 setupFileUpload(converters);
+setupReportExport();
