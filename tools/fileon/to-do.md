@@ -2,19 +2,19 @@
 
 ## How to read the roadmap?
 
-[ ] --> Not started yet
-[o] --> Partially made
-[x] --> Completed
+[ ] --> Not started yet  
+[o] --> Partially made  
+[x] --> Completed  
 [?] --> Needs review/check
 
 - [ ] This is the title
-    - [ ] This is the steps in detail for the goal
+    - [ ] These are the steps in detail for the goal
 
-## Phase 1 - Initial Research
+## Phase 1
 - [x] Research .ODT possibility (possible!)
 - [x] Check the CSS rules.
 
-## Phase 2 - Navigation & Responsiveness
+## Phase 2
 - [x] Left sidebar conversion buttons working
     - [x] Images
     - [x] Archive
@@ -30,15 +30,15 @@
 - [x] Mobile responsiveness
 - [x] Mobile icon problem in landing page.
 
-## Phase 3 - Core Conversions
+## Phase 3
 - [x] Solve XML conversion
 - [x] Check if dedicated pages' dropdown still works
 - [x] Add archive conversion
 
-## Phase 4 - Document Support
+## Phase 4
 - [x] Add .ODT
 
-## Phase 5 - Validation & Preview
+## Phase 5
 - [x] Make all converters refuse unsupported extensions.
 - [x] Add ICO conversion
     - [x] Support high-resolution ICO conversion (up to 256×256).
@@ -46,13 +46,13 @@
     - [x] Add previews for selected images.
     - [x] Display icons for other file types.
 
-## Phase 6 - UI & Documentation
+## Phase 6
 - [x] Add a conversion progress bar.
     - [x] Batch conversion displays individual file progress.
 - [x] Add a favicon.
 - [x] Enhance README.md.
 
-## Phase 7 - Batch Processing
+## Phase 7
 - [x] Batch conversions
     - [x] Batch processing optimization.
         - [x] Process one file at a time (sequential queue).
@@ -63,7 +63,7 @@
     - [x] Multiple conversions.
     - [x] Add multiple files to process everything in a batch.
 
-## Phase 8 - Stability & Reliability
+## Phase 8
 - [x] Investigate queue count inconsistencies (selected files vs. queued files).
 - [x] Investigate missing or incorrectly reported conversion failures.
 - [x] Improve JSON validation and error handling.
@@ -75,13 +75,13 @@
     - [x] 16 GB RAM: Show warning at 80 files.
     - [x] Scale the threshold proportionally for other detected RAM values.
     - [x] Use a reasonable fallback when RAM information is unavailable.
-- [x] Add a warning after uploading gigantic files
-- [ ] *TRY MY BEST to* prevent the browser from crashing on gigantic conversions.
+- [x] Add a warning after uploading gigantic files.
 - [x] Retry failed files.
     - [x] Add a retry icon to failed files.
 - [x] Improve queue error handling and status management.
+- [x] When hovering over images on batch, staying over them for a few seconds a preview pops up over the file name.
 
-## Phase 9 - Logging & Diagnostics
+## Phase 9
 - [o] Improve conversion logs.
     - [ ] Replace full file contents in logs with relevant metadata.
     - [ ] Introduce INFO, WARN and ERROR log levels.
@@ -90,38 +90,51 @@
     - [ ] Display all processing information in a file.
     - [ ] Support TXT and CSV exports.
 
-## Phase 10 - Archive Tools
+## Phase 10
 - [o] Online ZIP / UNZIP tool.
 - [ ] Convert TAR to TAR.GZ and TAR.GZ to TAR.
 - [x] Support drag and drop.
 - [o] Extract archives.
 - [ ] Download extracted files individually or all at once.
-- [ ] Batch download as ZIP after 20 files.
-    - [ ] Package multiple results into a ZIP to reduce browser lag.
 
-## Phase 11 - Image Optimization
+## Phase 11
+- [ ] Simplify queue display for large batches (100+ files).
+    - [ ] Group files by extension.
+    - [ ] Display the extension and total count instead of individual filenames.
+    - [ ] Preserve individual file information internally.
+    - [ ] Keep logs and download references intact.
+- [ ] Improve batch download management.
+    - [ ] Automatically package results into ZIP when a file type exceeds 35 files in a batch.
+    - [ ] Generate separate ZIP files for each qualifying extension.
+    - [ ] Keep individual downloads available for file types with 35 or fewer results.
+    - [ ] Preserve original filenames inside ZIP archives.
+
+## Phase 12
 - [ ] Image compression.
     - [ ] Compress image files to reduce their size.
     - [ ] Add compression quality options.
     - [ ] Support batch image compression.
 
-## Phase 12 - Stress Testing & Validation
+## Phase 13
 - [ ] Repeat large-scale batch conversion tests.
 - [ ] Verify selected, queued, completed and failed file counts.
 - [ ] Verify conversion output integrity.
 - [ ] Test retry functionality.
 - [ ] Monitor memory consumption and browser stability.
+- [ ] Investigate browser crashes during gigantic conversions.
+    - [ ] Identify memory-intensive conversion operations.
+    - [ ] Investigate DOM rendering overhead during large batches.
+    - [ ] Evaluate Web Workers where appropriate.
+    - [ ] Investigate memory cleanup and resource disposal.
+    - [ ] Evaluate whether large files can be processed in smaller chunks.
 - [ ] Verify log accuracy and completeness.
-
 
 ## To add in a phase
 
-- [ ] When hovering over images on batch, staying over them for a few seconds a preview pops up over the file name
-
 - [ ] Implement automatic file extension correction based on detected file format.
-  - Detect when the actual file format differs from its extension.
-  - Automatically rename the file using the detected format.
-  - Preserve the original filename for logging and reference.
-  - Pass the corrected file to the selected converter.
-  - Handle compound extensions such as `.tar.gz`.
-  - Avoid automatic correction when format detection is inconclusive.
+    - Detect when the actual file format differs from its extension.
+    - Automatically rename the file using the detected format.
+    - Preserve the original filename for logging and reference.
+    - Pass the corrected file to the selected converter.
+    - Handle compound extensions such as `.tar.gz`.
+    - Avoid automatic correction when format detection is inconclusive.

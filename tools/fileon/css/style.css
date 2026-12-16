@@ -478,6 +478,55 @@ footer img {
     color: var(--text-secondary);
 }
 
+.batch-image-preview {
+    position: fixed;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    width: 220px;
+    height: 180px;
+    padding: 8px;
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 20px var(--overlay);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.batch-image-preview.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.batch-image-preview img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100% - 18px);
+    margin: 0;
+    border-radius: 6px;
+}
+
+.batch-image-preview-label {
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1;
+}
+
 .batch-file-remove {
     display: flex;
     align-items: center;

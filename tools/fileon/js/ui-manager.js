@@ -86,6 +86,64 @@ export function setupFileUpload(converters) {
     const queueManager = new QueueManager();
     const batchGroups = new Map();
 
+    const imagePreview = document.createElement("div");
+    imagePreview.classList.add("batch-image-preview");
+
+    const previewImage = document.createElement("img");
+    previewImage.alt = "Image preview";
+
+    const previewLabel = document.createElement("span");
+    previewLabel.classList.add("batch-image-preview-label");
+    previewLabel.textContent = "PREVIEW";
+
+    imagePreview.appendChild(previewImage);
+    imagePreview.appendChild(previewLabel);
+    document.body.appendChild(imagePreview);
+
+    let previewTimeout = null;
+    let previewObjectURL = null;
+
+    function hideImagePreview() {
+        clearTimeout(previewTimeout);
+        imagePreview.classList.remove("visible");
+
+        if (previewObjectURL) {
+            URL.revokeObjectURL(previewObjectURL);
+            previewObjectURL = null;
+        }
+
+        previewImage.removeAttribute("src");
+    }
+
+    function showImagePreview(file, fileName) {
+        clearTimeout(previewTimeout);
+
+        previewTimeout = setTimeout(() => {
+            if (previewObjectURL) {
+                URL.revokeObjectURL(previewObjectURL);
+            }
+
+            previewObjectURL = URL.createObjectURL(file);
+            previewImage.src = previewObjectURL;
+
+            const rect = fileName.getBoundingClientRect();
+
+            const previewWidth = 220;
+            const previewHeight = 180;
+
+            let left = rect.left;
+            let top = rect.top - previewHeight - 12;
+
+            left = Math.max(8, Math.min(left, window.innerWidth - previewWidth - 8));
+            top = Math.max(8, top);
+
+            imagePreview.style.left = `${left}px`;
+            imagePreview.style.top = `${top}px`;
+
+            imagePreview.classList.add("visible");
+        }, 800);
+    }
+
     function addToQueue(file, converter, format, fileElement, button) {
         queueManager.addFiles([{
             file: file,
@@ -351,6 +409,7 @@ export function setupFileUpload(converters) {
 
     function renderBatchGroups() {
         batchContainer.innerHTML = "";
+        hideImagePreview();
 
         batchGroups.forEach(group => {
             const groupElement = document.createElement("div");
@@ -444,6 +503,14 @@ export function setupFileUpload(converters) {
                 const fileName = document.createElement("span");
                 fileName.classList.add("batch-file-name");
                 fileName.textContent = file.name;
+
+                if (file.type.startsWith("image/")) {
+                    fileName.addEventListener("mouseenter", () => {
+                        showImagePreview(file, fileName);
+                    });
+
+                    fileElement.addEventListener("mouseleave", hideImagePreview);
+                }
 
                 const removeButton = document.createElement("button");
                 removeButton.classList.add("batch-file-remove");
