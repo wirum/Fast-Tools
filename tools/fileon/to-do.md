@@ -93,15 +93,26 @@
         - [x] Generate a styled HTML report with processing statistics and conversion history.
 
 ## Phase 10
-- [o] Online ZIP / UNZIP tool.
-    - [o] ZIP
-    - [x] UNZIP
+- [ ] Online ZIP / UNZIP tool.
+    - [ ] File Tools integration.
+        - [ ] Create a dedicated Zip Tool page.
+        - [ ] Add Zip Tool to the File Tools navigation dropdown.
+    - [ ] ZIP.
+        - [ ] Implement ZIP compression.
+        - [ ] Add download for compressed archives.
+    - [ ] UNZIP.
+        - [ ] Move existing extraction functionality to the new page.
+        - [ ] Preserve individual file downloads.
+    - [ ] Unified interface.
+        - [ ] Integrate ZIP and UNZIP into the same page.
+        - [ ] Add mode selection between ZIP and UNZIP.
+        
 - [ ] Convert TAR to TAR.GZ and TAR.GZ to TAR.
 - [x] Support drag and drop.
 - [x] Extract archives.
 - [o] Download extracted files individually or all at once.
 
-- [o] Review CSS rules
+- [x] Review CSS rules
 
 ## Phase 11
 - [ ] Simplify queue display for large batches (100+ files).

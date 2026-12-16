@@ -100,7 +100,6 @@ footer img {
     height: auto;
 }
 
-/* Botões */
 .button {
     display: inline-flex;
     align-items: center;
@@ -120,6 +119,10 @@ footer img {
     transition: var(--transition);
 }
 
+.button[hidden] {
+    display: none;
+}
+
 .button,
 .button:hover {
     text-decoration: none;
@@ -132,7 +135,7 @@ footer img {
     border-color: var(--accent);
 }
 
-.button-primary:hover {
+.button-primary:not(:disabled):hover {
     filter: brightness(1.1);
 }
 
@@ -143,9 +146,17 @@ footer img {
     border-color: var(--border);
 }
 
-.button-secondary:hover {
+.button-secondary:not(:disabled):hover {
     background: var(--bg-surface);
     border-color: var(--accent);
+}
+
+.button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+.button:not(:disabled):active {
+    transform: translateY(0);
 }
 
 .logo-icon {
@@ -307,27 +318,15 @@ footer img {
     transition: var(--transition);
 }
 
-.settings-button:hover {
+.settings-button:not(:disabled):hover {
     background: var(--bg-accent-surface);
     color: var(--accent);
 }
 
 .select-files,
 .return-home {
-    padding: 10px 20px;
-    background: var(--accent);
-    color: var(--bg-primary);
     border: none;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: var(--transition);
     margin: 20px auto 0;
-}
-
-.select-files:hover,
-.return-home:hover {
-    filter: brightness(1.1);
 }
 
 .mobile-menu {
@@ -530,7 +529,7 @@ footer img {
     transition: var(--transition);
 }
 
-.batch-file-remove:hover {
+.batch-file-remove:not(:disabled):hover {
     background: #D9534F22;
     color: #D9534F;
 }
@@ -538,21 +537,8 @@ footer img {
 .start-batch {
     width: 100%;
     padding: 12px 20px;
-
-    background: var(--accent);
-    color: var(--bg-primary);
-
     border: none;
-    border-radius: 8px;
-
     font-size: 0.95rem;
-    font-weight: 600;
-
-    transition: var(--transition);
-}
-
-.start-batch:hover {
-    filter: brightness(1.1);
 }
 
 .file-info {
@@ -765,17 +751,9 @@ footer img {
     border-color: var(--accent);
 }
 
-.file-action:hover {
-    border-color: var(--accent);
+.file-action:not(:disabled):hover {
     background: var(--bg-accent-surface);
-    transform: translateY(-2px);
 }
-
-.file-action:active {
-    transform: translateY(0);
-    background: var(--bg-surface);
-}
-
 
 .extracted-file-list span {
     min-width: 0;
@@ -785,41 +763,10 @@ footer img {
     font-size: 0.9rem;
 }
 
-.extracted-list-file button {
-    flex-shrink: 0;
-
-    padding: 8px 14px;
-
-    background: var(--bg-accent-surface);
-    color: var(--accent);
-
-    border: 2px solid var(--border);
-    border-radius: 8px;
-
-    font-size: 0.85rem;
-    font-weight: 500;
-
-    transition: var(--transition);
-}
-
-.extracted-list-file button:hover {
-    background: var(--bg-surface);
-    border-color: var(--accent);
-}
-
 .file-action {
     padding: 8px 14px;
-
-    background: var(--bg-accent-surface);
-    color: var(--accent);
-
-    border: 2px solid var(--border);
-    border-radius: 8px;
-
     font-size: 0.85rem;
     font-weight: 500;
-
-    transition: var(--transition);
 }
 
 .experimental-conversion-note {
@@ -897,32 +844,13 @@ footer img {
     margin-top: 28px;
 }
 
-.modal-actions button {
+.modal-actions .button {
     padding: 10px 18px;
-
-    border: 2px solid transparent;
-    border-radius: 8px;
-
-    font-family: inherit;
     font-size: 0.9rem;
     font-weight: 550;
-
-    cursor: pointer;
-    transition: var(--transition);
 }
 
-.modal-actions button[type="button"] {
-    background: var(--bg-accent-surface);
-    color: var(--accent);
-    border-color: var(--border);
-}
-
-.modal-actions button[type="button"]:hover {
-    background: var(--bg-surface);
-    border-color: var(--accent);
-}
-
-.modal-actions button:hover {
+.modal-actions .button:not(:disabled):hover {
     filter: brightness(1.12);
 }
 
@@ -953,22 +881,35 @@ footer img {
     border-radius: 8px;
     background: var(--bg-surface);
     color: var(--text-primary);
-    font-family: inherit;
     font-size: 14px;
     font-weight: 500;
-    cursor: pointer;
 
     transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
 
-.export-report:hover {
+.export-report:not(:disabled):hover {
     background: var(--bg-accent-surface);
     border-color: var(--accent);
     transform: translateY(-2px);
 }
 
-.export-report:active {
+.export-report:not(:disabled):active {
     transform: translateY(0);
+}
+
+.file-action:not(:disabled):active {
+    background: var(--bg-surface);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+.button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
 @media (max-width: 900px) {
@@ -1091,7 +1032,7 @@ footer img {
         flex-wrap: wrap;
     }
 
-    .modal-actions button {
+    .modal-actions .button {
         flex: 1;
     }
 

@@ -68,7 +68,7 @@ export function setupFileUpload(converters) {
     let startBatchButton = fileList.querySelector(".start-batch");
     if (!startBatchButton) {
         startBatchButton = document.createElement("button");
-        startBatchButton.classList.add("start-batch");
+        startBatchButton.classList.add("button", "button-primary", "start-batch");
         startBatchButton.type = "button";
         startBatchButton.textContent = "Start Batch";
         startBatchButton.hidden = true;
@@ -721,7 +721,7 @@ export function setupFileUpload(converters) {
 
                     const button = document.createElement("button");
 
-                    button.classList.add("file-action");
+                    button.classList.add("button", "button-secondary", "file-action");
                     button.dataset.format = format;
                     button.textContent = `Convert to ${format.toUpperCase()}`;
                     fileActions.appendChild(button);
@@ -781,7 +781,7 @@ export function setupFileUpload(converters) {
                 if (converter.id === "compresseds") {
                     const extractButton = document.createElement("button");
 
-                    extractButton.classList.add("file-action");
+                    extractButton.classList.add("button", "button-secondary", "file-action");
                     extractButton.type = "button";
                     extractButton.textContent = "Extract";
 
@@ -819,7 +819,7 @@ export function setupFileUpload(converters) {
 
                                 downloadButton.type = "button";
                                 downloadButton.textContent = "Download";
-                                downloadButton.classList.add("file-action");
+                                downloadButton.classList.add("button", "button-secondary", "file-action");
 
                                 downloadButton.addEventListener("click", async () => {
                                     downloadExtractedFile(extractedFile);
