@@ -4,8 +4,9 @@ import { validateFile } from "./utils/validation.js";
 import { getDeviceMemory, getFileWarningThreshold } from "./utils/device-memory.js";
 import { extractArchive, downloadExtractedFile, downloadExtractedFiles } from "./converters/archive-converter.js";
 
-export function renderConverters(converters, currentPage) {
-    const conversionList = document.querySelector(".conversion-list");
+export function renderConverters(converters, currentPage, listSelector = ".conversion-list") {
+    const conversionList = document.querySelector(listSelector);
+
     converters.forEach(converter => {
         const button = document.createElement("button");
 
@@ -21,28 +22,64 @@ export function renderConverters(converters, currentPage) {
         });
 
         button.innerHTML = `
-                    <span class="material-symbols-outlined">
-                        ${converter.icon}
-                    </span>
-                    ${converter.name}
-                `;
+            <span class="material-symbols-outlined">
+                ${converter.icon}
+            </span>
+            ${converter.name}
+        `;
 
         conversionList.appendChild(button);
     });
 }
 
+export function renderFileTools(fileTools, currentPage) {
+    const fileToolList = document.querySelector(".file-tool-list");
+
+    if (!fileToolList) {
+        return;
+    }
+
+    fileTools.forEach(tool => {
+        const button = document.createElement("button");
+
+        button.classList.add("conversion-item");
+        button.dataset.tool = tool.id;
+
+        button.addEventListener("click", () => {
+            if (currentPage === "index") {
+                window.location.href = tool.path;
+            } else {
+                window.location.href = `../${tool.path}`;
+            }
+        });
+
+        button.innerHTML = `
+            <span class="material-symbols-outlined">
+                ${tool.icon}
+            </span>
+            ${tool.name}
+        `;
+
+        fileToolList.appendChild(button);
+    });
+}
+
 export function setupDropdown() {
-    const dropdownHeader = document.querySelector(".dropdown-header");
-    const dropdownContent = document.querySelector(".dropdown-content");
+    const dropdownHeaders = document.querySelectorAll(".dropdown-header");
 
-    dropdownContent.classList.add("open");
-    dropdownHeader.setAttribute("aria-expanded", "true");
+    dropdownHeaders.forEach(dropdownHeader => {
+        const contentId = dropdownHeader.getAttribute("aria-controls");
+        const dropdownContent = document.getElementById(contentId);
 
-    dropdownHeader.addEventListener("click", () => {
-        const isOpen = dropdownHeader.getAttribute("aria-expanded") === "true";
+        dropdownContent.classList.add("open");
+        dropdownHeader.setAttribute("aria-expanded", "true");
 
-        dropdownContent.classList.toggle("open");
-        dropdownHeader.setAttribute("aria-expanded", String(!isOpen));
+        dropdownHeader.addEventListener("click", () => {
+            const isOpen = dropdownHeader.getAttribute("aria-expanded") === "true";
+
+            dropdownContent.classList.toggle("open");
+            dropdownHeader.setAttribute("aria-expanded", String(!isOpen));
+        });
     });
 }
 

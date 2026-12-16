@@ -125,6 +125,24 @@ export async function validateFile(file, converters, currentPage) {
         };
     }
 
+    if (currentPage === "zip-tool") {
+        if (extension === "zip" && detectedFormat === "zip") {
+            return {
+                valid: true,
+                extension: extension,
+                converter: null,
+                error: null
+            };
+        }
+
+        return {
+            valid: true,
+            extension: extension,
+            converter: null,
+            error: null
+        };
+    }
+
     let converter = null;
 
     if (currentPage === "texts") {

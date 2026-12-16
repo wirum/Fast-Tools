@@ -1,5 +1,6 @@
 import {
     renderConverters,
+    renderFileTools,
     setupDropdown,
     setupFileUpload
 } from "./ui-manager.js";
@@ -78,6 +79,15 @@ const converters = [
     }
 ];
 
+const fileTools = [
+    {
+        id: "zip-tool",
+        name: "Zip Tool",
+        icon: "folder_zip",
+        path: "pages/tools/zip-tool.html"
+    }
+];
+
 export function getFileType(extension) {
     if (["png", "jpg", "jpeg", "webp", "svg"].includes(extension)) {
         return "image";
@@ -121,6 +131,7 @@ export function downloadFile(blob, filename) {
 const currentPage = document.body.dataset.page;
 
 renderConverters(converters, currentPage);
+renderFileTools(fileTools, currentPage);
 setupDropdown();
 setupFileUpload(converters);
 setupReportExport();
