@@ -2,6 +2,7 @@ import { showError } from "./utils/errors.js";
 import { QueueManager } from "./utils/queue-manager.js";
 import { validateFile } from "./utils/validation.js";
 import { getDeviceMemory, getFileWarningThreshold } from "./utils/device-memory.js";
+import { extractArchive, downloadExtractedFile, downloadExtractedFiles } from "./converters/archive-converter.js";
 
 export function renderConverters(converters, currentPage) {
     const conversionList = document.querySelector(".conversion-list");
@@ -53,6 +54,9 @@ export function setupFileUpload(converters) {
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
     const fileList = document.querySelector(".file-list");
+
+    const extractionResults = document.querySelector(".extraction-results");
+    const extractedFilesList = document.querySelector(".extracted-file-list");
 
     let batchContainer = fileList.querySelector(".batch-groups");
     if (!batchContainer) {
@@ -659,11 +663,12 @@ export function setupFileUpload(converters) {
                 converter = converters.find(converter => converter.formats.includes(extension));
             }
 
-            const fileInfo = fileTemplate.content.cloneNode(true).querySelector(".file-info");
+            const fileTemplateContent = fileTemplate.content.cloneNode(true);
+
+            const filePreview = fileTemplateContent.querySelector(".file-preview");
+            const fileInfo = fileTemplateContent.querySelector(".file-info");
 
             const fileActions = fileInfo.querySelector(".file-actions");
-
-            const filePreview = fileInfo.querySelector(".file-preview");
 
             if (file.type.startsWith("image/")) {
 
@@ -773,6 +778,75 @@ export function setupFileUpload(converters) {
                     });
 
                 });
+                if (converter.id === "compresseds") {
+                    const extractButton = document.createElement("button");
+
+                    extractButton.classList.add("file-action");
+                    extractButton.type = "button";
+                    extractButton.textContent = "Extract";
+
+                    fileActions.appendChild(extractButton);
+
+                    extractButton.addEventListener("click", async () => {
+                        extractButton.disabled = true;
+                        extractButton.textContent = "Extracting...";
+
+                        const fileProgress = fileInfo.querySelector(".file-progress");
+                        const progressStatus = fileInfo.querySelector(".progress-status");
+                        const progressBar = fileInfo.querySelector(".progress-bar");
+
+                        fileProgress.hidden = false;
+                        progressStatus.textContent = "Preparing extraction...";
+                        progressBar.value = 0;
+
+                        try {
+                            const files = await extractArchive(file, (progress, status) => {
+                                progressBar.value = progress;
+                                progressStatus.textContent = status;
+                            });
+
+                            if (files.length === 0) {
+                                throw new Error("No files found in the archive.");
+                            }
+
+                            for (const extractedFile of files) {
+                                const item = document.createElement("div");
+                                const name = document.createElement("span");
+                                const downloadButton = document.createElement("button");
+
+
+                                name.textContent = extractedFile.name;
+
+                                downloadButton.type = "button";
+                                downloadButton.textContent = "Download";
+                                downloadButton.classList.add("file-action");
+
+                                downloadButton.addEventListener("click", async () => {
+                                    downloadExtractedFile(extractedFile);
+                                });
+
+                                item.append(name, downloadButton);
+                                extractedFilesList.appendChild(item);
+                            }
+
+                            extractionResults.hidden = false;
+
+                            progressBar.value = 100;
+                            progressStatus.textContent = `${files.length} files extracted successfully!`;
+                        } catch (error) {
+                            progressStatus.textContent = `Extraction failed: ${error.message}`;
+
+                            showError(
+                                "Extraction failed",
+                                "An error occurred while extracting the archive.",
+                                error.message
+                            );
+                        } finally {
+                            extractButton.disabled = false;
+                            extractButton.textContent = "Extract";
+                        }
+                    });
+                }
             }
 
 
@@ -799,7 +873,7 @@ export function setupFileUpload(converters) {
                 fileInfo.querySelector(".file-date").parentElement.after(note);
             }
 
-            fileList.appendChild(fileInfo);
+            fileList.append(filePreview, fileInfo);
         });
 
         transitionToFileList();

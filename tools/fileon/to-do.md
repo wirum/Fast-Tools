@@ -93,11 +93,13 @@
         - [x] Generate a styled HTML report with processing statistics and conversion history.
 
 ## Phase 10
-- [o] Online ZIP / UNZIP tool.
+- [x] Online ZIP / UNZIP tool.
 - [ ] Convert TAR to TAR.GZ and TAR.GZ to TAR.
 - [x] Support drag and drop.
-- [o] Extract archives.
-- [ ] Download extracted files individually or all at once.
+- [x] Extract archives.
+- [o] Download extracted files individually or all at once.
+
+- [ ] Review CSS rules
 
 ## Phase 11
 - [ ] Simplify queue display for large batches (100+ files).

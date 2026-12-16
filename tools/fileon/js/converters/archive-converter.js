@@ -188,3 +188,48 @@ function readTar(tar, onProgress) {
     }
     return files;
 }
+
+export function downloadExtractedFile(file) {
+    const blob = new Blob([file.content]);
+
+    downloadFile(blob, file.name);
+}
+
+export async function downloadExtractedFiles(files) {
+    if (!files.length) {
+        throw new Error("No extracted files available.");
+    }
+
+    const archive = new JSZip();
+
+    for (const file of files) {
+        archive.file(file.name, file.content);
+    }
+
+    const blob = await archive.generateAsync({
+        type: "blob"
+    });
+
+    downloadFile(blob, "extracted-files.zip");
+}
+
+export async function extractArchive(file, onProgress) {
+    const lowerName = file.name.toLowerCase();
+
+    onProgress?.(5, "Reading archive...");
+
+    if (lowerName.endsWith(".zip")) {
+        return await readZip(file, onProgress);
+    }
+
+    if (lowerName.endsWith(".tar.gz")) {
+        onProgress?.(15, "Decompressing archive...");
+
+        const compressed = new Uint8Array(await file.arrayBuffer());
+        const tar = fflate.gunzipSync(compressed);
+
+        return readTar(tar, onProgress);
+    }
+
+    throw new Error(`Unsupported archive format: ${file.name}`);
+}

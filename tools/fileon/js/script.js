@@ -21,7 +21,9 @@ import {
 } from "./converters/data-converter.js";
 
 import {
-    convertArchive
+    convertArchive,
+    extractArchive,
+    downloadExtractedFile
 } from "./converters/archive-converter.js";
 
 import {

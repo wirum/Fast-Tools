@@ -104,7 +104,7 @@ Your files remain on your device throughout the conversion process.
 
 ## AI Declarations
 
-AI tools were used for debugging assistance, technical guidance, and research. All project code is original.
+AI tools were used for debugging assistance, technical guidance, formatting grammar (english is not my main language) and research. All project code is original.
 
 ## License
 
