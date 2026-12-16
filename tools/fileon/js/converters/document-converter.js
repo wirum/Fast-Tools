@@ -8,12 +8,6 @@ import {
 } from "../utils/text-decoder.js";
 
 export async function convertDocument(file, format, onProgress) {
-    const extension = file.name.split(".").pop().toLowerCase();
-    console.log("[FileOn] Conversion started:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter: document", "Output format:", format);
-    console.log("[FileOn] File received:", file.name);
-    console.log("[FileOn] File extension:", extension);
-    console.log("[FileOn] Output format:", format);
-
     let content;
 
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
@@ -22,7 +16,6 @@ export async function convertDocument(file, format, onProgress) {
     onProgress?.(5, "Reading document...");
 
     if (isDocx) {
-        console.log("[FileOn] Document conversion step: extracting DOCX.", file.name);
         onProgress?.(20, "Extracting DOCX content...");
         const result = await mammoth.extractRawText({
             arrayBuffer: await file.arrayBuffer()
@@ -31,12 +24,10 @@ export async function convertDocument(file, format, onProgress) {
         content = result.value;
         onProgress?.(60, "Document content extracted...");
     } else if (isODT) {
-        console.log("[FileOn] Document conversion step: extracting ODT.", file.name);
         onProgress?.(20, "Extracting ODT content...");
         content = await extractODT(file);
         onProgress?.(60, "Document content extracted...");
     } else if (isPdf && (format === "docx" || format === "txt")) {
-        console.log("[FileOn] Document conversion step: extracting PDF pages.", file.name);
         onProgress?.(20, "Reading PDF...");
         const buffer = await file.arrayBuffer();
 
@@ -53,11 +44,6 @@ export async function convertDocument(file, format, onProgress) {
 
             const progress = 30 + (i / pdf.numPages) * 30;
             onProgress?.(progress, `Extracting page ${i} of ${pdf.numPages}...`);
-
-            console.log("[FileOn] PDF page text items:", textContent.items.slice(0, 15));
-
-            console.log("[FileOn] PDF page:", i);
-            console.log("[FileOn] PDF items found:", textContent.items.length);
 
             const items = textContent.items.filter(item => item.str !== undefined);
 
@@ -90,14 +76,11 @@ export async function convertDocument(file, format, onProgress) {
             content += pageLines.join("\n") + "\n";
         }
     } else {
-        console.log("[FileOn] Document conversion step: decoding file content.", file.name);
         onProgress?.(20, "Reading file content...");
         const buffer = await file.arrayBuffer();
         content = decodeText(buffer);
         onProgress?.(60, "File content extracted...");
     }
-
-    console.log("[FileOn] Input content:", content.slice(0, 100));
 
     onProgress?.(70, "Preparing output...");
     if (format === "txt") {
@@ -109,9 +92,8 @@ export async function convertDocument(file, format, onProgress) {
 
         onProgress?.(90, "Preparing download...");
         downloadFile(blob, filename);
-        console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
 
-        return;
+        return blob;
     }
 
     if (format !== "pdf" && format !== "docx") {
@@ -143,7 +125,6 @@ export async function convertDocument(file, format, onProgress) {
 
         onProgress?.(90, "Preparing download...");
         downloadFile(blob, filename);
-        console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
 
         return blob;
     }
@@ -222,7 +203,6 @@ export async function convertDocument(file, format, onProgress) {
 
     onProgress?.(95, "Preparing download...");
     downloadFile(blob, filename);
-    console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
 
     return blob;
 }

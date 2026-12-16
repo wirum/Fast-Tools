@@ -9,11 +9,7 @@ export async function validateFile(file, converters, currentPage) {
     }
 
 
-    console.log("[FileOn] Validation started:", file.name, "MIME type:", file.type || "unknown", "Page:", currentPage);
-
     const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
-
-    console.log("[FileOn] File signature:", file.name, Array.from(header, byte => byte.toString(16).padStart(2, "0")).join(" "));
 
     let detectedFormat = null;
 
@@ -42,7 +38,7 @@ export async function validateFile(file, converters, currentPage) {
                 detectedFormat = "tar.gz";
             }
         } catch (error) {
-            console.warn("[FileOn] GZIP inspection failed:", file.name, error);
+            console.warn("[FileOn][WARN] GZIP inspection failed:", file.name, "Size:", file.size, "bytes", error instanceof Error ? error.message : String(error || "Unknown error"));
         }
     }
 
@@ -65,7 +61,7 @@ export async function validateFile(file, converters, currentPage) {
                 }
             }
         } catch (error) {
-            console.warn("[FileOn] ZIP inspection failed:", file.name, error);
+            console.warn("[FileOn][WARN] ZIP inspection failed:", file.name, "Size:", file.size, "bytes", error instanceof Error ? error.message : String(error || "Unknown error"));
         }
     }
 
@@ -85,7 +81,6 @@ export async function validateFile(file, converters, currentPage) {
                 JSON.parse(await file.text());
                 detectedFormat = "json";
             } catch (error) {
-                console.log("[FileOn] JSON signature check failed:", file.name);
             }
         }
     }
@@ -100,7 +95,7 @@ export async function validateFile(file, converters, currentPage) {
         if (detectedFormat !== expectedFormat) {
             const error = new Error(`File extension mismatch: expected ${expectedFormat}, detected ${detectedFormat}`);
 
-            console.warn("[FileOn] File extension mismatch:", file.name, "Expected:", expectedFormat, "Detected:", detectedFormat);
+            console.warn("[FileOn][WARN] File skipped:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Status: SKIPPED", "Expected:", expectedFormat, "Detected:", detectedFormat);
 
             return {
                 valid: false,
@@ -116,18 +111,8 @@ export async function validateFile(file, converters, currentPage) {
 
     }
 
-    console.log("[FileOn] Detected format:", file.name, detectedFormat || "unknown");
-
-    console.log("[FileOn] Extension comparison:", {
-        file: file.name,
-        extension: extension,
-        detectedFormat: detectedFormat,
-        matches: detectedFormat === extension ||
-            (extension === "jpg" && detectedFormat === "jpeg")
-    });
-
     if (extension === "ico") {
-        console.warn("[FileOn] File rejected:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Reason: ICO is supported only as an output format.");
+        console.warn("[FileOn][WARN] File skipped:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Status: SKIPPED", "Reason: ICO is supported only as an output format.");
         return {
             valid: false,
             extension: extension,
@@ -157,7 +142,7 @@ export async function validateFile(file, converters, currentPage) {
     }
 
     if (!converter) {
-        console.warn("[FileOn] File rejected:", file.name, "Extension:", extension || "unknown", "MIME type:", file.type || "unknown", "Reason: no matching converter.");
+        console.warn("[FileOn][WARN] File skipped:", file.name, "Extension:", extension || "unknown", "Size:", file.size, "bytes", "Status: SKIPPED", "Reason: no matching converter.");
         return {
             valid: false,
             extension: extension,
@@ -177,7 +162,7 @@ export async function validateFile(file, converters, currentPage) {
             converterName = converter.name.toLowerCase();
         }
 
-        console.warn("[FileOn] File rejected:", file.name, "Extension:", extension || "unknown", "MIME type:", file.type || "unknown", "Converter:", converter.id, "Reason: unsupported by selected converter.");
+        console.warn("[FileOn][WARN] File skipped:", file.name, "Extension:", extension || "unknown", "Size:", file.size, "bytes", "Converter:", converter.id, "Status: SKIPPED", "Reason: unsupported by selected converter.");
         return {
             valid: false,
             extension: extension,
@@ -190,7 +175,6 @@ export async function validateFile(file, converters, currentPage) {
         };
     }
 
-    console.log("[FileOn] Validation completed:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter:", converter.id);
     return {
         valid: true,
         extension: extension,

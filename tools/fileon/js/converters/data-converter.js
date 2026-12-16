@@ -92,8 +92,6 @@ function escapeXML(value) { //caracteres especiais
 
 
 function createXML(data, tagName) {
-    console.log("[FileOn] XML tag name:", tagName);
-
     if (!/^[a-zA-Z_][\w.:-]*$/.test(tagName)) {
         throw new Error(`Invalid XML tag name: ${tagName}`);
     }
@@ -130,24 +128,15 @@ function createXML(data, tagName) {
 export async function convertData(file, format, onProgress) {
     const extension = file.name.split(".").pop().toLowerCase();
 
-    console.log("[FileOn] Conversion started:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter: data", "Output format:", format);
-    console.log("[FileOn] File received:", file.name);
-    console.log("[FileOn] File extension:", extension);
-    console.log("[FileOn] Output format:", format);
-
     onProgress?.(5, "Reading data file...");
-    console.log("[FileOn] Data conversion step: reading input.", file.name);
     const content = await file.text()
     onProgress?.(20, "Parsing input data...");
-    console.log("[FileOn] Input content:", content.slice(0, 100));
 
     let data;
 
     if (extension === "json") {
-        console.log("[FileOn] Data conversion step: parsing JSON.", file.name);
         data = JSON.parse(content);
     } else if (extension === "xml") {
-        console.log("[FileOn] Data conversion step: parsing XML.", file.name);
         const parser = new DOMParser();
         const xml = parser.parseFromString(content, "application/xml");
 
@@ -157,13 +146,11 @@ export async function convertData(file, format, onProgress) {
 
         data = parseXML(xml.documentElement);
     } else if (extension === "csv") {
-        console.log("[FileOn] Data conversion step: parsing CSV.", file.name);
         data = parseCSV(content);
     } else {
         throw new Error(`Unsupported input format: ${extension}`);
     }
 
-    console.log("[FileOn] Conversion data:", data);
     onProgress?.(50, "Preparing output...");
 
     let output;
@@ -235,13 +222,11 @@ export async function convertData(file, format, onProgress) {
     }
 
     const blob = new Blob([fileContent], { type: mimeType });
-    console.log("[FileOn] Data conversion step: output prepared.", file.name, "Output MIME type:", mimeType);
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
     onProgress?.(90, "Preparing download...");
     downloadFile(blob, filename);
-    console.log("[FileOn] Conversion finished:", file.name, "Output:", filename, "MIME type:", blob.type);
 
     return blob;
 }

@@ -3,24 +3,16 @@ import { showError } from "../utils/errors.js";
 
 export function convertImage(file, format, onProgress) {
     const extension = file.name.split(".").pop().toLowerCase();
-    console.log("[FileOn] Conversion started:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Converter: image", "Output format:", format);
-    console.log("[FileOn] File received:", file.name);
-    console.log("[FileOn] File extension:", extension);
-    console.log("[FileOn] Input content:", "(binary image; text preview unavailable)");
-    console.log("[FileOn] Output format:", format);
 
     if (extension === "svg" && format === "ico") {
-        console.log("[FileOn] SVG to ICO conversion selected:", file.name, "Output MIME type: image/x-icon");
         return conversionSvgToICO(file, onProgress);
     }
 
     if (extension === "svg") {
-        console.log("[FileOn] SVG rasterization selected:", file.name, "Output format:", format);
         return conversionSvgToImage(file, format, onProgress);
     }
 
     if (format === "ico") {
-        console.log("[FileOn] ICO conversion selected:", file.name, "Output MIME type: image/x-icon");
         return conversionToICO(file, onProgress);
     }
 
@@ -39,7 +31,6 @@ export function convertImage(file, format, onProgress) {
             canvas.width = image.width;
             canvas.height = image.height;
 
-            console.log("[FileOn] Image conversion step: drawing source to canvas.", file.name, "Dimensions:", image.width, "x", image.height);
             context.drawImage(image, 0, 0);
             onProgress?.(60, "Generating output...");
 
@@ -50,12 +41,9 @@ export function convertImage(file, format, onProgress) {
             if (format === "jpg") {
                 mimeType = "image/jpeg";
             }
-            console.log("[FileOn] Image conversion step: encoding output.", file.name, "Output MIME type:", mimeType);
-
             canvas.toBlob(blob => {
                 if (!blob) {
                     const error = new Error("Falha ao converter a imagem");
-                    console.error("[FileOn] Image conversion failed:", file.name, "Output format:", format, "Error:", error);
                     reject(error);
                     return;
                 }
@@ -70,7 +58,6 @@ export function convertImage(file, format, onProgress) {
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
-                console.log("[FileOn] Conversion finished:", file.name, "Output:", link.download, "MIME type:", blob.type);
 
                 setTimeout(() => {
                     URL.revokeObjectURL(fileURL);
@@ -84,7 +71,6 @@ export function convertImage(file, format, onProgress) {
         image.onerror = () => {
             URL.revokeObjectURL(imageURL);
             const error = new Error("Falha ao carregar a imagem");
-            console.error("[FileOn] Image loading failed:", file.name, "MIME type:", file.type || "unknown", "Error:", error);
             reject(error);
         };
 
@@ -97,7 +83,6 @@ function conversionSvgToImage(file, format, onProgress) {
         const imageURL = URL.createObjectURL(file);
 
         onProgress?.(10, "Loading SVG...");
-        console.log("[FileOn] SVG conversion step: loading SVG.", file.name);
 
         image.onload = () => {
             try {
@@ -118,15 +103,13 @@ function conversionSvgToImage(file, format, onProgress) {
                 if (format === "jpg") {
                     mimeType = "image/jpeg";
                 }
-                console.log("[FileOn] SVG conversion step: rasterizing SVG.", file.name, "Dimensions:", image.width, "x", image.height, "Output MIME type:", mimeType);
-
                 canvas.toBlob(blob => {
                     URL.revokeObjectURL(imageURL);
 
                     if (!blob) {
                         const error = new Error("Error converting SVG");
-                        console.error("[FileOn] SVG conversion failed:", file.name, "Output format:", format, "Error:", error);
                         reject(error);
+                        return;
                     }
 
                     onProgress?.(90, "Preparing download...");
@@ -140,7 +123,6 @@ function conversionSvgToImage(file, format, onProgress) {
                     document.body.appendChild(link);
                     link.click();
                     link.remove();
-                    console.log("[FileOn] SVG conversion finished:", file.name, "Output:", link.download, "MIME type:", blob.type);
 
                     setTimeout(() => {
                         URL.revokeObjectURL(downloadURL);
@@ -150,7 +132,6 @@ function conversionSvgToImage(file, format, onProgress) {
                 }, mimeType);
             } catch (error) {
                 URL.revokeObjectURL(imageURL);
-                console.error("[FileOn] SVG conversion failed:", file.name, "Output format:", format, "Error:", error);
                 reject(error);
             }
         };
@@ -158,7 +139,6 @@ function conversionSvgToImage(file, format, onProgress) {
         image.onerror = () => {
             URL.revokeObjectURL(imageURL);
             const error = new Error("Error loading SVG");
-            console.error("[FileOn] SVG loading failed:", file.name, "MIME type:", file.type || "unknown", "Error:", error);
             reject(error);
         };
 
@@ -172,17 +152,13 @@ function conversionSvgToICO(file, onProgress) {
         const imageURL = URL.createObjectURL(file);
 
         onProgress?.(10, "Loading SVG...");
-        console.log("[FileOn] SVG-to-ICO step: loading SVG and preparing icon sizes.", file.name, "Output MIME type: image/x-icon");
 
         image.onload = async () => {
             try {
                 onProgress?.(20, "Preparing SVG...");
 
-                console.log("[FileOn] SVG dimensions:", image.width, image.height);
-
                 const sizes = [16, 24, 32, 40, 48, 64, 128, 256];
                 const images = [];
-                console.log("[FileOn] SVG-to-ICO step: rendering icon images.", file.name, "Sizes:", sizes.join(", "));
 
                 for (let i = 0; i < sizes.length; i++) {
                     const size = sizes[i];
@@ -235,7 +211,6 @@ function conversionSvgToICO(file, onProgress) {
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
-                console.log("[FileOn] SVG-to-ICO conversion finished:", file.name, "Output:", link.download, "MIME type:", icoBlob.type);
 
                 setTimeout(() => {
                     URL.revokeObjectURL(downloadURL);
@@ -244,7 +219,6 @@ function conversionSvgToICO(file, onProgress) {
                 resolve(icoBlob);
 
             } catch (error) {
-                console.error("[FileOn] SVG-to-ICO conversion failed:", file.name, "Output format: ico", "Error:", error);
                 reject(error);
             } finally {
                 URL.revokeObjectURL(imageURL);
@@ -254,7 +228,6 @@ function conversionSvgToICO(file, onProgress) {
         image.onerror = () => {
             URL.revokeObjectURL(imageURL);
             const error = new Error("Error loading SVG");
-            console.error("[FileOn] SVG-to-ICO loading failed:", file.name, "MIME type:", file.type || "unknown", "Error:", error);
             reject(error);
         };
 
@@ -263,7 +236,6 @@ function conversionSvgToICO(file, onProgress) {
 }
 
 async function buildICO(images, onProgress) {
-    console.log("[FileOn] ICO assembly started:", images.length, "image(s).");
     if (images.length === 0 || images.length > 256) {
         throw new Error("Invalid number of images for ICO file");
     }
@@ -307,7 +279,6 @@ async function buildICO(images, onProgress) {
         [directory, ...imageBuffers],
         { type: "image/x-icon" }
     );
-    console.log("[FileOn] ICO assembly finished:", images.length, "image(s), MIME type:", icoBlob.type);
     return icoBlob;
 }
 
@@ -316,7 +287,6 @@ function conversionToICO(file, onProgress) {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
 
-        console.log("[FileOn] Image-to-ICO step: loading source image and preparing icon sizes.", file.name, "Output MIME type: image/x-icon");
         onProgress?.(10, "Loading image...");
         image.src = imageURL;
 
@@ -325,7 +295,6 @@ function conversionToICO(file, onProgress) {
                 const sizes = [16, 24, 32, 40, 48, 64, 128, 256];
                 const images = [];
 
-                console.log("[FileOn] Image-to-ICO step: rendering icon images.", file.name, "Sizes:", sizes.join(", "));
                 onProgress?.(20, "Preparing ICO images...");
                 for (let i = 0; i < sizes.length; i++) {
                     const size = sizes[i];
@@ -365,8 +334,6 @@ function conversionToICO(file, onProgress) {
                 link.click();
                 link.remove();
 
-                console.log("[FileOn] Conversion completed:", link.download);
-                console.log("[FileOn] Image-to-ICO conversion finished:", file.name, "Output:", link.download, "MIME type:", icoBlob.type);
                 resolve(icoBlob);
 
                 setTimeout(() => {
@@ -377,7 +344,6 @@ function conversionToICO(file, onProgress) {
 
             } catch (error) {
                 URL.revokeObjectURL(imageURL);
-                console.error("[FileOn] Image-to-ICO conversion failed:", file.name, "Output format: ico", "Error:", error);
                 reject(error);
             }
         };
@@ -385,7 +351,6 @@ function conversionToICO(file, onProgress) {
         image.onerror = () => {
             URL.revokeObjectURL(imageURL);
             const error = new Error("Error loading the image");
-            console.error("[FileOn] Image-to-ICO loading failed:", file.name, "MIME type:", file.type || "unknown", "Error:", error);
             reject(error);
         };
     });
@@ -419,12 +384,12 @@ function setupImageConverter() {
 
         const outputFormat = document.querySelector(".output-format").value;
 
-        console.log("[FileOn] Standalone image conversion started:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Output format:", outputFormat);
+        console.info("[FileOn][INFO] File conversion started:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Converter: image", "Output format:", outputFormat);
         try {
             await convertImage(file, outputFormat);
-            console.log("[FileOn] Standalone image conversion finished:", file.name, "Output format:", outputFormat);
+            console.info("[FileOn][INFO] File conversion final status:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Converter: image", "Output format:", outputFormat, "Status: COMPLETED");
         } catch (error) {
-            console.error("[FileOn] Standalone image conversion failed:", file.name, "Extension:", extension, "MIME type:", file.type || "unknown", "Output format:", outputFormat, "Error:", error);
+            console.error("[FileOn][ERROR] File conversion final status:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Converter: image", "Output format:", outputFormat, "Status: FAILED", "Error:", error instanceof Error ? error.message : String(error || "Unknown error"));
             throw error;
         }
     });

@@ -82,13 +82,15 @@
 - [x] When hovering over images on batch, staying over them for a few seconds a preview pops up over the file name.
 
 ## Phase 9
-- [o] Improve conversion logs.
-    - [ ] Replace full file contents in logs with relevant metadata.
-    - [ ] Introduce INFO, WARN and ERROR log levels.
-    - [ ] Ensure every queued file has a traceable final status.
+- [x] Improve conversion logs.
+    - [x] Replace full file contents in logs with relevant metadata.
+    - [x] Introduce INFO, WARN and ERROR log levels.
+    - [x] Ensure every queued file has a traceable final status.
 - [ ] Conversion log / Conversion summary.
     - [ ] Display all processing information in a file.
     - [ ] Support TXT and CSV exports.
+    - [ ] HTML exports.
+        - [ ] Generate a styled HTML report with processing statistics and conversion history.
 
 ## Phase 10
 - [o] Online ZIP / UNZIP tool.
