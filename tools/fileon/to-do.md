@@ -93,7 +93,9 @@
         - [x] Generate a styled HTML report with processing statistics and conversion history.
 
 ## Phase 10
-- [x] Online ZIP / UNZIP tool.
+- [o] Online ZIP / UNZIP tool.
+    - [o] ZIP
+    - [x] UNZIP
 - [ ] Convert TAR to TAR.GZ and TAR.GZ to TAR.
 - [x] Support drag and drop.
 - [x] Extract archives.
