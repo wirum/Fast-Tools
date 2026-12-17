@@ -143,26 +143,6 @@
 
                     </div>
 
-                    <template id="file-template">
-                        <div class="file-preview"></div>
-
-                        <div class="file-info">
-                            <h3 class="file-name"></h3>
-
-                            <p>Format: <span class="file-format"></span></p>
-                            <p>Size: <span class="file-size"></span></p>
-                            <p>MIME type: <span class="file-mime"></span></p>
-                            <p>Last modified: <span class="file-date"></span></p>
-
-                            <div class="file-progress" hidden>
-                                <p class="progress-status">Waiting...</p>
-                                <progress class="progress-bar" value="0" max="100"></progress>
-                            </div>
-
-                            <div class="file-actions"></div>
-                        </div>
-                    </template>
-
                 </div>
 
                 <div class="file-list" hidden></div>
@@ -212,12 +192,8 @@
 
                 <div class="conversion-actions" hidden>
 
-                    <button class="clear-files" type="button">
-                        Clear files
-                    </button>
-
-                    <button class="convert-files" type="button">
-                        Convert
+                    <button class="button button-primary zip-action" type="button">
+                        Compress Files
                     </button>
 
                 </div>
@@ -231,6 +207,10 @@
                     </div>
 
                     <div class="extracted-file-list"></div>
+
+                    <button class="button button-primary download-all-extracted" type="button">
+                        Download All
+                    </button>
 
                 </div>
 

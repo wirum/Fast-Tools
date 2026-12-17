@@ -956,6 +956,21 @@ body[data-page="zip-tool"] .file-upload {
     padding: 0 1px 14px;
 }
 
+body[data-page="zip-tool"] .conversion-actions {
+    margin-top: 16px;
+}
+
+body[data-page="zip-tool"] .conversion-actions {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 16px;
+}
+
+body[data-page="zip-tool"] .zip-action {
+    width: auto;
+    padding: 12px 32px;
+}
+
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;

@@ -19,6 +19,8 @@ export function renderConverters(converters, currentPage, listSelector = ".conve
         button.addEventListener("click", () => {
             if (currentPage === "index") {
                 window.location.href = converter.path;
+            } else if (currentPage === "zip-tool") {
+                window.location.href = `../../${converter.path}`;
             } else {
                 window.location.href = `../${converter.path}`;
             }
@@ -49,8 +51,15 @@ export function renderFileTools(fileTools, currentPage) {
         button.dataset.tool = tool.id;
 
         button.addEventListener("click", () => {
+            console.log({
+                currentPage,
+                toolPath: tool.path,
+                target: new URL(tool.path, window.location.href).href
+            });
             if (currentPage === "index") {
                 window.location.href = tool.path;
+            } else if (currentPage === "zip-tool") {
+                window.location.href = `../../${tool.path}`;
             } else {
                 window.location.href = `../${tool.path}`;
             }
@@ -94,11 +103,26 @@ export function setupFileUpload(converters) {
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
 
+    const downloadAllExtracted = document.querySelector(".download-all-extracted");
+
     const zipModeButtons = document.querySelectorAll(".zip-mode");
+    const zipAction = document.querySelector(".zip-action");
+    if (zipAction) {
+        zipAction.classList.add("start-batch");
+    }
+    const conversionActions = document.querySelector(".conversion-actions");
+
     const uploadTitle = fileUpload.querySelector("h3");
     const uploadDescription = fileUpload.querySelector("p");
 
     let zipMode = "zip";
+    let allExtractedFiles = [];
+
+    if (downloadAllExtracted) {
+        downloadAllExtracted.addEventListener("click", () => {
+            downloadExtractedFiles(allExtractedFiles);
+        });
+    }
 
     zipModeButtons.forEach(button => {
         button.addEventListener("click", () => {
@@ -634,72 +658,6 @@ export function setupFileUpload(converters) {
             let result;
 
             if (document.body.dataset.page === "zip-tool") {
-                const fileActions = fileInfo.querySelector(".file-actions");
-                const compressButton = document.createElement("button");
-
-                compressButton.classList.add("button", "button-secondary", "file-action");
-                compressButton.type = "button";
-                compressButton.textContent = "Compress";
-
-                fileActions.appendChild(compressButton);
-
-                compressButton.addEventListener("click", async () => {
-                    compressButton.disabled = true;
-                    compressButton.textContent = "Compressing...";
-
-                    const fileProgress = fileInfo.querySelector(".file-progress");
-                    const progressStatus = fileInfo.querySelector(".progress-status");
-                    const progressBar = fileInfo.querySelector(".progress-bar");
-
-                    fileProgress.hidden = false;
-                    progressStatus.textContent = "Preparing ZIP archive...";
-                    progressBar.value = 0;
-
-                    try {
-                        const zip = new JSZip();
-
-                        zip.file(file.name, file);
-
-                        const zipBlob = await zip.generateAsync(
-                            {
-                                type: "blob",
-                                compression: "DEFLATE",
-                                compressionOptions: { level: 6 }
-                            },
-                            metadata => {
-                                progressBar.value = metadata.percent;
-                                progressStatus.textContent = `Compressing... ${Math.round(metadata.percent)}%`;
-                            }
-                        );
-
-                        const downloadUrl = URL.createObjectURL(zipBlob);
-                        const link = document.createElement("a");
-
-                        link.href = downloadUrl;
-                        link.download = `${file.name.replace(/\.[^.]+$/, "")}.zip`; //ill just assume i undestand regex at this point
-                        link.click();
-
-                        URL.revokeObjectURL(downloadUrl);
-
-                        progressBar.value = 100;
-                        progressStatus.textContent = "ZIP archive created successfully!";
-                        compressButton.textContent = "Completed";
-
-                        returnPanel.hidden = false;
-                    } catch (error) {
-                        progressStatus.textContent = `Compression failed: ${error.message}`;
-
-                        showError(
-                            "Compression failed",
-                            "An error occurred while creating the ZIP archive.",
-                            error.message
-                        );
-
-                        compressButton.disabled = false;
-                        compressButton.textContent = "Compress";
-                    }
-                });
-
                 const lowerName = file.name.toLowerCase();
 
                 if (zipMode === "unzip") {
@@ -759,40 +717,176 @@ export function setupFileUpload(converters) {
         if (document.body.dataset.page === "zip-tool") {
             queueManager.clear();
 
-            fileList.querySelectorAll(".file-info, .file-preview").forEach(element => {
-                element.remove();
-            });
+            batchGroups.clear();
+            batchContainer.innerHTML = "";
+            startBatchButton.hidden = true;
+
+            const groupElement = document.createElement("div");
+            groupElement.classList.add("batch-group");
+
+            const header = document.createElement("div");
+            header.classList.add("batch-group-header");
+
+            const title = document.createElement("h3");
+            title.classList.add("batch-group-title");
+            title.textContent = zipMode === "zip" ? "ZIP ARCHIVE" : "ZIP EXTRACTION";
+
+            const count = document.createElement("span");
+            count.classList.add("batch-group-count");
+            count.textContent = `${validFiles.length} files`;
+
+            header.append(title, count);
+
+            const filesContainer = document.createElement("div");
+            filesContainer.classList.add("batch-group-files");
 
             validFiles.forEach(file => {
-                const fileTemplateContent = fileTemplate.content.cloneNode(true);
+                const fileElement = document.createElement("div");
+                fileElement.classList.add("batch-file");
 
-                const filePreview = fileTemplateContent.querySelector(".file-preview");
-                const fileInfo = fileTemplateContent.querySelector(".file-info");
+                const fileName = document.createElement("span");
+                fileName.classList.add("batch-file-name");
+                fileName.textContent = file.name;
 
-                const fileIcon = document.createElement("span");
-                const fileType = document.createElement("span");
+                fileName.addEventListener("mouseenter", () => {
+                    if (file.type.startsWith("image/")) {
+                        showImagePreview(file, fileName);
+                    }
+                });
 
-                fileIcon.className = "material-symbols-outlined";
-                fileIcon.textContent = "insert_drive_file";
+                fileName.addEventListener("mouseleave", hideImagePreview);
 
-                fileType.className = "file-type";
-                fileType.textContent = "FILE";
+                const removeButton = document.createElement("button");
+                removeButton.classList.add("batch-file-remove");
+                removeButton.type = "button";
+                removeButton.setAttribute("aria-label", "Remove file");
 
-                filePreview.append(fileIcon, fileType);
+                const removeIcon = document.createElement("span");
+                removeIcon.className = "material-symbols-outlined";
+                removeIcon.textContent = "delete";
 
-                const lowerName = file.name.toLowerCase();
-                const extension = lowerName.includes(".") ? lowerName.split(".").pop() : "";
+                removeButton.appendChild(removeIcon);
 
-                fileInfo.querySelector(".file-name").textContent = file.name;
-                fileInfo.querySelector(".file-format").textContent = extension || "Unknown";
-                fileInfo.querySelector(".file-size").textContent = formatSize(file.size);
-                fileInfo.querySelector(".file-mime").textContent = file.type || "Unknown";
-                fileInfo.querySelector(".file-date").textContent = new Date(file.lastModified).toLocaleString("en-US");
+                removeButton.addEventListener("click", () => {
+                    const fileIndex = validFiles.indexOf(file);
 
-                fileList.append(filePreview, fileInfo);
+                    if (fileIndex === -1) {
+                        return;
+                    }
+
+                    validFiles.splice(fileIndex, 1);
+                    fileElement.remove();
+
+                    count.textContent = `${validFiles.length} files`;
+
+                    if (validFiles.length === 0) {
+                        fileList.hidden = true;
+                        fileList.classList.remove("fade-in");
+
+                        batchContainer.innerHTML = "";
+                        conversionActions.hidden = true;
+
+                        fileUpload.hidden = false;
+                        fileUpload.classList.remove("fade-out");
+                        converterHeader.classList.remove("fade-out");
+
+                        fileInput.value = "";
+                    }
+                });
+
+                fileElement.append(fileName, removeButton);
+                filesContainer.appendChild(fileElement);
             });
 
+            groupElement.append(header, filesContainer);
+            batchContainer.appendChild(groupElement);
+
             transitionToFileList();
+
+            conversionActions.hidden = false;
+
+            zipAction.textContent = zipMode === "zip" ? "Compress files" : "Extract files";
+
+            zipAction.onclick = async () => {
+                zipAction.disabled = true;
+                zipAction.textContent = zipMode === "zip" ? "Compressing..." : "Extracting...";
+
+                try {
+                    if (zipMode === "zip") {
+                        const zip = new JSZip();
+
+                        validFiles.forEach(file => {
+                            zip.file(file.name, file);
+                        });
+
+                        const zipBlob = await zip.generateAsync(
+                            {
+                                type: "blob",
+                                compression: "DEFLATE",
+                                compressionOptions: { level: 6 }
+                            }
+                        );
+
+                        const downloadUrl = URL.createObjectURL(zipBlob);
+                        const link = document.createElement("a");
+
+                        link.href = downloadUrl;
+                        link.download = "archive.zip";
+                        link.click();
+
+                        setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+
+                        zipAction.textContent = "Completed!";
+                    } else {
+                        allExtractedFiles = [];
+                        extractedFilesList.innerHTML = "";
+
+                        for (const file of validFiles) {
+                            const extractedFiles = await extractArchive(file);
+
+                            allExtractedFiles.push(...extractedFiles);
+                        }
+
+                        allExtractedFiles.forEach(extractedFile => {
+                            const extractedFileItem = document.createElement("div");
+                            const fileName = document.createElement("span");
+                            const downloadButton = document.createElement("button");
+
+                            extractedFileItem.classList.add("extracted-file-item");
+                            fileName.textContent = extractedFile.name;
+
+                            downloadButton.classList.add("button", "button-secondary");
+                            downloadButton.type = "button";
+                            downloadButton.textContent = "Download";
+
+                            downloadButton.addEventListener("click", () => {
+                                downloadExtractedFile(extractedFile);
+                            });
+
+                            extractedFileItem.append(fileName, downloadButton);
+                            extractedFilesList.appendChild(extractedFileItem);
+                        });
+
+                        extractionResults.hidden = false;
+
+                        if (downloadAllExtracted) {
+                            downloadAllExtracted.hidden = false;
+                        }
+
+                        zipAction.textContent = "Extraction completed!";
+                    }
+                    returnPanel.hidden = false;
+                } catch (error) {
+                    showError(
+                        "Operation failed",
+                        "An error occurred while processing your files.",
+                        error.message
+                    );
+
+                    zipAction.disabled = false;
+                    zipAction.textContent = zipMode === "zip" ? "Compress files" : "Extract files";
+                }
+            };
 
             return;
         }
@@ -874,6 +968,25 @@ export function setupFileUpload(converters) {
             const fileInfo = fileTemplateContent.querySelector(".file-info");
 
             const fileActions = fileInfo.querySelector(".file-actions");
+
+            const fileIcon = document.createElement("span");
+            const fileType = document.createElement("span");
+
+            fileIcon.className = "material-symbols-outlined";
+            fileIcon.textContent = "insert_drive_file";
+
+            fileType.className = "file-type";
+            fileType.textContent = "FILE";
+
+            filePreview.append(fileIcon, fileType);
+
+            fileInfo.querySelector(".file-name").textContent = file.name;
+            fileInfo.querySelector(".file-format").textContent = extension || "Unknown";
+            fileInfo.querySelector(".file-size").textContent = formatSize(file.size);
+            fileInfo.querySelector(".file-mime").textContent = file.type || "Unknown";
+            fileInfo.querySelector(".file-date").textContent = new Date(file.lastModified).toLocaleString("en-US");
+
+            fileList.append(filePreview, fileInfo);
 
             if (file.type.startsWith("image/")) {
 

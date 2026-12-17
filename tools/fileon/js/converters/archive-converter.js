@@ -200,17 +200,13 @@ export async function downloadExtractedFiles(files) {
         throw new Error("No extracted files available.");
     }
 
-    const archive = new JSZip();
+    for (let i = 0; i < files.length; i++) {
+        downloadExtractedFile(files[i]);
 
-    for (const file of files) {
-        archive.file(file.name, file.content);
+        if (i < files.length - 1) {
+            await new Promise(resolve => setTimeout(resolve, 500));
+        }
     }
-
-    const blob = await archive.generateAsync({
-        type: "blob"
-    });
-
-    downloadFile(blob, "extracted-files.zip");
 }
 
 export async function extractArchive(file, onProgress) {
