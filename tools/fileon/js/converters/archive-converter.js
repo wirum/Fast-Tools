@@ -2,7 +2,7 @@ import {
     downloadFile
 } from "../script.js";
 
-export async function convertArchive(file, format, onProgress) {
+export async function convertArchive(file, format, onProgress, shouldDownload = true) {
     const lowerName = file.name.toLowerCase();
     let extension = lowerName.split(".").pop();
 
@@ -82,10 +82,12 @@ export async function convertArchive(file, format, onProgress) {
         type: mimeType
     });
 
-    onProgress?.(90, "Preparing download...");
-    downloadFile(blob, outputName);
+    if (shouldDownload) {
+        onProgress?.(90, "Preparing download...");
+        downloadFile(blob, outputName);
+    }
 
-    return blob;
+    return { blob, filename: outputName };
 }
 
 async function readZip(file, onProgress) {

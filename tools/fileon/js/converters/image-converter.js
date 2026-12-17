@@ -1,19 +1,19 @@
 import { getFileType } from "../script.js";
 import { showError } from "../utils/errors.js";
 
-export function convertImage(file, format, onProgress) {
+export function convertImage(file, format, onProgress, shouldDownload = true) {
     const extension = file.name.split(".").pop().toLowerCase();
 
     if (extension === "svg" && format === "ico") {
-        return conversionSvgToICO(file, onProgress);
+        return conversionSvgToICO(file, onProgress, shouldDownload);
     }
 
     if (extension === "svg") {
-        return conversionSvgToImage(file, format, onProgress);
+        return conversionSvgToImage(file, format, onProgress, shouldDownload);
     }
 
     if (format === "ico") {
-        return conversionToICO(file, onProgress);
+        return conversionToICO(file, onProgress, shouldDownload);
     }
 
     return new Promise((resolve, reject) => {
@@ -47,23 +47,28 @@ export function convertImage(file, format, onProgress) {
                     reject(error);
                     return;
                 }
-                onProgress?.(90, "Preparing download...");
 
-                const link = document.createElement("a");
-                const fileURL = URL.createObjectURL(blob);
+                const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
-                link.href = fileURL;
-                link.download = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
+                if (shouldDownload) {
+                    onProgress?.(90, "Preparing download...");
 
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
+                    const link = document.createElement("a");
+                    const fileURL = URL.createObjectURL(blob);
 
-                setTimeout(() => {
-                    URL.revokeObjectURL(fileURL);
-                }, 1000);
+                    link.href = fileURL;
+                    link.download = filename;
 
-                resolve(blob);
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+
+                    setTimeout(() => {
+                        URL.revokeObjectURL(fileURL);
+                    }, 1000);
+                }
+
+                resolve({ blob, filename });
 
             }, mimeType);
         };
@@ -77,7 +82,7 @@ export function convertImage(file, format, onProgress) {
     });
 }
 
-function conversionSvgToImage(file, format, onProgress) {
+function conversionSvgToImage(file, format, onProgress, shouldDownload = true) {
     return new Promise((resolve, reject) => {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
@@ -112,23 +117,27 @@ function conversionSvgToImage(file, format, onProgress) {
                         return;
                     }
 
-                    onProgress?.(90, "Preparing download...");
+                    const filename = `${file.name.replace(/\.svg$/i, "")}.${format}`;
 
-                    const downloadURL = URL.createObjectURL(blob);
-                    const link = document.createElement("a");
+                    if (shouldDownload) {
+                        onProgress?.(90, "Preparing download...");
 
-                    link.href = downloadURL;
-                    link.download = `${file.name.replace(/\.svg$/i, "")}.${format}`;
+                        const downloadURL = URL.createObjectURL(blob);
+                        const link = document.createElement("a");
 
-                    document.body.appendChild(link);
-                    link.click();
-                    link.remove();
+                        link.href = downloadURL;
+                        link.download = filename;
 
-                    setTimeout(() => {
-                        URL.revokeObjectURL(downloadURL);
-                    }, 1000);
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
 
-                    resolve(blob);
+                        setTimeout(() => {
+                            URL.revokeObjectURL(downloadURL);
+                        }, 1000);
+                    }
+
+                    resolve({ blob, filename });
                 }, mimeType);
             } catch (error) {
                 URL.revokeObjectURL(imageURL);
@@ -146,7 +155,7 @@ function conversionSvgToImage(file, format, onProgress) {
     });
 }
 
-function conversionSvgToICO(file, onProgress) {
+function conversionSvgToICO(file, onProgress, shouldDownload = true) {
     return new Promise((resolve, reject) => {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
@@ -200,23 +209,27 @@ function conversionSvgToICO(file, onProgress) {
 
                 const icoBlob = await buildICO(images, onProgress);
 
-                onProgress?.(90, "Preparing download...");
+                const filename = `${file.name.replace(/\.svg$/i, "")}.ico`;
 
-                const downloadURL = URL.createObjectURL(icoBlob);
-                const link = document.createElement("a");
+                if (shouldDownload) {
+                    onProgress?.(90, "Preparing download...");
 
-                link.href = downloadURL;
-                link.download = `${file.name.replace(/\.svg$/i, "")}.ico`;
+                    const downloadURL = URL.createObjectURL(icoBlob);
+                    const link = document.createElement("a");
 
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
+                    link.href = downloadURL;
+                    link.download = filename;
 
-                setTimeout(() => {
-                    URL.revokeObjectURL(downloadURL);
-                }, 1000);
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
 
-                resolve(icoBlob);
+                    setTimeout(() => {
+                        URL.revokeObjectURL(downloadURL);
+                    }, 1000);
+                }
+
+                resolve({ blob: icoBlob, filename });
 
             } catch (error) {
                 reject(error);
@@ -282,7 +295,7 @@ async function buildICO(images, onProgress) {
     return icoBlob;
 }
 
-function conversionToICO(file, onProgress) {
+function conversionToICO(file, onProgress, shouldDownload = true) {
     return new Promise((resolve, reject) => {
         const image = new Image();
         const imageURL = URL.createObjectURL(file);
@@ -323,25 +336,26 @@ function conversionToICO(file, onProgress) {
 
                 const icoBlob = await buildICO(images, onProgress);
 
-                onProgress?.(90, "Preparing download...");
-                const link = document.createElement("a");
-                const fileURL = URL.createObjectURL(icoBlob);
+                const filename = `${file.name.split(".").slice(0, -1).join(".")}.ico`;
 
-                link.href = fileURL;
-                link.download = `${file.name.split(".").slice(0, -1).join(".")}.ico`;
+                if (shouldDownload) {
+                    onProgress?.(90, "Preparing download...");
+                    const link = document.createElement("a");
+                    const fileURL = URL.createObjectURL(icoBlob);
 
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
+                    link.href = fileURL;
+                    link.download = filename;
 
-                resolve(icoBlob);
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
 
-                setTimeout(() => {
-                    URL.revokeObjectURL(fileURL);
-                }, 1000);
-
+                    setTimeout(() => {
+                        URL.revokeObjectURL(fileURL);
+                    }, 1000);
+                }
                 URL.revokeObjectURL(imageURL);
-
+                resolve({ blob: icoBlob, filename });
             } catch (error) {
                 URL.revokeObjectURL(imageURL);
                 reject(error);

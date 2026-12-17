@@ -7,7 +7,7 @@ import {
     decodeText
 } from "../utils/text-decoder.js";
 
-export async function convertDocument(file, format, onProgress) {
+export async function convertDocument(file, format, onProgress, shouldDownload = true) {
     let content;
 
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
@@ -90,10 +90,12 @@ export async function convertDocument(file, format, onProgress) {
 
         const filename = `${file.name.split(".").slice(0, -1).join(".")}.txt`;
 
-        onProgress?.(90, "Preparing download...");
-        downloadFile(blob, filename);
+        if (shouldDownload) {
+            onProgress?.(90, "Preparing download...");
+            downloadFile(blob, filename);
+        }
 
-        return blob;
+        return { blob, filename };
     }
 
     if (format !== "pdf" && format !== "docx") {
@@ -123,10 +125,12 @@ export async function convertDocument(file, format, onProgress) {
 
         const filename = `${file.name.split(".").slice(0, -1).join(".")}.docx`;
 
-        onProgress?.(90, "Preparing download...");
-        downloadFile(blob, filename);
+        if (shouldDownload) {
+            onProgress?.(90, "Preparing download...");
+            downloadFile(blob, filename);
+        }
 
-        return blob;
+        return { blob, filename };
     }
 
     onProgress?.(75, "Generating PDF...");
@@ -201,10 +205,12 @@ export async function convertDocument(file, format, onProgress) {
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.pdf`;
 
-    onProgress?.(95, "Preparing download...");
-    downloadFile(blob, filename);
+    if (shouldDownload) {
+        onProgress?.(95, "Preparing download...");
+        downloadFile(blob, filename);
+    }
 
-    return blob;
+    return { blob, filename };
 }
 
 

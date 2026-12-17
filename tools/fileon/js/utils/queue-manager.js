@@ -14,6 +14,8 @@ export class QueueManager {
                 file: task.file,
                 converter: task.converter,
                 format: task.format,
+                output: null,
+                outputFilename: null,
                 fileInfo: task.fileInfo,
                 button: task.button,
                 status: "pending",
@@ -97,6 +99,8 @@ export class QueueManager {
         console.info("[FileOn][INFO] Retrying file conversion:", item.file.name, "Extension:", item.file.name.split(".").pop().toLowerCase(), "Size:", item.file.size, "bytes", "Converter:", item.converter.id, "Output format:", item.format, "Previous attempts:", item.attempts);
 
         item.status = "pending";
+        item.output = null;
+        item.outputFilename = null;
         item.progress = 0;
         item.error = null;
         item.message = "Waiting...";
@@ -170,6 +174,8 @@ export class QueueManager {
                     if (!(output instanceof Blob)) {
                         throw new Error("Conversion did not produce a valid output file.");
                     }
+
+                    item.output = output;
 
                     item.status = "completed";
                     item.progress = 100;

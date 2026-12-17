@@ -125,7 +125,7 @@ function createXML(data, tagName) {
     return `<${tagName}>${escapeXML(data ?? "")}</${tagName}>`;
 }
 
-export async function convertData(file, format, onProgress) {
+export async function convertData(file, format, onProgress, shouldDownload = true) {
     const extension = file.name.split(".").pop().toLowerCase();
 
     onProgress?.(5, "Reading data file...");
@@ -225,8 +225,10 @@ export async function convertData(file, format, onProgress) {
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
-    onProgress?.(90, "Preparing download...");
-    downloadFile(blob, filename);
+    if (shouldDownload) {
+        onProgress?.(90, "Preparing download...");
+        downloadFile(blob, filename);
+    }
 
     return blob;
 }

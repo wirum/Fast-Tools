@@ -308,9 +308,8 @@ export function setupFileUpload(converters) {
             });
 
             await queueManager.processQueue(async (item, onProgress) => {
-                return await item.converter.convert(item.file, item.format, onProgress);
+                return await item.converter.convert(item.file, item.format, onProgress, false);
             });
-
             returnPanel.hidden = false;
         } catch (error) {
             console.error("[FileOn][ERROR] Batch processing failed:", "Files:", groups.reduce((count, group) => count + group.files.length, 0), "Error:", error instanceof Error ? error.message : String(error || "Unknown error"));
