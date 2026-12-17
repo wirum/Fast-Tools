@@ -928,7 +928,7 @@ export function setupFileUpload(converters) {
         }
 
         queueManager.clear();
-        fileList.querySelectorAll(".file-info").forEach(fileInfo => fileInfo.remove());
+        fileList.querySelectorAll(".file-preview, .file-info").forEach(element => element.remove());
 
         if (validFiles.length >= 2) {
             createBatchGroups(validFiles);
@@ -968,17 +968,6 @@ export function setupFileUpload(converters) {
             const fileInfo = fileTemplateContent.querySelector(".file-info");
 
             const fileActions = fileInfo.querySelector(".file-actions");
-
-            const fileIcon = document.createElement("span");
-            const fileType = document.createElement("span");
-
-            fileIcon.className = "material-symbols-outlined";
-            fileIcon.textContent = "insert_drive_file";
-
-            fileType.className = "file-type";
-            fileType.textContent = "FILE";
-
-            filePreview.append(fileIcon, fileType);
 
             fileInfo.querySelector(".file-name").textContent = file.name;
             fileInfo.querySelector(".file-format").textContent = extension || "Unknown";
@@ -1090,7 +1079,10 @@ export function setupFileUpload(converters) {
                         } finally {
                             actionButtons.forEach(actionButton => {
                                 actionButton.disabled = false;
-                                actionButton.textContent = `Convert to ${actionButton.dataset.format.toUpperCase()}`;
+
+                                if (actionButton.dataset.format) {
+                                    actionButton.textContent = `Convert to ${actionButton.dataset.format.toUpperCase()}`;
+                                }
                             });
                         }
                     });

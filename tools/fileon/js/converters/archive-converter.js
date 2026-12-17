@@ -21,7 +21,25 @@ export async function convertArchive(file, format, onProgress) {
 
     let output, outputName, mimeType;
 
-    if (extension === "zip" && format === "tar.gz") {
+    if (extension === "tar" && format === "tar.gz") {
+        onProgress?.(30, "Compressing TAR archive...");
+
+        const tar = new Uint8Array(await file.arrayBuffer());
+        output = fflate.gzipSync(tar);
+
+        outputName = `${name}.tar.gz`;
+        mimeType = "application/gzip";
+    } else if (extension === "tar.gz" && format === "tar") {
+        onProgress?.(30, "Decompressing archive...");
+
+        const compressed = new Uint8Array(await file.arrayBuffer());
+        output = fflate.gunzipSync(compressed);
+
+        outputName = `${name}.tar`;
+        mimeType = "application/x-tar";
+    }
+
+    else if (extension === "zip" && format === "tar.gz") {
         const files = await readZip(file, onProgress);
 
         onProgress?.(50, "Creating TAR archive...");

@@ -72,8 +72,8 @@ const converters = [
         id: "compresseds",
         name: "Compressed files Converter",
         icon: "folder_zip",
-        formats: ["zip", "tar.gz"],
-        conversions: ["zip", "tar.gz"],
+        formats: ["zip", "tar", "tar.gz"],
+        conversions: ["zip", "tar", "tar.gz"],
         path: "pages/compresseds.html",
         convert: convertArchive
     }

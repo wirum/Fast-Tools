@@ -108,7 +108,7 @@
         - [x] Add mode selection between ZIP and UNZIP.
     - [x] Add a fileInfo like the other conversions
         
-- [ ] Convert TAR to TAR.GZ and TAR.GZ to TAR.
+- [x] Convert TAR to TAR.GZ and TAR.GZ to TAR.
 - [x] Support drag and drop.
 - [x] Extract archives.
 - [o] Download extracted files individually or all at once.
