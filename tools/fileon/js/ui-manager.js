@@ -458,6 +458,14 @@ export function setupFileUpload(converters) {
         batchContainer.innerHTML = "";
         hideImagePreview();
 
+        let totalFiles = 0;
+
+        batchGroups.forEach(group => {
+            totalFiles += group.files.length;
+        });
+
+        const isLargeBatch = totalFiles >= getFileWarningThreshold();
+
         batchGroups.forEach(group => {
             const groupElement = document.createElement("div");
             groupElement.classList.add("batch-group");
@@ -520,6 +528,18 @@ export function setupFileUpload(converters) {
             const filesContainer = document.createElement("div");
             filesContainer.classList.add("batch-group-files");
 
+            let groupFilesContainer = filesContainer;
+
+            if (isLargeBatch) {
+                const details = document.createElement("details");
+                details.classList.add("batch-group-details");
+
+                const summary = document.createElement("summary");
+                summary.textContent = `Show ${group.files.length} individual files`;
+
+                details.append(summary, filesContainer);
+                groupFilesContainer = details;
+            }
             group.files.forEach(file => {
                 const fileElement = document.createElement("div");
                 fileElement.classList.add("batch-file");
@@ -606,7 +626,7 @@ export function setupFileUpload(converters) {
                 fileElement.append(fileName, fileProgress, removeButton);
                 filesContainer.appendChild(fileElement);
             });
-            groupElement.append(header, conversion, filesContainer);
+            groupElement.append(header, conversion, groupFilesContainer);
             batchContainer.appendChild(groupElement);
         });
         startBatchButton.hidden = batchGroups.size === 0;

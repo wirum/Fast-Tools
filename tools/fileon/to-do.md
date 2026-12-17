@@ -116,11 +116,11 @@
 - [x] Review CSS rules
 
 ## Phase 11
-- [ ] Simplify queue display for large batches (100+ files).
-    - [ ] Group files by extension.
-    - [ ] Display the extension and total count instead of individual filenames.
-    - [ ] Preserve individual file information internally.
-    - [ ] Keep logs and download references intact.
+- [x] Simplify queue display for large batches (100+ files).
+    - [x] Group files by extension.
+    - [x] Display the extension and total count instead of individual filenames.
+    - [x] Preserve individual file information internally.
+    - [x] Keep logs and download references intact.
 - [ ] Improve batch download management.
     - [ ] Automatically package results into ZIP when a file type exceeds 35 files in a batch.
     - [ ] Generate separate ZIP files for each qualifying extension.
