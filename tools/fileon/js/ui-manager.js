@@ -4,6 +4,9 @@ import { validateFile } from "./utils/validation.js";
 import { getDeviceMemory, getFileWarningThreshold } from "./utils/device-memory.js";
 import { extractArchive, downloadExtractedFile, downloadExtractedFiles } from "./converters/archive-converter.js";
 
+// @ts-expect-error JSZip is loaded globally by the CDN script.
+const JSZip = window.JSZip;
+
 export function renderConverters(converters, currentPage, listSelector = ".conversion-list") {
     const conversionList = document.querySelector(listSelector);
 
@@ -90,6 +93,42 @@ export function setupFileUpload(converters) {
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
+
+    const zipModeButtons = document.querySelectorAll(".zip-mode");
+    const uploadTitle = fileUpload.querySelector("h3");
+    const uploadDescription = fileUpload.querySelector("p");
+
+    let zipMode = "zip";
+
+    zipModeButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            zipMode = button.dataset.mode;
+
+            const uploadContent = document.querySelector(".zip-upload-content");
+            uploadContent.classList.add("open");
+
+            zipModeButtons.forEach(btn => btn.classList.remove("active"));
+
+            zipModeButtons.forEach(modeButton => {
+                modeButton.classList.remove("button-primary", "active");
+                modeButton.classList.add("button-secondary");
+            });
+
+            button.classList.remove("button-secondary");
+            button.classList.add("button-primary", "active");
+
+            if (zipMode === "zip") {
+                uploadTitle.textContent = "Select files to compress";
+                uploadDescription.textContent = "Create a ZIP archive from your selected files.";
+                fileInput.accept = "";
+            } else {
+                uploadTitle.textContent = "Select ZIP archives";
+                uploadDescription.textContent = "Choose ZIP files to extract their contents.";
+                fileInput.accept = ".zip,application/zip";
+            }
+        });
+    });
+
     const fileList = document.querySelector(".file-list");
 
     const extractionResults = document.querySelector(".extraction-results");
@@ -592,11 +631,99 @@ export function setupFileUpload(converters) {
         const invalidFiles = [];
 
         for (const file of selectedFiles) {
-            const result = await validateFile(
-                file,
-                converters,
-                document.body.dataset.page
-            );
+            let result;
+
+            if (document.body.dataset.page === "zip-tool") {
+                const fileActions = fileInfo.querySelector(".file-actions");
+                const compressButton = document.createElement("button");
+
+                compressButton.classList.add("button", "button-secondary", "file-action");
+                compressButton.type = "button";
+                compressButton.textContent = "Compress";
+
+                fileActions.appendChild(compressButton);
+
+                compressButton.addEventListener("click", async () => {
+                    compressButton.disabled = true;
+                    compressButton.textContent = "Compressing...";
+
+                    const fileProgress = fileInfo.querySelector(".file-progress");
+                    const progressStatus = fileInfo.querySelector(".progress-status");
+                    const progressBar = fileInfo.querySelector(".progress-bar");
+
+                    fileProgress.hidden = false;
+                    progressStatus.textContent = "Preparing ZIP archive...";
+                    progressBar.value = 0;
+
+                    try {
+                        const zip = new JSZip();
+
+                        zip.file(file.name, file);
+
+                        const zipBlob = await zip.generateAsync(
+                            {
+                                type: "blob",
+                                compression: "DEFLATE",
+                                compressionOptions: { level: 6 }
+                            },
+                            metadata => {
+                                progressBar.value = metadata.percent;
+                                progressStatus.textContent = `Compressing... ${Math.round(metadata.percent)}%`;
+                            }
+                        );
+
+                        const downloadUrl = URL.createObjectURL(zipBlob);
+                        const link = document.createElement("a");
+
+                        link.href = downloadUrl;
+                        link.download = `${file.name.replace(/\.[^.]+$/, "")}.zip`; //ill just assume i undestand regex at this point
+                        link.click();
+
+                        URL.revokeObjectURL(downloadUrl);
+
+                        progressBar.value = 100;
+                        progressStatus.textContent = "ZIP archive created successfully!";
+                        compressButton.textContent = "Completed";
+
+                        returnPanel.hidden = false;
+                    } catch (error) {
+                        progressStatus.textContent = `Compression failed: ${error.message}`;
+
+                        showError(
+                            "Compression failed",
+                            "An error occurred while creating the ZIP archive.",
+                            error.message
+                        );
+
+                        compressButton.disabled = false;
+                        compressButton.textContent = "Compress";
+                    }
+                });
+
+                const lowerName = file.name.toLowerCase();
+
+                if (zipMode === "unzip") {
+                    result = {
+                        valid: lowerName.endsWith(".zip"),
+                        error: lowerName.endsWith(".zip") ? null : {
+                            title: "Invalid file format",
+                            message: "Only ZIP archives can be extracted.",
+                            details: `File received: ${file.name}`
+                        }
+                    };
+                } else {
+                    result = {
+                        valid: true,
+                        error: null
+                    };
+                }
+            } else {
+                result = await validateFile(
+                    file,
+                    converters,
+                    document.body.dataset.page
+                );
+            }
 
             if (!result.valid) {
                 invalidFiles.push(result);
@@ -626,6 +753,47 @@ export function setupFileUpload(converters) {
 
         if (validFiles.length === 0) {
             console.warn("[FileOn][WARN] File selection skipped: no valid files.");
+            return;
+        }
+
+        if (document.body.dataset.page === "zip-tool") {
+            queueManager.clear();
+
+            fileList.querySelectorAll(".file-info, .file-preview").forEach(element => {
+                element.remove();
+            });
+
+            validFiles.forEach(file => {
+                const fileTemplateContent = fileTemplate.content.cloneNode(true);
+
+                const filePreview = fileTemplateContent.querySelector(".file-preview");
+                const fileInfo = fileTemplateContent.querySelector(".file-info");
+
+                const fileIcon = document.createElement("span");
+                const fileType = document.createElement("span");
+
+                fileIcon.className = "material-symbols-outlined";
+                fileIcon.textContent = "insert_drive_file";
+
+                fileType.className = "file-type";
+                fileType.textContent = "FILE";
+
+                filePreview.append(fileIcon, fileType);
+
+                const lowerName = file.name.toLowerCase();
+                const extension = lowerName.includes(".") ? lowerName.split(".").pop() : "";
+
+                fileInfo.querySelector(".file-name").textContent = file.name;
+                fileInfo.querySelector(".file-format").textContent = extension || "Unknown";
+                fileInfo.querySelector(".file-size").textContent = formatSize(file.size);
+                fileInfo.querySelector(".file-mime").textContent = file.type || "Unknown";
+                fileInfo.querySelector(".file-date").textContent = new Date(file.lastModified).toLocaleString("en-US");
+
+                fileList.append(filePreview, fileInfo);
+            });
+
+            transitionToFileList();
+
             return;
         }
 

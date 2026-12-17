@@ -912,6 +912,50 @@ button:focus-visible,
     outline-offset: 3px;
 }
 
+.zip-mode-selector {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+    margin: 16px auto 0;
+    padding: 8px 12px;
+}
+
+.zip-upload-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    width: 100%;
+    max-height: 0;
+    padding: 0 16px;
+
+    opacity: 0;
+    overflow: hidden;
+    transform: translateY(-10px);
+
+    transition: max-height 0.4s ease, opacity 0.3s ease, transform 0.4s ease, padding 0.4s ease;
+}
+
+.zip-upload-content.open {
+    max-height: 300px;
+    padding: 24px 16px;
+
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body[data-page="zip-tool"] .file-upload {
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 0;
+    gap: 0;
+    padding: 0 1px 14px;
+}
+
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;

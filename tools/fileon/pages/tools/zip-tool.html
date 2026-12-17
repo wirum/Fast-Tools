@@ -115,19 +115,53 @@
 
                 </div>
 
+
+
                 <div class="file-upload">
 
-                    <span class="material-symbols-outlined upload-icon"> cloud_upload </span>
+                    <div class="zip-mode-selector">
+                        <button class="button button-primary zip-mode active" data-mode="zip" type="button"><span
+                                class="material-symbols-outlined">folder_zip</span>ZIP</button>
 
-                    <h3>Upload your files</h3>
+                        <button class="button button-secondary zip-mode" data-mode="unzip" type="button"><span
+                                class="material-symbols-outlined">folder_open</span>UN-ZIP</button>
+                    </div>
 
-                    <p>Drag and drop your files here or browse.</p>
+                    <div class="zip-upload-content">
 
-                    <button class="button button-primary select-files" type="button">
-                        Select files
-                    </button>
+                        <span class="material-symbols-outlined upload-icon">cloud_upload</span>
 
-                    <input class="file-input" type="file" multiple hidden>
+                        <h3>Upload your files</h3>
+
+                        <p>Drag and drop your files here or browse.</p>
+
+                        <button class="button button-primary select-files" type="button">
+                            Select files
+                        </button>
+
+                        <input class="file-input" type="file" multiple hidden>
+
+                    </div>
+
+                    <template id="file-template">
+                        <div class="file-preview"></div>
+
+                        <div class="file-info">
+                            <h3 class="file-name"></h3>
+
+                            <p>Format: <span class="file-format"></span></p>
+                            <p>Size: <span class="file-size"></span></p>
+                            <p>MIME type: <span class="file-mime"></span></p>
+                            <p>Last modified: <span class="file-date"></span></p>
+
+                            <div class="file-progress" hidden>
+                                <p class="progress-status">Waiting...</p>
+                                <progress class="progress-bar" value="0" max="100"></progress>
+                            </div>
+
+                            <div class="file-actions"></div>
+                        </div>
+                    </template>
 
                 </div>
 
