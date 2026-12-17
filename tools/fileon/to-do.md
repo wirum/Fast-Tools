@@ -111,7 +111,7 @@
 - [x] Convert TAR to TAR.GZ and TAR.GZ to TAR.
 - [x] Support drag and drop.
 - [x] Extract archives.
-- [o] Download extracted files individually or all at once.
+- [x] Download extracted files individually or all at once.
 
 - [x] Review CSS rules
 
@@ -158,3 +158,12 @@
     - Pass the corrected file to the selected converter.
     - Handle compound extensions such as `.tar.gz`.
     - Avoid automatic correction when format detection is inconclusive.
+
+
+- [ ] Direct Folder Extraction (File System Access API)
+    - Request permission to access a destination folder.
+    - Recreate the original directory structure.
+    - Write extracted files directly into their respective folders.
+    - Validate archive paths to prevent directory traversal.
+    - Add browser compatibility detection.
+    - Keep individual downloads as a fallback for unsupported browsers (e.g. Firefox).

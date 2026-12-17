@@ -1119,6 +1119,8 @@ export function setupFileUpload(converters) {
                                 throw new Error("No files found in the archive.");
                             }
 
+                            allExtractedFiles.push(...files);
+
                             for (const extractedFile of files) {
                                 const item = document.createElement("div");
                                 const name = document.createElement("span");
