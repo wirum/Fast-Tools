@@ -128,10 +128,10 @@
     - [x] Preserve original filenames inside ZIP archives.
 
 ## Phase 12
-- [ ] Image compression.
-    - [ ] Compress image files to reduce their size.
-    - [ ] Add compression quality options.
-    - [ ] Support batch image compression.
+- [x] Image compression.
+    - [x] Compress image files to reduce their size.
+    - [x] Add compression quality options.
+    - [x] Support batch image compression.
 
 - [ ] Add "Converted by FileOn" metadata to supported image formats
 

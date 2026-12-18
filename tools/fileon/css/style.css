@@ -1001,6 +1001,235 @@ body[data-page="zip-tool"] .zip-action {
     padding: 12px 32px;
 }
 
+body[data-page="compress-tool"] .compressor-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    width: 100%;
+    max-width: 800px;
+    margin: 24px auto 0;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: var(--bg-secondary);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+}
+
+body[data-page="compress-tool"] .compressor-panel:has(.file-list[hidden]) {
+    display: none;
+}
+
+
+body[data-page="compress-tool"] .compressor-panel .file-list {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 16px;
+    align-items: start;
+
+    margin: 0;
+    max-width: 100%;
+}
+
+body[data-page="compress-tool"] .file-list> :not(.file-preview):not(.file-info) {
+    display: none;
+}
+
+body[data-page="compress-tool"] .file-preview {
+    grid-column: 1;
+    height: 180px;
+    min-height: 0;
+}
+
+body[data-page="compress-tool"] .file-preview img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+body[data-page="compress-tool"] .file-preview-label {
+    display: none;
+}
+
+body[data-page="compress-tool"] .file-info {
+    grid-column: 2;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    align-content: start;
+}
+
+body[data-page="compress-tool"] .file-info h3,
+body[data-page="compress-tool"] .file-progress,
+body[data-page="compress-tool"] .file-actions {
+    grid-column: 1 / -1;
+}
+
+body[data-page="compress-tool"] .file-info h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body[data-page="compress-tool"] .file-info p {
+    white-space: nowrap;
+}
+
+body[data-page="compress-tool"] .file-info p span {
+    color: var(--text-primary);
+}
+
+body[data-page="compress-tool"] .conversion-settings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    box-sizing: border-box;
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+body[data-page="compress-tool"] .conversion-settings label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+body[data-page="compress-tool"] .compression-quality {
+    padding: 9px 12px;
+
+    background: var(--bg-accent-surface);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    outline: none;
+    cursor: pointer;
+}
+
+body[data-page="compress-tool"] .compression-quality:focus-visible {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+body[data-page="compress-tool"] .compression-format-notice {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+body[data-page="compress-tool"] .compression-estimate {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-align: left;
+}
+
+body[data-page="compress-tool"] .compression-estimate[hidden] {
+    display: none;
+}
+
+body[data-page="compress-tool"] .compression-estimate h3 {
+    grid-column: 1 / -1;
+
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+body[data-page="compress-tool"] .estimate-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 12px 14px;
+
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+body[data-page="compress-tool"] .estimate-item span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+body[data-page="compress-tool"] .estimate-item strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+body[data-page="compress-tool"] .estimate-item .estimate-output {
+    color: #22C55E;
+    font-size: 1.15rem;
+}
+
+body[data-page="compress-tool"] .estimate-item .estimate-reduction {
+    padding: 3px 9px;
+
+    background: #22C55E18;
+    color: #22C55E;
+
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+body[data-page="compress-tool"] .estimate-note {
+    grid-column: 1 / -1;
+
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+
+    color: var(--text-secondary);
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+body[data-page="compress-tool"] .conversion-actions {
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+    margin: 8px 0 0;
+}
+
+body[data-page="compress-tool"] .zip-action {
+    width: auto;
+    min-width: 180px;
+    padding: 11px 24px;
+}
+
+body[data-page="compress-tool"] .report-export {
+    display: none;
+}
+
+@media (max-width: 600px) {}
+
 @media (max-width: 900px) {
     .sidebar {
         width: 220px;
@@ -1029,6 +1258,17 @@ body[data-page="zip-tool"] .zip-action {
 
     main {
         flex-direction: column;
+    }
+
+    body[data-page="compress-tool"] .compressor-panel .file-list,
+    body[data-page="compress-tool"] .file-info,
+    body[data-page="compress-tool"] .compression-estimate {
+        grid-template-columns: 1fr;
+    }
+
+    body[data-page="compress-tool"] .file-preview,
+    body[data-page="compress-tool"] .file-info {
+        grid-column: 1;
     }
 
     .sidebar {

@@ -103,6 +103,7 @@ export function setupFileUpload(converters) {
     console.info("[FileOn][INFO] Device memory:", getDeviceMemory() || "unknown", "GB.");
     console.info("[FileOn][INFO] Memory warning threshold:", getFileWarningThreshold(), "files.");
 
+    const currentPage = document.body.dataset.page;
     const selectFiles = document.querySelector(".select-files");
     const fileInput = document.querySelector(".file-input");
     const fileUpload = document.querySelector(".file-upload");
@@ -115,6 +116,14 @@ export function setupFileUpload(converters) {
         zipAction.classList.add("start-batch");
     }
     const conversionActions = document.querySelector(".conversion-actions");
+    const conversionSettings = document.querySelector(".conversion-settings");
+
+    function setCompressionControlsVisible(visible) {
+        if (currentPage === "compress-tool") {
+            conversionSettings.hidden = !visible;
+            conversionActions.hidden = !visible;
+        }
+    }
 
     const uploadTitle = fileUpload.querySelector("h3");
     const uploadDescription = fileUpload.querySelector("p");
@@ -181,6 +190,8 @@ export function setupFileUpload(converters) {
 
     const returnPanel = document.querySelector(".return-panel");
     const returnHome = document.querySelector(".return-home");
+    const mainButton = document.querySelector(".nav-home");
+    const backButton = document.querySelector(".nav-back");
 
     const fileTemplate = document.querySelector("#file-template");
 
@@ -675,6 +686,7 @@ export function setupFileUpload(converters) {
                     }
 
                     if (group.files.length === 0) {
+                        setCompressionControlsVisible(false);
                         fileList.hidden = true;
                         fileList.classList.remove("fade-in");
 
@@ -714,6 +726,11 @@ export function setupFileUpload(converters) {
     }
 
     function transitionToFileList() {
+        if (currentPage !== "index") {
+            mainButton.hidden = true;
+
+        }
+        backButton.hidden = false;
         fileUpload.classList.add("fade-out");
         converterHeader.classList.add("fade-out");
 
@@ -793,10 +810,19 @@ export function setupFileUpload(converters) {
             );
         }
 
+        if (currentPage === "compress-tool") {
+            document.dispatchEvent(new CustomEvent("fileon:files-selected", {
+                detail: { files: validFiles }
+            }));
+        }
+
         if (validFiles.length === 0) {
+            setCompressionControlsVisible(false);
             console.warn("[FileOn][WARN] File selection skipped: no valid files.");
             return;
         }
+
+        setCompressionControlsVisible(true);
 
         if (document.body.dataset.page === "zip-tool") {
             queueManager.clear();
@@ -1104,7 +1130,7 @@ export function setupFileUpload(converters) {
                 filePreview.append(fileIcon, fileType);
             }
 
-            if (converter && converter.convert) {
+            if (converter && converter.convert && !(currentPage === "compress-tool" && converter.id === "image")) {
                 converter.conversions.forEach(format => {
                     if (format === extension) {
                         return;
@@ -1300,9 +1326,26 @@ export function setupFileUpload(converters) {
         handleFiles(event.dataTransfer.files);
     });
 
+    backButton.addEventListener("click", () => {
+        returnHome.click();
+    });
+
+
     returnHome.addEventListener("click", () => {
         queueManager.clear();
         batchGroups.clear();
+        setCompressionControlsVisible(false);
+        if (currentPage !== "index") {
+            mainButton.hidden = false;
+        }
+
+        backButton.hidden = true;
+
+        if (currentPage === "compress-tool") {
+            document.dispatchEvent(new CustomEvent("fileon:files-selected", {
+                detail: { files: [] }
+            }));
+        }
 
         fileList.querySelectorAll(".file-info").forEach(fileInfo => fileInfo.remove());
 
