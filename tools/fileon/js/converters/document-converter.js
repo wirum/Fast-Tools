@@ -135,6 +135,7 @@ export async function convertDocument(file, format, onProgress, shouldDownload =
 
     onProgress?.(75, "Generating PDF...");
     const pdfDoc = await PDFLib.PDFDocument.create();
+    pdfDoc.setProducer("FileOn");
 
     pdfDoc.registerFontkit(fontkit);
 

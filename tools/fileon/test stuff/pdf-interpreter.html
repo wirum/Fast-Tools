@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Interpreter</title>
+    <link rel="stylesheet" href="pdf-interpreter.css">
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="pdf-interpreter.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>PDF Interpreter</h1>
+        <p>Select a PDF to inspect its metadata. The file stays on your device and is not modified.</p>
+
+        <label for="pdf-file">PDF file</label>
+        <input id="pdf-file" type="file" accept=".pdf,application/pdf">
+
+        <p class="filename">Selected file: <span id="filename">No file selected</span></p>
+        <p id="status" role="status" aria-live="polite">Choose a PDF to inspect its metadata.</p>
+
+        <dl id="metadata" hidden>
+            <div class="metadata-row">
+                <dt>Title</dt>
+                <dd id="title"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Author</dt>
+                <dd id="author"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Subject</dt>
+                <dd id="subject"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Creator</dt>
+                <dd id="creator"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Producer</dt>
+                <dd id="producer"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Creation Date</dt>
+                <dd id="creation-date"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Modification Date</dt>
+                <dd id="modification-date"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Keywords</dt>
+                <dd id="keywords"></dd>
+            </div>
+        </dl>
+    </main>
+</body>
+
+</html>
