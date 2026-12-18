@@ -235,7 +235,6 @@ export async function generateHTMLReport(logs = conversionLogs) {
 
 export function setupReportExport() {
     const exportButtons = document.querySelectorAll(".export-report");
-    const reportExport = document.querySelector(".report-export");
 
     exportButtons.forEach(button => {
         button.addEventListener("click", async () => {

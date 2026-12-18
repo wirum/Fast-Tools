@@ -7,6 +7,10 @@ import { extractArchive, downloadExtractedFile, downloadExtractedFiles } from ".
 // @ts-expect-error JSZip is loaded globally by the CDN script.
 const JSZip = window.JSZip;
 
+function isToolPage(page) {
+    return page === "zip-tool" || page === "compress-tool";
+}
+
 export function renderConverters(converters, currentPage, listSelector = ".conversion-list") {
     const conversionList = document.querySelector(listSelector);
 
@@ -19,8 +23,8 @@ export function renderConverters(converters, currentPage, listSelector = ".conve
         button.addEventListener("click", () => {
             if (currentPage === "index") {
                 window.location.href = converter.path;
-            } else if (currentPage === "zip-tool") {
-                window.location.href = `../../${converter.path}`;
+            } else if (isToolPage(currentPage)) {
+                window.location.href = `../../../${converter.path}`;
             } else {
                 window.location.href = `../${converter.path}`;
             }
@@ -51,18 +55,18 @@ export function renderFileTools(fileTools, currentPage) {
         button.dataset.tool = tool.id;
 
         button.addEventListener("click", () => {
+            const targetPath = currentPage === "index"
+                ? tool.path
+                : isToolPage(currentPage)
+                    ? `../../../${tool.path}`
+                    : `../${tool.path}`;
+
             console.log({
                 currentPage,
                 toolPath: tool.path,
-                target: new URL(tool.path, window.location.href).href
+                target: new URL(targetPath, window.location.href).href
             });
-            if (currentPage === "index") {
-                window.location.href = tool.path;
-            } else if (currentPage === "zip-tool") {
-                window.location.href = `../../${tool.path}`;
-            } else {
-                window.location.href = `../${tool.path}`;
-            }
+            window.location.href = targetPath;
         });
 
         button.innerHTML = `

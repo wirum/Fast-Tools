@@ -82,6 +82,70 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
     });
 }
 
+
+export function compressImage(file, quality = 0.75, onProgress) {
+    return new Promise((resolve, reject) => {
+        const image = new Image();
+        const imageURL = URL.createObjectURL(file);
+
+        onProgress?.(10, "Loading image...");
+
+        image.onload = () => {
+            try {
+                onProgress?.(35, "Preparing image...");
+
+                const canvas = document.createElement("canvas");
+                const context = canvas.getContext("2d");
+
+                canvas.width = image.width;
+                canvas.height = image.height;
+
+                context.drawImage(image, 0, 0);
+
+                onProgress?.(60, "Compressing image...");
+
+                let mimeType = file.type;
+
+                if (mimeType === "image/png") {
+                    mimeType = "image/png";
+                } else if (mimeType === "image/webp") {
+                    mimeType = "image/webp";
+                } else {
+                    mimeType = "image/jpeg";
+                }
+
+                canvas.toBlob(blob => {
+                    URL.revokeObjectURL(imageURL);
+
+                    if (!blob) {
+                        reject(new Error("Failed to compress image."));
+                        return;
+                    }
+
+                    onProgress?.(100, "Compression completed.");
+
+                    const extension = mimeType.split("/")[1].replace("jpeg", "jpg");
+                    const filename = `${file.name.split(".").slice(0, -1).join(".")}.${extension}`;
+
+                    resolve({ blob, filename });
+                }, mimeType, quality);
+
+            } catch (error) {
+                URL.revokeObjectURL(imageURL);
+                reject(error);
+            }
+        };
+
+        image.onerror = () => {
+            URL.revokeObjectURL(imageURL);
+            reject(new Error("Failed to load image."));
+        };
+
+        image.src = imageURL;
+    });
+}
+
+
 function conversionSvgToImage(file, format, onProgress, shouldDownload = true) {
     return new Promise((resolve, reject) => {
         const image = new Image();
@@ -409,7 +473,50 @@ function setupImageConverter() {
     });
 }
 
-if (document.body.dataset.page === "images") {
-    setupImageConverter();
+export function setupCompressionTool() {
+    const compressButton = document.querySelector(".zip-action");
+    const fileInput = document.querySelector(".file-input");
+    const qualitySelect = document.querySelector(".compression-quality");
+
+    compressButton.addEventListener("click", async () => {
+        const files = fileInput.files;
+
+        if (files.length === 0) {
+            alert("Please select an image file.");
+            return;
+        }
+
+        const quality = Number(qualitySelect.value);
+
+        for (const file of files) {
+            try {
+                const output = await compressImage(file, quality);
+                const link = document.createElement("a");
+                const fileURL = URL.createObjectURL(output.blob);
+
+                link.href = fileURL;
+                link.download = output.filename;
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                setTimeout(() => {
+                    URL.revokeObjectURL(fileURL);
+                }, 1000);
+            } catch (error) {
+                showError(
+                    "Compression Error",
+                    error instanceof Error ? error.message : String(error || "Unknown error"),
+                    `File: ${file.name}`
+                );
+            }
+        }
+    });
 }
 
+const currentPage = document.body.dataset.page;
+
+if (currentPage === "images") {
+    setupImageConverter();
+}

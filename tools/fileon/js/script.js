@@ -6,7 +6,8 @@ import {
 } from "./ui-manager.js";
 
 import {
-    convertImage
+    convertImage,
+    setupCompressionTool
 } from "./converters/image-converter.js";
 
 import {
@@ -84,7 +85,13 @@ const fileTools = [
         id: "zip-tool",
         name: "Zip Tool",
         icon: "folder_zip",
-        path: "pages/tools/zip-tool.html"
+        path: "pages/tools/zip-tool/zip-tool.html"
+    },
+    {
+        id: "compress-tool",
+        name: "Image Compressor",
+        icon: "photo_size_select_small",
+        path: "pages/tools/compress-tool/compress-tool.html"
     }
 ];
 
@@ -135,3 +142,8 @@ renderFileTools(fileTools, currentPage);
 setupDropdown();
 setupFileUpload(converters);
 setupReportExport();
+
+console.log("Current page:", currentPage);
+if (currentPage === "compress-tool") {
+    setupCompressionTool();
+}
