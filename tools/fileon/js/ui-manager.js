@@ -310,6 +310,9 @@ export function setupFileUpload(converters) {
             await queueManager.processQueue(async (item, onProgress) => {
                 return await item.converter.convert(item.file, item.format, onProgress, false);
             });
+
+            await downloadBatchResults(groups);
+
             returnPanel.hidden = false;
         } catch (error) {
             console.error("[FileOn][ERROR] Batch processing failed:", "Files:", groups.reduce((count, group) => count + group.files.length, 0), "Error:", error instanceof Error ? error.message : String(error || "Unknown error"));
@@ -324,6 +327,64 @@ export function setupFileUpload(converters) {
     }
 
     startBatchButton.addEventListener("click", startBatch);
+
+    function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => {
+            URL.revokeObjectURL(url);
+        }, 1000);
+    }
+
+    async function downloadBatchResults(groups) {
+        for (const group of groups) {
+            const results = group.files
+                .map(file => queueManager.queue.find(item => item.file === file))
+                .filter(item => item && item.status === "completed" && item.output instanceof Blob && item.outputFilename);
+
+            if (results.length === 0) {
+                continue;
+            }
+
+            if (results.length > 35) {
+                const zip = new JSZip();
+                const usedNames = new Set();
+
+                results.forEach(item => {
+                    let filename = item.outputFilename;
+                    let name = filename;
+                    let counter = 1;
+
+                    while (usedNames.has(filename)) {
+                        const dotIndex = name.lastIndexOf(".");
+                        if (dotIndex > 0) {
+                            filename = `${name.slice(0, dotIndex)} (${counter})${name.slice(dotIndex)}`;
+                        } else {
+                            filename = `${name} (${counter})`;
+                        }
+                        counter++;
+                    }
+
+                    usedNames.add(filename);
+                    zip.file(filename, item.output);
+                });
+
+                const zipBlob = await zip.generateAsync({ type: "blob" });
+                downloadBlob(zipBlob, `fileon-${group.extension}.zip`);
+            } else {
+                results.forEach(item => {
+                    downloadBlob(item.output, item.outputFilename);
+                });
+            }
+        }
+    }
 
     queueManager.onUpdate = (queue) => {
         const removeButtons = document.querySelectorAll(".batch-file-remove");
@@ -596,8 +657,8 @@ export function setupFileUpload(converters) {
                     const queueItem = queueManager.queue.find(item => item.file === file);
 
                     if (queueItem && queueItem.status === "failed") {
-                        await queueManager.retryItem(queueItem, async (item, onProgress) => {
-                            return await item.converter.convert(item.file, item.format, onProgress);
+                        await queueManager.processQueue(async (item, onProgress) => {
+                            return await item.converter.convert(item.file, item.format, onProgress, false);
                         });
                         return;
                     }
@@ -1079,11 +1140,11 @@ export function setupFileUpload(converters) {
                                 progressStatus.textContent = status;
                             });
 
-                            if (!(output instanceof Blob)) {
+                            if (!output || !(output.blob instanceof Blob) || typeof output.filename !== "string" || !output.filename.trim()) {
                                 throw new Error("Conversion did not produce a valid output file.");
                             }
 
-                            console.info("[FileOn][INFO] File conversion final status:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Output size:", output.size, "bytes", "Converter:", converter.id, "Output format:", format, "Status: COMPLETED");
+                            console.info("[FileOn][INFO] File conversion final status:", file.name, "Extension:", extension, "Size:", file.size, "bytes", "Output size:", output.blob.size, "bytes", "Converter:", converter.id, "Output format:", format, "Status: COMPLETED");
                             progressStatus.textContent = `Conversion to ${format.toUpperCase()} completed!`;
                             progressBar.value = 100;
                             returnPanel.hidden = false;

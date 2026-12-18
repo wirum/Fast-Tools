@@ -101,7 +101,7 @@ export class QueueManager {
         item.status = "pending";
         item.output = null;
         item.outputFilename = null;
-        item.progress = 0;
+        item.progress = 0; s
         item.error = null;
         item.message = "Waiting...";
 
@@ -171,11 +171,12 @@ export class QueueManager {
                         item.message = status;
                         this.notifyUpdate();
                     });
-                    if (!(output instanceof Blob)) {
+                    if (!output || !(output.blob instanceof Blob) || typeof output.filename !== "string" || !output.filename.trim()) {
                         throw new Error("Conversion did not produce a valid output file.");
                     }
 
-                    item.output = output;
+                    item.output = output.blob;
+                    item.outputFilename = output.filename;
 
                     item.status = "completed";
                     item.progress = 100;
@@ -189,11 +190,11 @@ export class QueueManager {
                         attempt: item.attempts,
                         status: "COMPLETED",
                         inputSize: item.file.size,
-                        outputSize: output.size,
+                        outputSize: output.blob.size,
                         details: "Conversion successful"
                     });
 
-                    console.info("[FileOn][INFO] File conversion final status:", item.file.name, "Extension:", item.file.name.split(".").pop().toLowerCase(), "Size:", item.file.size, "bytes", "Output size:", output.size, "bytes", "Converter:", item.converter.id, "Output format:", item.format, "Status: COMPLETED", "Attempt:", item.attempts);
+                    console.info("[FileOn][INFO] File conversion final status:", item.file.name, "Extension:", item.file.name.split(".").pop().toLowerCase(), "Size:", item.file.size, "bytes", "Output size:", output.blob.size, "bytes", "Converter:", item.converter.id, "Output format:", item.format, "Status: COMPLETED", "Attempt:", item.attempts);
                     this.notifyUpdate();
                 } catch (error) {
                     item.status = "failed";

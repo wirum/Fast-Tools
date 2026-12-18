@@ -116,16 +116,16 @@
 - [x] Review CSS rules
 
 ## Phase 11
-- [x] Simplify queue display for large batches (100+ files).
+- [x] Simplify queue display for large batches ~~(100+ files).~~ Now it obeys the limit from phase 8 (i forgot the function name bruh)
     - [x] Group files by extension.
     - [x] Display the extension and total count instead of individual filenames.
     - [x] Preserve individual file information internally.
     - [x] Keep logs and download references intact.
-- [ ] Improve batch download management.
-    - [ ] Automatically package results into ZIP when a file type exceeds 35 files in a batch.
-    - [ ] Generate separate ZIP files for each qualifying extension.
-    - [ ] Keep individual downloads available for file types with 35 or fewer results.
-    - [ ] Preserve original filenames inside ZIP archives.
+- [x] Improve batch download management.
+    - [x] Automatically package results into ZIP when a file type exceeds 35 files in a batch.
+    - [x] Generate separate ZIP files for each qualifying extension.
+    - [x] Keep individual downloads available for file types with 35 or fewer results.
+    - [x] Preserve original filenames inside ZIP archives.
 
 ## Phase 12
 - [ ] Image compression.
