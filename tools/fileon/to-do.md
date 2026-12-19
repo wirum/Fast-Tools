@@ -133,7 +133,7 @@
     - [x] Add compression quality options.
     - [x] Support batch image compression.
 
-- [ ] Add "Converted by FileOn" metadata to supported formats
+- [x] Add "Converted by FileOn" metadata to supported formats
 
 ## Phase 13
 
