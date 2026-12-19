@@ -52,6 +52,10 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
                     blob = await addPNGMetadata(blob);
                 }
 
+                if (format === "jpg" || format === "jpeg") {
+                    blob = await addJPEGMetadata(blob);
+                }
+
                 const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
                 if (shouldDownload) {
@@ -86,6 +90,52 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
     });
 }
 
+async function addJPEGMetadata(blob) {
+    const data = new Uint8Array(await blob.arrayBuffer());
+
+    if (data[0] !== 0xFF || data[1] !== 0xD8) {
+        throw new Error("Invalid JPEG signature.");
+    }
+
+    const xmpIdentifier = new TextEncoder().encode(
+        "http://ns.adobe.com/xap/1.0/\0"
+    );
+
+    const xmpXML = `
+        <x:xmpmeta xmlns:x="adobe:ns:meta/">
+            <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+                <rdf:Description
+                    rdf:about=""
+                    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+                    xmp:CreatorTool="FileOn"/>
+            </rdf:RDF>
+        </x:xmpmeta>
+    `.trim();
+
+    const xmpData = new TextEncoder().encode(xmpXML);
+
+    const payload = new Uint8Array(xmpIdentifier.length + xmpData.length);
+
+    payload.set(xmpIdentifier);
+    payload.set(xmpData, xmpIdentifier.length);
+
+    const segmentLength = payload.length + 2;
+
+    if (segmentLength > 65535) {
+        throw new Error("JPEG metadata is too large.");
+    }
+
+    const segment = new Uint8Array(payload.length + 4);
+
+    segment[0] = 0xFF;
+    segment[1] = 0xE1;
+    segment[2] = (segmentLength >> 8) & 0xFF;
+    segment[3] = segmentLength & 0xFF;
+
+    segment.set(payload, 4);
+
+    return new Blob([data.slice(0, 2), segment, data.slice(2), { type: "image/jpeg" }]);
+}
 
 async function addPNGMetadata(blob) {
     const buffer = await blob.arrayBuffer();
@@ -312,6 +362,7 @@ export function compressImage(file, quality = 0.75, onProgress) {
 }
 
 
+
 function conversionSvgToImage(file, format, onProgress, shouldDownload = true) {
     return new Promise((resolve, reject) => {
         const image = new Image();
@@ -335,40 +386,53 @@ function conversionSvgToImage(file, format, onProgress, shouldDownload = true) {
 
                 let mimeType = `image/${format}`;
 
-                if (format === "jpg") {
+                if (format === "jpg" || format === "jpeg") {
                     mimeType = "image/jpeg";
                 }
-                canvas.toBlob(blob => {
+
+                canvas.toBlob(async blob => {
                     URL.revokeObjectURL(imageURL);
 
-                    if (!blob) {
-                        const error = new Error("Error converting SVG");
+                    try {
+                        if (!blob) {
+                            throw new Error("Error converting SVG");
+                        }
+
+                        if (format === "png") {
+                            blob = await addPNGMetadata(blob);
+                        }
+
+                        if (format === "jpg" || format === "jpeg") {
+                            blob = await addJPEGMetadata(blob);
+                        }
+
+                        const filename = `${file.name.replace(/\.svg$/i, "")}.${format}`;
+
+                        if (shouldDownload) {
+                            onProgress?.(90, "Preparing download...");
+
+                            const downloadURL = URL.createObjectURL(blob);
+                            const link = document.createElement("a");
+
+                            link.href = downloadURL;
+                            link.download = filename;
+
+                            document.body.appendChild(link);
+                            link.click();
+                            link.remove();
+
+                            setTimeout(() => {
+                                URL.revokeObjectURL(downloadURL);
+                            }, 1000);
+                        }
+
+                        resolve({ blob, filename });
+
+                    } catch (error) {
                         reject(error);
-                        return;
                     }
-
-                    const filename = `${file.name.replace(/\.svg$/i, "")}.${format}`;
-
-                    if (shouldDownload) {
-                        onProgress?.(90, "Preparing download...");
-
-                        const downloadURL = URL.createObjectURL(blob);
-                        const link = document.createElement("a");
-
-                        link.href = downloadURL;
-                        link.download = filename;
-
-                        document.body.appendChild(link);
-                        link.click();
-                        link.remove();
-
-                        setTimeout(() => {
-                            URL.revokeObjectURL(downloadURL);
-                        }, 1000);
-                    }
-
-                    resolve({ blob, filename });
                 }, mimeType);
+
             } catch (error) {
                 URL.revokeObjectURL(imageURL);
                 reject(error);
