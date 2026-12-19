@@ -113,6 +113,7 @@ export async function convertDocument(file, format, onProgress, shouldDownload =
         });
 
         const document = new docx.Document({
+            lastModifiedBy: "FileOn",
             sections: [
                 {
                     children: paragraphs

@@ -44,6 +44,10 @@ input[type="file"] {
     color: #a00000;
 }
 
+#detected-format {
+    overflow-wrap: anywhere;
+}
+
 #metadata {
     margin: 20px 0 0;
     border-top: 1px solid #ccc;
@@ -65,6 +69,37 @@ input[type="file"] {
     margin: 0;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
+}
+
+.field-value.populated {
+    color: #175c22;
+}
+
+.field-value.populated::before {
+    content: "Populated: ";
+    font-weight: bold;
+}
+
+.field-value.empty {
+    color: #666;
+    font-style: italic;
+}
+
+.field-value.unsupported {
+    color: #777;
+}
+
+#details-section {
+    margin-top: 24px;
+}
+
+#details-section h2 {
+    font-size: 1.1rem;
+}
+
+#details {
+    margin: 0;
+    border-top: 1px solid #ccc;
 }
 
 @media (max-width: 480px) {

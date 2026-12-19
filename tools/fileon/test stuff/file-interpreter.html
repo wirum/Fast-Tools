@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Interpreter</title>
+    <link rel="stylesheet" href="file-interpreter.css">
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.2"></script>
+    <script src="file-interpreter.js" defer></script>
+</head>
+
+<body>
+    <main>
+        <h1>File Interpreter</h1>
+        <p>Select a file to inspect its stored metadata. Processing stays in your browser; the file is not modified.</p>
+
+        <label for="pdf-file">File to inspect</label>
+        <input id="pdf-file" type="file">
+
+        <p class="filename">Selected file: <span id="filename">No file selected</span></p>
+        <p>Detected format: <strong id="detected-format">Not detected</strong></p>
+        <p id="status" role="status" aria-live="polite">Choose a file to inspect its metadata.</p>
+
+        <dl id="metadata" hidden>
+            <div class="metadata-row">
+                <dt>Title</dt>
+                <dd id="title" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Author</dt>
+                <dd id="author" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Subject</dt>
+                <dd id="subject" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Creator</dt>
+                <dd id="creator" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Producer</dt>
+                <dd id="producer" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Creation Date</dt>
+                <dd id="creation-date" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Modification Date</dt>
+                <dd id="modification-date" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Keywords</dt>
+                <dd id="keywords" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Software</dt>
+                <dd id="software" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Description</dt>
+                <dd id="description" class="field-value"></dd>
+            </div>
+            <div class="metadata-row">
+                <dt>Copyright</dt>
+                <dd id="copyright" class="field-value"></dd>
+            </div>
+        </dl>
+
+        <section id="details-section" hidden>
+            <h2>Format-specific data</h2>
+            <dl id="details"></dl>
+        </section>
+    </main>
+</body>
+
+</html>

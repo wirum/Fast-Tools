@@ -41,11 +41,15 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
             if (format === "jpg") {
                 mimeType = "image/jpeg";
             }
-            canvas.toBlob(blob => {
+            canvas.toBlob(async blob => {
                 if (!blob) {
                     const error = new Error("Falha ao converter a imagem");
                     reject(error);
                     return;
+                }
+
+                if (format === "png") {
+                    blob = await addPNGMetadata(blob);
                 }
 
                 const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
@@ -80,6 +84,137 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
         };
 
     });
+}
+
+
+async function addPNGMetadata(blob) {
+    const buffer = await blob.arrayBuffer();
+    const data = new Uint8Array(buffer);
+
+    const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+
+    for (let i = 0; i < signature.length; i++) {
+        if (data[i] !== signature[i]) {
+            throw new Error("Invalid PNG signature.");
+        }
+    }
+
+    function calculateCRC(bytes) {
+        let crc = 0xFFFFFFFF;
+
+        for (const byte of bytes) {
+            crc ^= byte;
+
+            for (let j = 0; j < 8; j++) {
+                if (crc & 1) {
+                    crc = (crc >>> 1) ^ 0xEDB88320;
+                } else {
+                    crc >>>= 1;
+                }
+            }
+        }
+
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function createTextChunk(keyword, value) {
+        const encoder = new TextEncoder();
+        const type = encoder.encode("tEXt");
+        const text = encoder.encode(`${keyword}\0${value}`);
+
+        const length = new Uint8Array(4);
+        new DataView(length.buffer).setUint32(0, text.length);
+
+        const crcInput = new Uint8Array(type.length + text.length);
+        crcInput.set(type);
+        crcInput.set(text, type.length);
+
+        const crc = new Uint8Array(4);
+        new DataView(crc.buffer).setUint32(0, calculateCRC(crcInput));
+
+        return new Uint8Array([
+            ...length,
+            ...type,
+            ...text,
+            ...crc
+        ]);
+    }
+
+    const metadataChunk = createTextChunk("Software", "FileOn");
+
+    const chunks = [];
+    let offset = 8;
+    let inserted = false;
+    let foundEnd = false;
+
+    while (offset < data.length) {
+        if (offset + 12 > data.length) {
+            throw new Error("Invalid PNG chunk structure.");
+        }
+
+        const view = new DataView(
+            data.buffer,
+            data.byteOffset + offset,
+            data.length - offset
+        );
+
+        const length = view.getUint32(0);
+        const chunkEnd = offset + 12 + length;
+
+        if (chunkEnd > data.length) {
+            throw new Error("Invalid PNG chunk length.");
+        }
+
+        const chunkType = String.fromCharCode(
+            data[offset + 4],
+            data[offset + 5],
+            data[offset + 6],
+            data[offset + 7]
+        );
+
+        if (chunkType === "tEXt" || chunkType === "iTXt") {
+            const chunkData = data.slice(offset + 8, offset + 8 + length);
+            const keywordEnd = chunkData.indexOf(0);
+
+            if (keywordEnd !== -1) {
+                const keyword = new TextDecoder().decode(
+                    chunkData.slice(0, keywordEnd)
+                );
+
+                if (keyword === "Software") {
+                    throw new Error("PNG already contains a Software metadata field.");
+                }
+            }
+        }
+
+        if (chunkType === "IDAT" && !inserted) {
+            chunks.push(metadataChunk);
+            inserted = true;
+        }
+
+        chunks.push(data.slice(offset, chunkEnd));
+
+        offset = chunkEnd;
+
+        if (chunkType === "IEND") {
+            foundEnd = true;
+
+            if (offset !== data.length) {
+                throw new Error("Unexpected data after PNG IEND chunk.");
+            }
+
+            break;
+        }
+    }
+
+    if (!foundEnd || !inserted) {
+        throw new Error("PNG is missing required IDAT or IEND chunks.");
+    }
+
+    return new Blob(
+        [data.slice(0, 8), ...chunks],
+        { type: "image/png" }
+    );
 }
 
 

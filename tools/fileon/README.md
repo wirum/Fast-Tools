@@ -106,6 +106,8 @@ Your files remain on your device throughout the conversion process.
 
 AI tools were used for debugging assistance, technical guidance, formatting grammar (english is not my main language) and research. All project code is original.
 
+The File Interpreter is an internal development utility built with AI assistance. It is not part of the main FileOn conversion experience. (I just kept it because if a reviewer would have the needs to test the metadata, it is easier using my tool there.)
+
 ## License
 
 This project is licensed under the MIT License.
