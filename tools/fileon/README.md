@@ -90,6 +90,21 @@ You can also access the live version:
 
 No installation or build process is currently required.
 
+## Running Regression Tests
+
+The Playwright regression suite lives in `tests/` and runs FileOn through a local static server. It covers initialization and file previews on all five converter pages, catches uncaught JavaScript errors, and exercises drag-and-drop on the text converter.
+
+Install Node.js, then run these commands from the repository root:
+
+```bash
+cd tools/fileon/tests
+npm ci
+npm run install:browsers
+npm test
+```
+
+The browser installation is only needed once per machine. Use `npm run test:headed` to watch the suite in Chromium.
+
 ## Observations
 
 - Large files and batch operations may require significant browser memory, depending on file size, format, and conversion complexity.
@@ -107,6 +122,13 @@ Your files remain on your device throughout the conversion process.
 AI tools were used for debugging assistance, technical guidance, formatting grammar (english is not my main language) and research. All project code is original.
 
 The File Interpreter is an internal development utility built with AI assistance. It is not part of the main FileOn conversion experience. (I just kept it because if a reviewer would have the needs to test the metadata, it is easier using my tool there.)
+
+## Special Thanks to
+
+- nichtnichtjemand
+- Lemion
+
+For helping me fix a critical issue on FileOnV2 ship.  
 
 ## License
 

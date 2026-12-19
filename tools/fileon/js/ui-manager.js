@@ -995,6 +995,11 @@ export function setupFileUpload(converters) {
 
                     zipAction.disabled = false;
                     zipAction.textContent = zipMode === "zip" ? "Compress files" : "Extract files";
+
+                    console.error("[FileOn][ERROR] Archive extraction failed:", error);
+                } finally {
+                    zipAction.disabled = false;
+                    zipAction.textContent = zipMode === "zip" ? "Compress files" : "Extract files";
                 }
             };
 
