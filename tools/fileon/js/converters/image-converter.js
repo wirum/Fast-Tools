@@ -56,6 +56,10 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
                     blob = await addJPEGMetadata(blob);
                 }
 
+                if (format === "webp") {
+                    blob = await addWebPMetadata(blob);
+                }
+
                 const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
                 if (shouldDownload) {
@@ -89,6 +93,89 @@ export function convertImage(file, format, onProgress, shouldDownload = true) {
 
     });
 }
+
+
+async function addWebPMetadata(blob) {
+    const data = new Uint8Array(await blob.arrayBuffer());
+
+    const signature = new TextDecoder().decode(data.slice(0, 4));
+    const format = new TextDecoder().decode(data.slice(8, 12));
+
+    if (signature !== "RIFF" || format !== "WEBP") {
+        throw new Error("Invalid WebP signature");
+    }
+
+    let offset = 12;
+
+    while (offset + 8 <= data.length) {
+        const chunkType = new TextDecoder().decode(
+            data.slice(offset, offset + 4)
+        );
+
+        const chunkSize = (
+            data[offset + 4] |
+            (data[offset + 5] << 8) |
+            (data[offset + 6] << 16) |
+            (data[offset + 7] << 24)
+        ) >>> 0;
+
+        if (chunkType === "XMP ") {
+            throw new Error("WebP already contains XMP metadata");
+        }
+
+        offset += 8 + chunkSize + (chunkSize % 2);
+    }
+
+    const xmpXML = `
+        <x:xmpmeta xmlns:x="adobe:ns:meta/">
+            <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+                <rdf:Description
+                    rdf:about=""
+                    xmlns:xmp="http://ns.adobe.com/xap/1.0/"
+                    xmp:CreatorTool="FileOn"/>
+            </rdf:RDF>
+        </x:xmpmeta>
+    `.trim();
+
+    const xmpData = new TextEncoder().encode(xmpXML);
+
+    const chunkHeader = new Uint8Array(8);
+    chunkHeader.set(new TextEncoder().encode("XMP "));
+
+    const chunkSize = xmpData.length;
+
+    chunkHeader[4] = chunkSize & 0xFF;
+    chunkHeader[5] = (chunkSize >> 8) & 0xFF;
+    chunkHeader[6] = (chunkSize >> 16) & 0xFF;
+    chunkHeader[7] = (chunkSize >> 24) & 0xFF;
+
+    const padding = chunkSize % 2
+        ? new Uint8Array([0])
+        : new Uint8Array();
+
+    const chunk = new Uint8Array(
+        chunkHeader.length + xmpData.length + padding.length
+    );
+
+    chunk.set(chunkHeader);
+    chunk.set(xmpData, chunkHeader.length);
+    chunk.set(padding, chunkHeader.length + xmpData.length);
+
+    const output = new Uint8Array(data.length + chunk.length);
+
+    output.set(data);
+    output.set(chunk, data.length);
+
+    const riffSize = output.length - 8;
+
+    output[4] = riffSize & 0xFF;
+    output[5] = (riffSize >> 8) & 0xFF;
+    output[6] = (riffSize >> 16) & 0xFF;
+    output[7] = (riffSize >> 24) & 0xFF;
+
+    return new Blob([output], { type: "image/webp" });
+}
+
 
 async function addJPEGMetadata(blob) {
     const data = new Uint8Array(await blob.arrayBuffer());
