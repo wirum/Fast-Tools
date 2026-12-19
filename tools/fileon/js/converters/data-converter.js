@@ -164,15 +164,35 @@ export async function convertData(file, format, onProgress, shouldDownload = tru
     }
 
     else if (format === "csv") {
-        if (!Array.isArray(data) || data.length === 0) {
-            throw new Error("CSV output requires a non-empty array.");
+        let records = data;
+
+        if (!Array.isArray(records) && records !== null && typeof records === "object") {
+            const arrayProperties = Object.entries(records).filter(([, value]) => Array.isArray(value));
+
+            if (arrayProperties.length > 1) {
+                throw new Error("CSV output is ambiguous: multiple arrays were found. Provide a root-level array or an object with exactly one array-valued property.");
+            }
+
+            if (arrayProperties.length === 1) {
+                records = arrayProperties[0][1];
+            } else {
+                throw new Error("CSV output requires a root-level array or an object with exactly one array-valued property.");
+            }
         }
 
-        if (typeof data[0] !== "object" || data[0] === null || Array.isArray(data[0])) {
-            throw new Error("Invalid data structure for CSV.");
+        if (!Array.isArray(records) || records.length === 0) {
+            throw new Error("CSV output requires a non-empty array of records.");
         }
 
-        const headers = Object.keys(data[0]);
+        if (typeof records[0] !== "object" || records[0] === null || Array.isArray(records[0])) {
+            throw new Error("CSV output requires each array item to be a record object.");
+        }
+
+        if (records.some(record => typeof record !== "object" || record === null || Array.isArray(record))) {
+            throw new Error("CSV output requires every array item to be a record object.");
+        }
+
+        const headers = Object.keys(records[0]);
 
         const escapeCSV = value => {
             const text = String(value ?? "");
@@ -184,9 +204,9 @@ export async function convertData(file, format, onProgress, shouldDownload = tru
             return text;
         };
 
-        const rows = data.map((entry, index) => {
-            if (index % Math.max(1, Math.ceil(data.length / 20)) === 0) {
-                onProgress?.(55 + (index / data.length) * 30, `Converting row ${index + 1} of ${data.length}...`);
+        const rows = records.map((entry, index) => {
+            if (index % Math.max(1, Math.ceil(records.length / 20)) === 0) {
+                onProgress?.(55 + (index / records.length) * 30, `Converting row ${index + 1} of ${records.length}...`);
             }
 
             return headers.map(header => {
@@ -230,5 +250,8 @@ export async function convertData(file, format, onProgress, shouldDownload = tru
         downloadFile(blob, filename);
     }
 
-    return blob;
+    return {
+        blob: blob,
+        filename: filename
+    };
 }
