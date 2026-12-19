@@ -21,8 +21,8 @@ Some conversions may have limits depending on the file and browser. Large files 
 
 1. Choose a converter from the menu.
 2. Select files or drag them into the upload area.
-3. Choose an output format.
-4. Start the conversion and download the result.
+3. Choose an output format or configure the tool, such as selecting ZIP/UN-ZIP mode or image-compression quality.
+4. Start the conversion or tool action and download the result.
 
 Use **Go back** to choose more files.
 
@@ -34,7 +34,9 @@ Clone the repository:
 git clone https://github.com/wirum/Fast-Tools.git
 ```
 
-Open `tools/fileon/index.html`. A local server, such as VS Code Live Server, is recommended.
+Serve the repository over HTTP using a local server, such as VS Code Live Server, then open `tools/fileon/index.html` through that server. Opening the file directly as a `file://` URL is not supported.
+
+Or you can run it by the domain, which is prefferable.
 
 [Open FileOn online](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
 
