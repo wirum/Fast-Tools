@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="icon" href="../../../assets/FileOn/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="../../assets/FileOn/favicon.ico" type="image/x-icon" />
 
     <link rel="stylesheet" href="../css/style.css" />
 
@@ -54,13 +54,27 @@
                 </div>
 
                 <div class="dropdown-content" id="conversion-content">
-
                     <div class="conversion-list"></div>
-
-
                 </div>
 
                 <p class="observation">Everything must be working now!</p>
+
+            </div>
+
+            <div class="file-tools">
+
+                <div class="dropdown-header" tabindex="0" role="button" aria-expanded="false"
+                    aria-controls="file-tools-content">
+
+                    <h2>File Tools</h2>
+
+                    <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+
+                </div>
+
+                <div class="dropdown-content" id="file-tools-content">
+                    <div class="file-tool-list"></div>
+                </div>
 
             </div>
 
@@ -72,10 +86,15 @@
                 <span class="material-symbols-outlined">menu</span>
             </button>
 
-            <a href="../index.html" class="button button-secondary" aria-label="Go back to the main page">
+            <a href="../index.html" class="button button-secondary nav-home" aria-label="Back to main menu">
+                <span class="material-symbols-outlined">door_back</span>
+                Main
+            </a>
+
+            <button class="button button-secondary nav-back" aria-label="Back to upload" hidden>
                 <span class="material-symbols-outlined">arrow_back</span>
                 Back
-            </a>
+            </button>
 
             <h2 class="workspace-title">Archive Conversions</h2>
 
@@ -111,7 +130,7 @@
 
                     <p>Drag and drop your files here or browse.</p>
 
-                    <button class="select-files" type="button">
+                    <button class="button button-primary select-files" type="button">
                         Select files
                     </button>
 
@@ -125,7 +144,7 @@
                     <div class="convert-more">
                         <h3>Need to convert more files?</h3>
 
-                        <button class="return-home" type="button">Go back</button>
+                        <button class="button button-primary return-home" type="button">Go back</button>
                     </div>
                 </div>
 
@@ -178,6 +197,33 @@
 
                 <div class="conversion-results" hidden></div>
 
+                <div class="extraction-results" hidden>
+
+                    <div class="extraction-header">
+                        <h3>Extracted files</h3>
+                    </div>
+
+                    <div class="extracted-file-list"></div>
+
+                </div>
+
+                <div class="report-export">
+                    <h3>Conversion Reports</h3>
+
+                    <button class="export-report" data-format="txt" type="button">
+                        Export TXT
+                    </button>
+
+                    <button class="export-report" data-format="csv" type="button">
+                        Export CSV
+                    </button>
+
+                    <button class="export-report" data-format="html" type="button">
+                        Export HTML
+                    </button>
+
+                </div>
+
             </div>
 
         </section>
@@ -190,7 +236,7 @@
 
         <div class="modal-actions">
 
-            <button class="close-settings" type="button"> Close </button>
+            <button class="button button-secondary close-settings" type="button"> Close </button>
 
         </div>
 
@@ -206,9 +252,9 @@
 
         <div class="modal-actions">
 
-            <button class="close-error" type="button"> Close </button>
+            <button class="button button-secondary close-error" type="button"> Close </button>
 
-            <button class="retry-conversion" type="button" hidden> Retry</button>
+            <button class="button button-secondary retry-conversion" type="button" hidden> Retry</button>
 
         </div>
 

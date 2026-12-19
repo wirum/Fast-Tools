@@ -31,7 +31,8 @@
     <title>Fileon</title>
 </head>
 
-<body>
+
+<body data-page="index">
 
     <header>
         <span class="material-symbols-outlined logo-icon">folder_open</span>
@@ -54,13 +55,27 @@
                 </div>
 
                 <div class="dropdown-content" id="conversion-content">
-
                     <div class="conversion-list"></div>
-
-
                 </div>
 
                 <p class="observation">Everything must be working now!</p>
+
+            </div>
+
+            <div class="file-tools">
+
+                <div class="dropdown-header" tabindex="0" role="button" aria-expanded="false"
+                    aria-controls="file-tools-content">
+
+                    <h2>File Tools</h2>
+
+                    <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+
+                </div>
+
+                <div class="dropdown-content" id="file-tools-content">
+                    <div class="file-tool-list"></div>
+                </div>
 
             </div>
 
@@ -69,12 +84,13 @@
         <section class="workspace">
 
             <button class="mobile-menu" type="button" aria-label="Open sidebar" aria-expanded="true">
-
                 <span class="material-symbols-outlined">menu</span>
-
-
             </button>
 
+            <button class="button button-secondary nav-back" aria-label="Back to upload" hidden>
+                <span class="material-symbols-outlined">arrow_back</span>
+                Back
+            </button>
 
             <h2 class="workspace-title">File Conversions</h2>
 
@@ -110,7 +126,7 @@
 
                     <p>Drag and drop your files here or browse.</p>
 
-                    <button class="select-files" type="button">
+                    <button class="button button-primary select-files" type="button">
                         Select files
                     </button>
 
@@ -118,13 +134,21 @@
 
                 </div>
 
-                <div class="file-list" hidden></div>
+                <div class="file-list" hidden>
+
+                    <div class="batch-groups"></div>
+
+                    <button class="button button-primary start-batch" type="button" hidden>
+                        Start Batch
+                    </button>
+
+                </div>
 
                 <div class="return-panel" hidden>
                     <div class="convert-more">
                         <h3>Need to convert more files?</h3>
 
-                        <button class="return-home" type="button">Go back</button>
+                        <button class="button button-primary return-home" type="button">Go back</button>
                     </div>
                 </div>
 
@@ -177,7 +201,34 @@
 
                 <div class="conversion-results" hidden></div>
 
-            </div>
+                <div class="extraction-results" hidden>
+                    <div class="extraction-header">
+                        <h3>Extracted files</h3>
+                    </div>
+
+                    <div class="extracted-file-list"></div>
+
+                    <button class="button button-primary download-all-extracted" type="button">
+                        Download All
+                    </button>
+                </div>
+
+                <div class="report-export">
+                    <h3>Conversion Reports</h3>
+
+                    <button class="export-report" data-format="txt" type="button">
+                        Export TXT
+                    </button>
+
+                    <button class="export-report" data-format="csv" type="button">
+                        Export CSV
+                    </button>
+
+                    <button class="export-report" data-format="html" type="button">
+                        Export HTML
+                    </button>
+
+                </div>
 
         </section>
 
@@ -189,7 +240,7 @@
 
         <div class="modal-actions">
 
-            <button class="close-settings" type="button"> Close </button>
+            <button class="button button-secondary close-settings" type="button"> Close </button>
 
         </div>
 
@@ -205,9 +256,9 @@
 
         <div class="modal-actions">
 
-            <button class="close-error" type="button"> Close </button>
+            <button class="button button-secondary close-error" type="button"> Close </button>
 
-            <button class="retry-conversion" type="button" hidden> Retry</button>
+            <button class="button button-secondary retry-conversion" type="button" hidden> Retry</button>
 
         </div>
 
@@ -217,7 +268,9 @@
 
         <p>&copy; 2026 FileOn - Made by Lucas</p>
 
-        <img src="../../assets/images/Brasil.svg" alt="Brasil">
+        <a href="test%20stuff/file-interpreter.html" aria-label="Open File Interpreter">
+            <img src="../../assets/images/Brasil.svg" alt="Brasil">
+        </a>
 
     </footer>
 

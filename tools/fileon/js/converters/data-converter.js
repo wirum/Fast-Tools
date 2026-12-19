@@ -92,8 +92,6 @@ function escapeXML(value) { //caracteres especiais
 
 
 function createXML(data, tagName) {
-    console.log("[FileOn] XML tag name:", tagName);
-
     if (!/^[a-zA-Z_][\w.:-]*$/.test(tagName)) {
         throw new Error(`Invalid XML tag name: ${tagName}`);
     }
@@ -127,17 +125,12 @@ function createXML(data, tagName) {
     return `<${tagName}>${escapeXML(data ?? "")}</${tagName}>`;
 }
 
-export async function convertData(file, format, onProgress) {
+export async function convertData(file, format, onProgress, shouldDownload = true) {
     const extension = file.name.split(".").pop().toLowerCase();
-
-    console.log("[FileOn] File received:", file.name);
-    console.log("[FileOn] File extension:", extension);
-    console.log("[FileOn] Output format:", format);
 
     onProgress?.(5, "Reading data file...");
     const content = await file.text()
     onProgress?.(20, "Parsing input data...");
-    console.log("[FileOn] Input content:", content.slice(0, 100));
 
     let data;
 
@@ -158,7 +151,6 @@ export async function convertData(file, format, onProgress) {
         throw new Error(`Unsupported input format: ${extension}`);
     }
 
-    console.log("[FileOn] Conversion data:", data);
     onProgress?.(50, "Preparing output...");
 
     let output;
@@ -172,15 +164,35 @@ export async function convertData(file, format, onProgress) {
     }
 
     else if (format === "csv") {
-        if (!Array.isArray(data) || data.length === 0) {
-            throw new Error("CSV output requires a non-empty array.");
+        let records = data;
+
+        if (!Array.isArray(records) && records !== null && typeof records === "object") {
+            const arrayProperties = Object.entries(records).filter(([, value]) => Array.isArray(value));
+
+            if (arrayProperties.length > 1) {
+                throw new Error("CSV output is ambiguous: multiple arrays were found. Provide a root-level array or an object with exactly one array-valued property.");
+            }
+
+            if (arrayProperties.length === 1) {
+                records = arrayProperties[0][1];
+            } else {
+                throw new Error("CSV output requires a root-level array or an object with exactly one array-valued property.");
+            }
         }
 
-        if (typeof data[0] !== "object" || data[0] === null || Array.isArray(data[0])) {
-            throw new Error("Invalid data structure for CSV.");
+        if (!Array.isArray(records) || records.length === 0) {
+            throw new Error("CSV output requires a non-empty array of records.");
         }
 
-        const headers = Object.keys(data[0]);
+        if (typeof records[0] !== "object" || records[0] === null || Array.isArray(records[0])) {
+            throw new Error("CSV output requires each array item to be a record object.");
+        }
+
+        if (records.some(record => typeof record !== "object" || record === null || Array.isArray(record))) {
+            throw new Error("CSV output requires every array item to be a record object.");
+        }
+
+        const headers = Object.keys(records[0]);
 
         const escapeCSV = value => {
             const text = String(value ?? "");
@@ -192,9 +204,9 @@ export async function convertData(file, format, onProgress) {
             return text;
         };
 
-        const rows = data.map((entry, index) => {
-            if (index % Math.max(1, Math.ceil(data.length / 20)) === 0) {
-                onProgress?.(55 + (index / data.length) * 30, `Converting row ${index + 1} of ${data.length}...`);
+        const rows = records.map((entry, index) => {
+            if (index % Math.max(1, Math.ceil(records.length / 20)) === 0) {
+                onProgress?.(55 + (index / records.length) * 30, `Converting row ${index + 1} of ${records.length}...`);
             }
 
             return headers.map(header => {
@@ -233,6 +245,13 @@ export async function convertData(file, format, onProgress) {
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.${format}`;
 
-    onProgress?.(90, "Preparing download...");
-    downloadFile(blob, filename);
+    if (shouldDownload) {
+        onProgress?.(90, "Preparing download...");
+        downloadFile(blob, filename);
+    }
+
+    return {
+        blob: blob,
+        filename: filename
+    };
 }

@@ -7,11 +7,7 @@ import {
     decodeText
 } from "../utils/text-decoder.js";
 
-export async function convertDocument(file, format, onProgress) {
-    console.log("[FileOn] File received:", file.name);
-    console.log("[FileOn] File extension:", file.name.split(".").pop().toLowerCase());
-    console.log("[FileOn] Output format:", format);
-
+export async function convertDocument(file, format, onProgress, shouldDownload = true) {
     let content;
 
     const isPdf = file.name.toLowerCase().endsWith(".pdf");
@@ -48,11 +44,6 @@ export async function convertDocument(file, format, onProgress) {
 
             const progress = 30 + (i / pdf.numPages) * 30;
             onProgress?.(progress, `Extracting page ${i} of ${pdf.numPages}...`);
-
-            console.log(textContent.items.slice(0, 15));
-
-            console.log("Página:", i);
-            console.log("Itens encontrados:", textContent.items.length);
 
             const items = textContent.items.filter(item => item.str !== undefined);
 
@@ -91,8 +82,6 @@ export async function convertDocument(file, format, onProgress) {
         onProgress?.(60, "File content extracted...");
     }
 
-    console.log("[FileOn] Input content:", content.slice(0, 100));
-
     onProgress?.(70, "Preparing output...");
     if (format === "txt") {
         const blob = new Blob([content], {
@@ -101,10 +90,12 @@ export async function convertDocument(file, format, onProgress) {
 
         const filename = `${file.name.split(".").slice(0, -1).join(".")}.txt`;
 
-        onProgress?.(90, "Preparing download...");
-        downloadFile(blob, filename);
+        if (shouldDownload) {
+            onProgress?.(90, "Preparing download...");
+            downloadFile(blob, filename);
+        }
 
-        return;
+        return { blob, filename };
     }
 
     if (format !== "pdf" && format !== "docx") {
@@ -122,6 +113,7 @@ export async function convertDocument(file, format, onProgress) {
         });
 
         const document = new docx.Document({
+            lastModifiedBy: "FileOn",
             sections: [
                 {
                     children: paragraphs
@@ -134,14 +126,17 @@ export async function convertDocument(file, format, onProgress) {
 
         const filename = `${file.name.split(".").slice(0, -1).join(".")}.docx`;
 
-        onProgress?.(90, "Preparing download...");
-        downloadFile(blob, filename);
+        if (shouldDownload) {
+            onProgress?.(90, "Preparing download...");
+            downloadFile(blob, filename);
+        }
 
-        return;
+        return { blob, filename };
     }
 
     onProgress?.(75, "Generating PDF...");
     const pdfDoc = await PDFLib.PDFDocument.create();
+    pdfDoc.setProducer("FileOn");
 
     pdfDoc.registerFontkit(fontkit);
 
@@ -212,8 +207,12 @@ export async function convertDocument(file, format, onProgress) {
 
     const filename = `${file.name.split(".").slice(0, -1).join(".")}.pdf`;
 
-    onProgress?.(95, "Preparing download...");
-    downloadFile(blob, filename);
+    if (shouldDownload) {
+        onProgress?.(95, "Preparing download...");
+        downloadFile(blob, filename);
+    }
+
+    return { blob, filename };
 }
 
 

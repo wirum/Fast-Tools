@@ -1,5 +1,4 @@
 export function showError(title, description, details = "") {
-    console.log("Error:", title, description, details);
     const errorModal = document.querySelector(".error-modal");
 
     errorModal.hidden = false;

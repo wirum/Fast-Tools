@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <title>FileOn - Conversion Report</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0F1423;
+            --bg-secondary: #151B2D;
+            --bg-surface: #1D2438;
+            --bg-accent-surface: #272F48;
+
+            --text-primary: #EEEDF2;
+            --text-secondary: #AEB4CC;
+
+            --accent: #FF8A7A;
+            --border: #FFFFFF0A;
+            --overlay: #00000066;
+
+            --success: #81C995;
+            --error: #D9534F;
+            --warning: #E8B86D;
+
+            --transition: 0.2s ease;
+        }
+
+        body {
+            font-family: "Google Sans Flex", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: 300;
+            font-style: normal;
+            font-variation-settings:
+                "slnt" 0,
+                "wdth" 100,
+                "ROND" 0;
+
+            min-height: 100vh;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .logo-icon {
+            color: var(--accent);
+            font-size: 28px;
+        }
+
+        header h1 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        main {
+            width: min(1200px, 100%);
+            margin: 0 auto;
+            padding: 36px 32px;
+        }
+
+        .report-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .report-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .report-header p {
+            margin-top: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .report-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 550;
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-header .material-symbols-outlined {
+            color: var(--accent);
+        }
+
+        .section-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .summary-card {
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .summary-card:hover {
+            background: var(--bg-surface);
+            border-color: var(--accent);
+        }
+
+        .summary-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .summary-card-header span:first-child {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 450;
+        }
+
+        .summary-card-header .material-symbols-outlined {
+            color: var(--accent);
+            font-size: 21px;
+        }
+
+        .summary-card strong {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .summary-card small {
+            display: block;
+            margin-top: 5px;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .summary-card.completed strong {
+            color: var(--success);
+        }
+
+        .summary-card.failed strong {
+            color: var(--error);
+        }
+
+        .summary-card.cancelled strong {
+            color: var(--warning);
+        }
+
+        .statistics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .statistic-card {
+            padding: 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+        }
+
+        .statistic-card span {
+            display: block;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        .statistic-card strong {
+            font-size: 1.2rem;
+            font-weight: 550;
+            overflow-wrap: anywhere;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th,
+        td {
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            font-weight: 550;
+            white-space: nowrap;
+        }
+
+        td {
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            font-weight: 350;
+        }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--bg-surface);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 550;
+            white-space: nowrap;
+        }
+
+        .status.completed {
+            background: #81C99518;
+            color: var(--success);
+        }
+
+        .status.failed {
+            background: #D9534F18;
+            color: var(--error);
+        }
+
+        .status.cancelled {
+            background: #E8B86D18;
+            color: var(--warning);
+        }
+
+        .status.processing {
+            background: #FF8A7A18;
+            color: var(--accent);
+        }
+
+        .empty-state {
+            padding: 35px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .empty-state .material-symbols-outlined {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 32px;
+        }
+
+        .footer {
+            padding: 18px 24px;
+            background: var(--bg-primary);
+            border-top: 2px solid var(--bg-secondary);
+            border-bottom: 2px solid var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 800px) {
+            main {
+                padding: 28px 20px;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 14px 16px;
+            }
+
+            header h1 {
+                font-size: 1.2rem;
+            }
+
+            main {
+                padding: 24px 16px;
+            }
+
+            .report-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 14px;
+            }
+
+            .summary-card strong {
+                font-size: 1.5rem;
+            }
+
+            .statistics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <span class="material-symbols-outlined logo-icon">folder_open</span>
+        <h1>FileOn</h1>
+    </header>
+
+    <main>
+
+        <section class="report-header">
+            <div>
+                <h2>Conversion Report</h2>
+                <p>Generated: {{GENERATED_AT}}</p>
+            </div>
+
+            <div class="report-badge">
+                <span class="material-symbols-outlined">analytics</span>
+                Processing Summary
+            </div>
+        </section>
+
+        <section class="section">
+
+            <div class="section-header">
+                <span class="material-symbols-outlined">monitoring</span>
+                <h3>Conversion Overview</h3>
+            </div>
+
+            <div class="summary-grid">
+
+                <article class="summary-card">
+                    <div class="summary-card-header">
+                        <span>Total Files</span>
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+                    <strong>{{TOTAL}}</strong>
+                    <small>Processed files</small>
+                </article>
+
+                <article class="summary-card completed">
+                    <div class="summary-card-header">
+                        <span>Completed</span>
+                        <span class="material-symbols-outlined">check_circle</span>
+                    </div>
+                    <strong>{{COMPLETED}}</strong>
+                    <small>Successful conversions</small>
+                </article>
+
+                <article class="summary-card failed">
+                    <div class="summary-card-header">
+                        <span>Failed</span>
+                        <span class="material-symbols-outlined">error</span>
+                    </div>
+                    <strong>{{FAILED}}</strong>
+                    <small>Unsuccessful conversions</small>
+                </article>
+
+                <article class="summary-card cancelled">
+                    <div class="summary-card-header">
+                        <span>Cancelled</span>
+                        <span class="material-symbols-outlined">cancel</span>
+                    </div>
+                    <strong>{{CANCELLED}}</strong>
+                    <small>Cancelled conversions</small>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-header">
+                <span class="material-symbols-outlined">database</span>
+                <h3>Processing Statistics</h3>
+            </div>
+
+            <div class="statistics-grid">
+
+                <article class="statistic-card">
+                    <span>Total Input Size</span>
+                    <strong>{{INPUT_SIZE}}</strong>
+                </article>
+
+                <article class="statistic-card">
+                    <span>Total Output Size</span>
+                    <strong>{{OUTPUT_SIZE}}</strong>
+                </article>
+
+            </div>
+
+        </section>
+
+        <section class="section">
+
+            <div class="section-header">
+                <span class="material-symbols-outlined">history</span>
+                <h3>Conversion History</h3>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Level</th>
+                            <th>File</th>
+                            <th>Conversion</th>
+                            <th>Attempt</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {{LOG_ROWS}}
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 FileOn - Made by Lucas</p>
+    </footer>
+
+</body>
+
+</html>

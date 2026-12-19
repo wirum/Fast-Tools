@@ -1,11 +1,13 @@
 import {
     renderConverters,
+    renderFileTools,
     setupDropdown,
     setupFileUpload
 } from "./ui-manager.js";
 
 import {
-    convertImage
+    convertImage,
+    setupCompressionTool
 } from "./converters/image-converter.js";
 
 import {
@@ -21,8 +23,14 @@ import {
 } from "./converters/data-converter.js";
 
 import {
-    convertArchive
+    convertArchive,
+    extractArchive,
+    downloadExtractedFile
 } from "./converters/archive-converter.js";
+
+import {
+    setupReportExport
+} from "./utils/conversion-report.js";
 
 const converters = [
     {
@@ -65,10 +73,25 @@ const converters = [
         id: "compresseds",
         name: "Compressed files Converter",
         icon: "folder_zip",
-        formats: ["zip", "tar.gz"],
-        conversions: ["zip", "tar.gz"],
+        formats: ["zip", "tar", "tar.gz"],
+        conversions: ["zip", "tar", "tar.gz"],
         path: "pages/compresseds.html",
         convert: convertArchive
+    }
+];
+
+const fileTools = [
+    {
+        id: "zip-tool",
+        name: "Zip Tool",
+        icon: "folder_zip",
+        path: "pages/tools/zip-tool/zip-tool.html"
+    },
+    {
+        id: "compress-tool",
+        name: "Image Compressor",
+        icon: "photo_size_select_small",
+        path: "pages/tools/compress-tool/compress-tool.html"
     }
 ];
 
@@ -107,8 +130,6 @@ export function downloadFile(blob, filename) {
     link.click();
     link.remove();
 
-    console.log("[FileOn] Conversion completed:", filename);
-
     setTimeout(() => {
         URL.revokeObjectURL(fileURL);
     }, 1000);
@@ -117,5 +138,12 @@ export function downloadFile(blob, filename) {
 const currentPage = document.body.dataset.page;
 
 renderConverters(converters, currentPage);
+renderFileTools(fileTools, currentPage);
 setupDropdown();
 setupFileUpload(converters);
+setupReportExport();
+
+console.log("Current page:", currentPage);
+if (currentPage === "compress-tool") {
+    setupCompressionTool();
+}

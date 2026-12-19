@@ -2,7 +2,7 @@ import {
     downloadFile
 } from "../script.js";
 
-export async function convertArchive(file, format, onProgress) {
+export async function convertArchive(file, format, onProgress, shouldDownload = true) {
     const lowerName = file.name.toLowerCase();
     let extension = lowerName.split(".").pop();
 
@@ -17,15 +17,29 @@ export async function convertArchive(file, format, onProgress) {
         name = file.name.slice(0, -(extension.length + 1));
     }
 
-    console.log("[FileOn] Archive received:", file.name);
-    console.log("[FileOn] Input format:", extension);
-    console.log("[FileOn] Output format:", format);
-
     onProgress?.(5, "Reading archive...");
 
     let output, outputName, mimeType;
 
-    if (extension === "zip" && format === "tar.gz") {
+    if (extension === "tar" && format === "tar.gz") {
+        onProgress?.(30, "Compressing TAR archive...");
+
+        const tar = new Uint8Array(await file.arrayBuffer());
+        output = fflate.gzipSync(tar);
+
+        outputName = `${name}.tar.gz`;
+        mimeType = "application/gzip";
+    } else if (extension === "tar.gz" && format === "tar") {
+        onProgress?.(30, "Decompressing archive...");
+
+        const compressed = new Uint8Array(await file.arrayBuffer());
+        output = fflate.gunzipSync(compressed);
+
+        outputName = `${name}.tar`;
+        mimeType = "application/x-tar";
+    }
+
+    else if (extension === "zip" && format === "tar.gz") {
         const files = await readZip(file, onProgress);
 
         onProgress?.(50, "Creating TAR archive...");
@@ -68,8 +82,12 @@ export async function convertArchive(file, format, onProgress) {
         type: mimeType
     });
 
-    onProgress?.(90, "Preparing download...");
-    downloadFile(blob, outputName);
+    if (shouldDownload) {
+        onProgress?.(90, "Preparing download...");
+        downloadFile(blob, outputName);
+    }
+
+    return { blob, filename: outputName };
 }
 
 async function readZip(file, onProgress) {
@@ -189,4 +207,45 @@ function readTar(tar, onProgress) {
         onProgress?.(15 + (offset / tar.length) * 35, "Extracting TAR archive...");
     }
     return files;
+}
+
+export function downloadExtractedFile(file) {
+    const blob = new Blob([file.content]);
+
+    downloadFile(blob, file.name);
+}
+
+export async function downloadExtractedFiles(files) {
+    if (!files.length) {
+        throw new Error("No extracted files available.");
+    }
+
+    for (let i = 0; i < files.length; i++) {
+        downloadExtractedFile(files[i]);
+
+        if (i < files.length - 1) {
+            await new Promise(resolve => setTimeout(resolve, 500));
+        }
+    }
+}
+
+export async function extractArchive(file, onProgress) {
+    const lowerName = file.name.toLowerCase();
+
+    onProgress?.(5, "Reading archive...");
+
+    if (lowerName.endsWith(".zip")) {
+        return await readZip(file, onProgress);
+    }
+
+    if (lowerName.endsWith(".tar.gz")) {
+        onProgress?.(15, "Decompressing archive...");
+
+        const compressed = new Uint8Array(await file.arrayBuffer());
+        const tar = fflate.gunzipSync(compressed);
+
+        return readTar(tar, onProgress);
+    }
+
+    throw new Error(`Unsupported archive format: ${file.name}`);
 }
