@@ -5,23 +5,29 @@
 }
 
 *:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 0px;
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 2px;
 }
 
 :root {
-    --bg-primary: #081222cc;
-    --bg-secondary: #0a1628;
-    --bg-surface: #11213a;
-    --bg-accent-surface: #192d4a;
+    --bg-primary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-secondary: #17263a;
+    --bg-surface: #22354c;
+    --bg-accent-surface: #2b4058;
 
+    --text-primary: #f0f5fa;
     --text-secondary: #b3c3d6;
 
-    --accent: #f2c35b;
-    --accent-light: #ffe0a0;
+    --text-dark-primary: #0f172a;
+    --text-dark-secondary: #475569;
 
-    --border: #29456a8c;
+    --accent: #d9bd78;
+    --accent-dark: #80652f;
+    --accent-light: #eee0b9;
 
+    --border: #e2e8ef;
+    --border-dark: #29456a8c;
     --holly: #c8323c;
 
     scrollbar-gutter: auto;
@@ -29,7 +35,7 @@
 
 body {
     background-color: var(--bg-primary);
-    color: var(--text-primary);
+    color: var(--text-dark-primary);
 
     font-family: "Google Sans Flex", sans-serif;
     font-optical-sizing: auto;
@@ -41,21 +47,19 @@ body {
         "ROND" 0;
 }
 
-/* flocos grandes, na frente */
 body::after {
     content: "";
     position: fixed;
     inset: 0;
     z-index: 1000;
     pointer-events: none;
-    /* não atrapalha os cliques */
     background-image:
-        radial-gradient(circle at 30px 40px, #fff 1.5px, transparent 2.5px),
-        radial-gradient(circle at 130px 110px, #fff 1px, transparent 2px),
-        radial-gradient(circle at 80px 220px, #fff 2px, transparent 3px);
+        radial-gradient(circle at 30px 40px, #8fa8ba 1.5px, transparent 2.5px),
+        radial-gradient(circle at 130px 110px, #8fa8ba 1px, transparent 2px),
+        radial-gradient(circle at 80px 220px, #8fa8ba 2px, transparent 3px);
     background-size: 210px 300px, 170px 300px, 290px 300px;
-    opacity: 0.35;
-    animation: neve 14s linear infinite;
+    opacity: 0.08;
+    animation: neve 18s linear infinite;
 }
 
 @keyframes neve {
@@ -73,17 +77,18 @@ header {
 }
 
 .main-hero {
+    color: var(--text-primary);
     background:
-        /* pinheiros e neve */
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23b9cfdd' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
+        /* pinheiros e neve branca para continuar no fundo */
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23ffffff' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
         /* estrelas */
         radial-gradient(circle at 20px 30px, #fff 1px, transparent 2px) 0 0 / 170px 190px,
         radial-gradient(circle at 90px 120px, #ffffff99 1px, transparent 2px) 0 0 / 230px 210px,
         /* aurora */
-        linear-gradient(168deg, transparent 12%, #3dffa833 28%, transparent 44%),
-        linear-gradient(168deg, transparent 32%, #35d6c524 46%, #8a6cff24 56%, transparent 70%),
+        linear-gradient(168deg, transparent 12%, #8eb8a522 28%, transparent 44%),
+        linear-gradient(168deg, transparent 32%, #86aaa01a 46%, #a59bb51a 56%, transparent 70%),
         /* céu */
-        linear-gradient(#050a18, #102a43);
+        linear-gradient(#111c2c, #263d50);
 }
 
 .hero {
@@ -103,7 +108,7 @@ header {
     background-color: var(--bg-surface);
     color: var(--accent);
 
-    border: 2px solid var(--border);
+    border: 2px solid var(--border-dark);
     border-radius: 20px;
 
     font-size: 0.85rem;
@@ -152,20 +157,20 @@ header {
 
 .hero .btn-primary {
     background-color: var(--accent);
-    color: var(--bg-primary);
+    color: var(--bg-secondary);
     border: 2px solid var(--accent);
 }
 
 .hero .btn-primary:hover {
     background-color: var(--accent);
-    color: var(--bg-primary);
+    color: var(--bg-secondary);
     filter: brightness(1.12);
 }
 
 .hero .btn-ghost {
     background-color: transparent;
     color: var(--text-primary);
-    border: 2px solid var(--border);
+    border: 2px solid var(--border-dark);
     text-decoration: none;
 }
 
@@ -190,7 +195,7 @@ header {
     background-color: var(--bg-surface);
     color: var(--text-primary);
 
-    border: 2px solid var(--border);
+    border: 2px solid var(--border-dark);
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 
@@ -199,7 +204,6 @@ header {
 
     transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
     animation: chip-float 6s ease-in-out infinite;
-    will-change: transform;
 }
 
 .hero-chip i {
@@ -209,6 +213,7 @@ header {
 
 .hero-chip:hover {
     border-color: var(--accent);
+    will-change: transform;
 }
 
 .chip-1 {
@@ -262,6 +267,11 @@ header {
         transition-duration: 0.01ms !important;
     }
 
+    body::after {
+        animation: none;
+        opacity: 0.05;
+    }
+
     .hero-chip {
         transform: rotate(var(--rot));
         will-change: auto;
@@ -270,52 +280,83 @@ header {
 
 .tools-section {
     padding: 100px 0;
+    background-color: var(--bg-primary);
+    color: var(--text-dark-primary);
 }
 
 .tools-section h2 {
     font-size: clamp(2.5rem, 5vw, 4rem);
     font-weight: 600;
+    color: var(--text-dark-primary);
 }
 
 .tool-card {
     height: 100%;
     padding: 28px;
 
-    background-color: var(--bg-primary);
+    background-color: var(--bg-card);
+    color: var(--text-dark-primary);
 
     border: 2px solid var(--border);
     border-radius: 12px;
-    transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 
     position: relative;
     overflow: hidden;
 }
 
-.tool-card:hover {
-    transform: translateY(-4px);
-    background-color: var(--bg-surface);
-    border-color: var(--accent);
-}
-
 .tool-card h3 {
     margin-top: 18px;
     font-weight: 500;
+    color: var(--text-dark-primary);
+}
+
+.tool-card h2,
+.tool-card h3,
+.tool-card p {
+    transition: color 0.35s ease;
 }
 
 .tool-card p {
-    color: var(--text-secondary);
+    color: var(--text-dark-secondary);
 }
 
 .tool-card a {
-    display: inline-block;
-    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent-dark);
+    font-weight: 500;
     text-decoration: none;
     transition: transform 0.25s ease, color 0.25s ease;
 }
 
 .tool-card a:hover {
     transform: translateX(8px);
-    font-weight: 500;
+    color: var(--text-dark-primary);
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    background-color: var(--bg-surface);
+    border-color: var(--accent);
+    color: var(--text-primary);
+}
+
+.tool-card:hover h2,
+.tool-card:hover h3 {
+    color: var(--text-primary);
+}
+
+.tool-card:hover p {
+    color: var(--text-secondary);
+}
+
+.tool-card:hover a {
+    color: var(--accent);
+}
+
+.tool-card:hover a:hover {
     color: var(--accent-light);
 }
 
@@ -342,12 +383,12 @@ header {
     font-size: 4.8rem;
     font-weight: bold;
 
-    color: var(--accent);
-    opacity: 0.09;
+    color: var(--accent-dark);
+    opacity: 0.18;
 
     pointer-events: none;
 
-    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.4s ease, color 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .calcify-art span,
@@ -364,7 +405,8 @@ header {
 .tool-card:hover .chrono-art,
 .tool-card:hover .graph-art,
 .tool-card:hover .fileon-art {
-    opacity: 0.16;
+    color: var(--accent);
+    opacity: 0.3;
 }
 
 .plus {
@@ -474,10 +516,10 @@ header {
     top: 50px;
     transform: translateY(-50%);
     font-size: 7rem;
-    color: var(--accent);
-    opacity: 0.09;
+    color: var(--accent-dark);
+    opacity: 0.18;
     pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.4s ease, color 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .sign-icon {
@@ -487,7 +529,8 @@ header {
 }
 
 .tool-card:hover .odd-art {
-    opacity: 0.16;
+    color: var(--accent);
+    opacity: 0.3;
 }
 
 .tool-card:hover .sign-icon {
@@ -515,18 +558,24 @@ header {
     transform: rotate(12deg) translate(18px, 20px);
 }
 
+.about-section {
+    color: var(--text-dark-primary);
+}
+
 .about-section h2 {
     font-weight: 600;
+    color: var(--text-dark-primary);
 }
 
 .about-section h3 {
     font-size: 1.2rem;
     font-weight: 300;
-    color: var(--text-secondary);
+    color: var(--text-dark-secondary);
 }
 
 footer {
     background-color: var(--bg-secondary);
+    color: var(--text-primary);
     margin-top: 5rem;
 }
 
@@ -535,7 +584,6 @@ footer::before {
     display: block;
     height: 14px;
     margin-top: -1rem;
-    /* encosta no topo, por causa do py-3 */
     margin-bottom: 1rem;
     background:
         radial-gradient(ellipse 4px 6px at 12px 8px, #ff5a5f 98%, transparent) 0 0 / 96px 14px repeat-x,
@@ -555,7 +603,7 @@ footer a:hover {
 }
 
 footer .border-bottom {
-    border-color: var(--border) !important;
+    border-color: var(--border-dark) !important;
 }
 
 footer img {
@@ -582,13 +630,26 @@ footer p {
 }
 
 .cmsoon {
-    background-color: var(--bg-accent-surface);
+    background-color: #ebf1f6;
 }
 
 .cmsoon h3,
 .cmsoon h2,
 .cmsoon h1,
+.cmsoon p,
 .cmsoon span {
+    color: var(--text-dark-secondary);
+}
+
+.cmsoon:hover {
+    background-color: var(--bg-accent-surface);
+}
+
+.cmsoon:hover h3,
+.cmsoon:hover h2,
+.cmsoon:hover h1,
+.cmsoon:hover p,
+.cmsoon:hover span {
     color: var(--text-secondary);
 }
 
@@ -596,9 +657,16 @@ footer p {
 .development h2,
 .development h1,
 .development span {
-    color: var(--accent);
+    color: var(--accent-dark);
 }
 
 .development .tool-status {
     font-weight: 600;
+}
+
+.development:hover h3,
+.development:hover h2,
+.development:hover h1,
+.development:hover span {
+    color: var(--accent);
 }
