@@ -83,7 +83,6 @@ header {
     background:
         /* pinheiros e neve branca para continuar no fundo */
         /* névoa de neve: suave em cima, branca embaixo */
-        linear-gradient(transparent, #ffffff1f 30%, #ffffff8c 70%, #fff) left bottom / 100% 90px no-repeat,
         /* pinheiros, sem a onda branca */
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23ffffff' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
         /* estrelas */
