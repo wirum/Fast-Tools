@@ -733,10 +733,13 @@ function clearAll() {
 
     resetEngine();
 
+
     input = 0;
     calchistory = [];
     howTo = [];
-    historytext = [""];
+    historytext = "";
+
+    localStorage.removeItem("history");
 }
 
 
@@ -769,15 +772,14 @@ function readOdd() {
 
 
 function verifyOdd() {
-    if (isNaN(oddeven)) {
-        document.getElementById("result2").innerText = "You forgot the value..";
+    if (!Number.isInteger(oddeven)) {
+        document.getElementById("result2").innerText = "Please enter a whole number!";
         return false;
     }
     else {
         return true;
     }
 }
-
 
 function oddOreven() {
     readOdd();
