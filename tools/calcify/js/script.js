@@ -767,7 +767,7 @@ function clearInput() {
 
 function readOdd() {
     oddeven = document.getElementById("OddOrEven").value;
-    oddeven = Number.parseFloat(oddeven);
+    oddeven = Number.parseFloat(oddeven.replace(",", "."));
 }
 
 
