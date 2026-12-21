@@ -21,7 +21,7 @@
 - [x] Create navigation
 - [x] Make responsive
 - [x] Define Terra visual identity
-- [-] Add Graph
+- [x] Add Graph
 
 ### Hub polish / Calcifiy
 
