@@ -1,32 +1,68 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
 
 :root {
-    --background: #101231;
-    --surface: #181C46;
+    --background: #081222;
+    --surface: #11213a;
 
-    --text: #E8ECFF;
-    --muted: #A7AEC9;
+    --text: #f7f3ea;
+    --muted: #b3c3d6;
 
-    --accent: #b5a2fc;
-    --border: #E8ECFF;
+    --accent: #f2c35b;
+    --border: #8fabc9;
+    --border-soft: #29456a8c;
 
-    --secondary: #E6D36A;
+    --secondary: #5fd38d;
 }
 
-
-main{
+main {
     display: flex;
     gap: 20px;
 }
 
-body{
-    background-color: var(--background);
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 8px 24px 100px;
+    box-sizing: border-box;
+
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23b9cfdd' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
+        radial-gradient(circle at 20px 30px, #fff 1px, transparent 2px) 0 0 / 170px 190px,
+        radial-gradient(circle at 90px 120px, #ffffff99 1px, transparent 2px) 0 0 / 230px 210px,
+        linear-gradient(168deg, transparent 8%, #3dffa826 18%, transparent 30%),
+        linear-gradient(168deg, transparent 22%, #35d6c51c 32%, #8a6cff1c 40%, transparent 52%),
+        linear-gradient(#050a18, #102a43);
+
     color: var(--text);
-    font-family: "Bricolage Grotesque", sans-serif;
+    font-family: "Google Sans Flex", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 200;
+    font-weight: 300;
     font-style: normal;
     font-variation-settings: "wdth" 100;
+}
+
+/* neve caindo */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' fill='none' stroke='white' stroke-width='1.2' stroke-linecap='round'%3E%3Cdefs%3E%3Cpath id='f' d='M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5'/%3E%3C/defs%3E%3Cuse href='%23f' x='40' y='60'/%3E%3Cuse href='%23f' x='270' y='30' opacity='.6'/%3E%3Cuse href='%23f' x='170' y='190' opacity='.8'/%3E%3Cuse href='%23f' x='350' y='260'/%3E%3Cuse href='%23f' x='80' y='330' opacity='.5'/%3E%3C/svg%3E") 0 0 / 600px 600px;
+    opacity: 0.25;
+    animation: neve 24s linear infinite;
+}
+
+@keyframes neve {
+    to {
+        background-position: 600px 1200px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
 }
 
 .badge {
@@ -37,27 +73,25 @@ body{
     color: var(--accent);
 }
 
-.result
-{
-    border: 2px solid var(--border);
-    border-radius: 5px;
+.result {
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
     margin-top: 0.5rem;
     width: fit-content;
     padding: 5px;
     min-width: 120px;
 }
 
-.Calculator , 
-.History
-{
-    border: 2px solid var(--border);
+.Calculator,
+.History {
+    background-color: var(--surface);
+    border: 2px solid var(--border-soft);
     padding: 24px;
-    border-radius: 18px;
+    border-radius: 12px;
     margin-bottom: 2rem;
 }
 
-.Calculator
-{
+.Calculator {
     flex: 2;
     position: relative;
 }
@@ -67,27 +101,25 @@ body{
     overflow-wrap: anywhere;
 }
 
-.HowTo
-{
+.HowTo {
     display: none;
     position: absolute;
     top: 75px;
     left: 35%;
     right: auto;
     padding: 20px;
-    border-radius: 15px;
+    background-color: var(--surface);
+    border: 2px solid var(--border-soft);
+    border-radius: 12px;
     margin-bottom: 2rem;
-
     overflow-y: auto;
     overflow-x: hidden;
 }
 
-.History
-{
+.History {
     flex: 1;
     max-height: 665px;
     overflow-y: auto;
-
     scrollbar-width: thin;
     scrollbar-color: var(--accent) transparent;
 }
@@ -95,75 +127,79 @@ body{
 .History::-webkit-scrollbar {
     width: 6px;
 }
+
 .History::-webkit-scrollbar-track {
     background: transparent;
     margin-block: 12px;
 }
+
 .History::-webkit-scrollbar-thumb {
     background: var(--border);
     border-radius: 999px;
 }
-.History::-webkit-scrollbar-thumb:hover{
+
+.History::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
 }
 
-input, button
-{
-    font-family: "Bricolage Grotesque", sans-serif;
+input,
+button {
+    font-family: "Google Sans Flex", sans-serif;
     font-optical-sizing: auto;
-    font-weight: 200;
+    font-weight: 300;
     font-style: normal;
     font-variation-settings: "wdth" 100;
     color: var(--text);
     background-color: var(--background);
-    border: 2px solid var(--border);
-    border-radius: 5px;
+    border: 2px solid var(--border-soft);
+    border-radius: 10px;
     padding: 10px 14px;
-}
-
-button, input
-{
     transition: 0.2s ease;
 }
 
-button:hover, input:hover
-{
-    color: var(--background);
-    background-color: var(--border);
+button:hover {
+    cursor: pointer;
+    color: var(--accent);
+    border-color: var(--accent);
     font-weight: 500;
 }
 
-button:hover
-{
-    cursor: pointer;
-}
-
-button:active
-{
+button:active {
     color: var(--accent);
     font-weight: 500;
 }
 
-input:focus
-{
-    cursor:text;
+input:hover,
+input:focus {
+    cursor: text;
+    border-color: var(--accent);
+}
+
+.calcify-button,
+.calcify-button:hover,
+.calcify-button:active {
+    color: var(--background);
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.calcify-button:hover {
+    filter: brightness(1.12);
 }
 
 button:focus-visible,
 input:focus-visible,
-a:focus-visible{
+a:focus-visible {
     outline: 3px solid var(--secondary);
     outline-offset: 3px;
 }
 
-
-.operators
-{
+.operators {
     margin: 0.2rem auto;
 }
 
-.mobile-keypad{
-    display:none;   
+.mobile-keypad {
+    display: none;
 }
 
 footer {
@@ -181,34 +217,30 @@ footer p {
     margin: 0;
 }
 
-
-@media (max-width: 600px) 
-{
-    main
-    {
+@media (max-width: 600px) {
+    main {
         display: block;
     }
-    .result
-    {
+
+    .result {
         width: 90%;
     }
-    input
-    {
+
+    input {
         margin-bottom: 0.5rem;
     }
-    .operators
-    {
+
+    .operators {
         align-items: center;
     }
+
     .mobile-keypad {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 8px;
-
         width: 100%;
         margin-top: 10px;
         margin-bottom: 12px;
-
         transition: 0.1s;
     }
 
@@ -219,13 +251,11 @@ footer p {
     .HowTo {
         position: static;
         box-sizing: border-box;
-        border: 2px solid var(--border);
-        border-radius: 16px;
         padding: 20px;
         margin-top: 20px;
         width: 100%;
     }
-    
+
     .key[data-value="+"],
     .key[data-value="-"],
     .key[data-value="/"],
@@ -234,8 +264,8 @@ footer p {
     .key[data-value="*"],
     .key[data-value="."],
     .key[data-value=")"],
-    .key[data-value="("]{
-        font-size: 1.4rem
+    .key[data-value="("] {
+        font-size: 1.4rem;
     }
 
     .key[data-value="0"],
@@ -247,30 +277,31 @@ footer p {
     .key[data-value="6"],
     .key[data-value="7"],
     .key[data-value="8"],
-    .key[data-value="9"]{
+    .key[data-value="9"] {
         font-weight: 400;
         font-size: large;
     }
 
-    .clear-button{
+    .clear-button {
         font-weight: 400;
         font-size: large;
     }
 
-    .delete-key{
+    .delete-key {
         font-weight: 400;
     }
 
-    .calcify-button{
+    .calcify-button {
         font-size: medium;
-    }    
+    }
+
     .key:active {
         transform: scale(0.96);
     }
 
     .input-row {
         display: flex;
-        gap:8px;
+        gap: 8px;
     }
 
     .input-row input {
