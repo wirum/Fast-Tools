@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="../calcify/css/style.css" />
+    <script src="../calcify/js/script.js"></script>
+    <script type="module" src="./tests/test-engine.js"></script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="../calcify/assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../calcify/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../calcify/assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="../calcify/assets/favicon/site.webmanifest">
+
+    <title>Hours Calculator</title>
+</head>
+
+<body>
+    <header>
+        <h1>
+            Hours
+            <span class="badge">Calculator</span>
+        </h1>
+    </header>
+
+    <main>
+        <div class="Calculator">
+            <p>Add hours!</p>
+
+            <input type="text" id="firstTime" placeholder="First time (HH:MM)">
+
+            <span>+</span>
+
+            <input type="text" id="secondTime" placeholder="Second time (HH:MM)">
+
+            <button onclick="addHours()">=</button>
+
+            <div class="result">
+                <h2 id="hoursResult">Enter two times</h2>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Calcify - Made by Lucas</p>
+        <img src="../../assets/images/Brasil.svg">
+    </footer>
+</body>
+
+</html>

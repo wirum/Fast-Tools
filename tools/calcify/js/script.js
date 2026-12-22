@@ -862,3 +862,46 @@ if (inputField && deleteKey) {
         }
     });
 }
+
+/*----------------------/
+/   HOURS CALCULATOR    /
+/----------------------*/
+
+let firstTime = 0;
+let secondTime = 0;
+
+function readHours() {
+    firstTime = document.getElementById("firstTime").value;
+    secondTime = document.getElementById("secondTime").value;
+}
+
+function verifyHours() {
+    const timeFormat = /^(\d+):([0-5]\d)$/;
+
+    if (!timeFormat.test(firstTime) || !timeFormat.test(secondTime)) {
+        document.getElementById("hoursResult").innerText = "Invalid time format!";
+        return false;
+    }
+
+    return true;
+}
+
+function addHours() {
+    readHours();
+
+    if (verifyHours()) {
+        const firstParts = firstTime.split(":");
+        const secondParts = secondTime.split(":");
+
+        const firstMinutes = Number(firstParts[0]) * 60 + Number(firstParts[1]);
+        const secondMinutes = Number(secondParts[0]) * 60 + Number(secondParts[1]);
+
+        const totalMinutes = firstMinutes + secondMinutes;
+
+        const hours = Math.floor(totalMinutes / 60);
+        const minutes = totalMinutes % 60;
+
+        document.getElementById("hoursResult").innerText =
+            `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+    }
+}
