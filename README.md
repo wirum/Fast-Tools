@@ -40,6 +40,16 @@ A simple number checker that determines whether an integer is odd or even.
 
 ![Odd or Even screenshot](assets/Odd/Current.png)
 
+### Hours calculator
+
+A basic calculator for hours.
+
+- Addition, Subtraction
+- 24hrs and 12hrs conversions
+- Timezone conversions
+
+![Hours calculator screenshot](assets/hours/Current.png)
+
 ### Graph
 
 A chart creation tool for building and customizing data visualizations.
