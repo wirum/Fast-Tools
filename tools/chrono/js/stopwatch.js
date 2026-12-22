@@ -18,15 +18,16 @@ let slowestLap = null;
 let lapElapsed = 0;
 let lapStartTime = 0;
 
-let currentTitle = null;
+let getCurrentTitle = () => null;
 let refreshTabOwner = () => { };
 
 export function isStopwatchRunning() {
     return isRunning;
 }
 
-export function setStopwatchCallbacks(callback) {
-    refreshTabOwner = callback;
+export function setStopwatchCallbacks(refreshCallback, titleCallback) {
+    refreshTabOwner = refreshCallback;
+    getCurrentTitle = titleCallback;
 }
 
 function checkLap(lap) {
@@ -117,7 +118,7 @@ function updateStopwatch() {
         lapTotal += Date.now() - lapStartTime;
 
         const formatted = formatDuration(total, true);
-        if (currentTitle === "stopwatch") {
+        if (getCurrentTitle() === "stopwatch") {
             document.title = `(${formatted.slice(0, -3)}) Stopwatch - Chrono`;
         }
     }
@@ -139,7 +140,7 @@ export function toggleStopwatch() {
         updateStopwatch();
         setButtonState(startButton, "play", "Start stopwatch");
 
-        if (currentTitle === "stopwatch") {
+        if (getCurrentTitle() === "stopwatch") {
             refreshTabOwner();
         }
     }

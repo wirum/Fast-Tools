@@ -7,6 +7,7 @@ let timerRemaining = 0;
 let timerEndTime = 0;
 let timerInterval = null;
 let timerRunning = false;
+let timerPaused = false;
 
 let getCurrentTitle = () => null;
 let refreshTabOwner = () => { };
@@ -18,19 +19,17 @@ export function setTimerCallbacks(refreshCallback, moduleCallback, titleCallback
     getCurrentTitle = titleCallback;
 }
 
-export function updateTimerDisplay() {
+function updateTimerDisplay() {
     const total = Math.round(timerRemaining * 1000);
     const formatted = formatDuration(total, true);
 
     document.getElementById("timerTime").textContent = formatted;
-
-    if (timerRunning && getCurrentTitle() === "timer") {
-        const titleTime = formatted.slice(0, -3);
-        document.title = `(${titleTime}) Timer - Chrono`;
+    if (getCurrentTitle() === "timer") {
+        document.title = `(${formatted.slice(0, -3)}) Timer - Chrono`;
     }
 }
 
-export function updateTimer() {
+function updateTimer() {
     const timeLeft = timerEndTime - Date.now();
 
     timerRemaining = Math.max(0, timeLeft / 1000);
@@ -38,6 +37,7 @@ export function updateTimer() {
 
     if (timeLeft <= 0) {
         playAlarm();
+        timerPaused = false;
         stopTimer();
     }
 }
@@ -47,9 +47,11 @@ function stopTimer() {
     timerInterval = null;
     timerRunning = false;
     setButtonState(document.getElementById("timerToggle"), "play", "Start timer");
+    refreshTabOwner();
 }
 
 function timerClear() {
+    timerPaused = false;
     stopTimer();
     timerInitial = 0;
     timerRemaining = 0;
@@ -62,6 +64,7 @@ function timerClear() {
 }
 
 export function timerReset() {
+    timerPaused = false;
     if (timerRunning) {
         stopTimer();
     }
@@ -79,6 +82,7 @@ export function timerToggle() {
     setActiveModule("timer");
     if (timerRunning) {
         timerRemaining = Math.max(0, (timerEndTime - Date.now()) / 1000);
+        timerPaused = timerRemaining > 0;
         stopTimer();
 
         if (getCurrentTitle() === "timer") {
@@ -89,6 +93,7 @@ export function timerToggle() {
         if (timerRemaining <= 0) {
             return;
         }
+        timerPaused = false;
         timerEndTime = Date.now() + timerRemaining * 1000;
         timerRunning = true;
         timerInterval = setInterval(updateTimer, 50);
@@ -100,6 +105,10 @@ export function timerToggle() {
 
 export function isTimerRunning() {
     return timerRunning;
+}
+
+export function isTimerPaused() {
+    return timerPaused;
 }
 
 export function setupTimerListeners() {
@@ -133,6 +142,9 @@ export function setupTimerListeners() {
 
             if (timerRunning) {
                 timerEndTime = Date.now() + timerRemaining * 1000;
+            } else if (timerPaused && timerRemaining === 0) {
+                timerPaused = false;
+                refreshTabOwner();
             }
 
             updateTimerDisplay();

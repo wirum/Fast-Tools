@@ -31,6 +31,7 @@ import {
     timerToggle,
     timerReset,
     isTimerRunning,
+    isTimerPaused,
     setupTimerListeners
 } from "./timer.js";
 
@@ -47,7 +48,7 @@ let pomodoroRunning = false;
 let pomodoroFocus = true;
 
 let currentTitle = null;
-setStopwatchCallbacks(refreshTabOwner);
+setStopwatchCallbacks(refreshTabOwner, () => currentTitle);
 let activeModule = "stopwatch";
 
 setTimerCallbacks(
@@ -239,6 +240,11 @@ function refreshTabOwner() {
     }
     else if (pomodoroRunning) {
         currentTitle = "pomodoro";
+    }
+    else if (isTimerPaused()) {
+        currentTitle = "timer";
+        const formatted = document.getElementById("timerTime").textContent;
+        document.title = `(${formatted.slice(0, -3)}) Timer - Chrono`;
     }
     else {
         currentTitle = null;
