@@ -1,0 +1,147 @@
+import { formatDuration, universalInputParser } from "./utils/time-utils.js";
+import { setButtonState } from "./utils/ui-utils.js";
+import { playAlarm } from "./utils/audio-utils.js";
+
+let timerInitial = 0;
+let timerRemaining = 0;
+let timerEndTime = 0;
+let timerInterval = null;
+let timerRunning = false;
+
+let getCurrentTitle = () => null;
+let refreshTabOwner = () => { };
+let setActiveModule = () => { };
+
+export function setTimerCallbacks(refreshCallback, moduleCallback, titleCallback) {
+    refreshTabOwner = refreshCallback;
+    setActiveModule = moduleCallback;
+    getCurrentTitle = titleCallback;
+}
+
+export function updateTimerDisplay() {
+    const total = Math.round(timerRemaining * 1000);
+    const formatted = formatDuration(total, true);
+
+    document.getElementById("timerTime").textContent = formatted;
+
+    if (timerRunning && getCurrentTitle() === "timer") {
+        const titleTime = formatted.slice(0, -3);
+        document.title = `(${titleTime}) Timer - Chrono`;
+    }
+}
+
+export function updateTimer() {
+    const timeLeft = timerEndTime - Date.now();
+
+    timerRemaining = Math.max(0, timeLeft / 1000);
+    updateTimerDisplay();
+
+    if (timeLeft <= 0) {
+        playAlarm();
+        stopTimer();
+    }
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerRunning = false;
+    setButtonState(document.getElementById("timerToggle"), "play", "Start timer");
+}
+
+function timerClear() {
+    stopTimer();
+    timerInitial = 0;
+    timerRemaining = 0;
+    timerEndTime = 0;
+    document.getElementById("timerSecondaryInput").value = '';
+    if (getCurrentTitle() === "timer") {
+        refreshTabOwner();
+    }
+    updateTimerDisplay();
+}
+
+export function timerReset() {
+    if (timerRunning) {
+        stopTimer();
+    }
+
+    timerRemaining = timerInitial;
+
+    if (getCurrentTitle() === "timer") {
+        refreshTabOwner();
+    }
+
+    updateTimerDisplay();
+}
+
+export function timerToggle() {
+    setActiveModule("timer");
+    if (timerRunning) {
+        timerRemaining = Math.max(0, (timerEndTime - Date.now()) / 1000);
+        stopTimer();
+
+        if (getCurrentTitle() === "timer") {
+            refreshTabOwner();
+        }
+    }
+    else {
+        if (timerRemaining <= 0) {
+            return;
+        }
+        timerEndTime = Date.now() + timerRemaining * 1000;
+        timerRunning = true;
+        timerInterval = setInterval(updateTimer, 50);
+        setButtonState(document.getElementById("timerToggle"), "pause", "Pause timer");
+        refreshTabOwner();
+    }
+    updateTimerDisplay();
+}
+
+export function isTimerRunning() {
+    return timerRunning;
+}
+
+export function setupTimerListeners() {
+    const timerSet = document.getElementById("timerSet");
+
+    timerSet.addEventListener("click", () => {
+        const input = document.getElementById("timerSecondaryInput").value;
+        let seconds = universalInputParser(input);
+
+        if (seconds === null || seconds <= 0) {
+            return;
+        }
+
+        setActiveModule("timer");
+        timerRemaining = seconds;
+        timerInitial = seconds;
+
+        if (timerRunning) {
+            timerEndTime = Date.now() + timerRemaining * 1000;
+        }
+
+        updateTimerDisplay();
+    });
+
+    const minuteButtons = document.querySelectorAll("[data-minutes]");
+
+    minuteButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            timerRemaining = Math.max(0, timerRemaining + Number(button.dataset.minutes) * 60);
+            timerInitial = Math.max(0, timerInitial + Number(button.dataset.minutes) * 60);
+
+            if (timerRunning) {
+                timerEndTime = Date.now() + timerRemaining * 1000;
+            }
+
+            updateTimerDisplay();
+        });
+    });
+
+    document.getElementById("timerToggle").addEventListener("click", timerToggle);
+
+    document.getElementById("timerReset").addEventListener("click", timerReset);
+
+    document.getElementById("timerClear").addEventListener("click", timerClear);
+}

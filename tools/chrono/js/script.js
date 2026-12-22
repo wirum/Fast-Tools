@@ -1,30 +1,40 @@
-let isRunning = false;
-let startTime = 0;
-let elapsed = 0;
-let intervalId = null;
+import {
+    formatDuration,
+    universalInputParser
+} from "./utils/time-utils.js";
 
-let lapHistory = [];
-let lapCount = 0;
-let fastestLap = null;
-let slowestLap = null;
+import {
+    renderIcons,
+    setButtonState
+} from "./utils/ui-utils.js";
 
-let lapElapsed = 0;
-let lapStartTime = 0;
-let currentLapTime = 0;
+import {
+    playAlarm
+} from "./utils/audio-utils.js";
 
-const lapTimeDisplay = document.getElementById("lapTimeDisplay");
-const timeDisplay = document.getElementById("timeDisplay");
-const startButton = document.getElementById("start");
+import "./clock.js";
 
-const savedLaps = localStorage.getItem("chronoLapHistory");
+import "./seasonal.js";
+
+import {
+    toggleStopwatch,
+    resetStopwatch,
+    markLap,
+    toggleLapHistory,
+    setStopwatchCallbacks,
+    restoreLapHistory,
+    isStopwatchRunning
+} from "./stopwatch.js";
+
+import {
+    setTimerCallbacks,
+    timerToggle,
+    timerReset,
+    isTimerRunning,
+    setupTimerListeners
+} from "./timer.js";
+
 const savedPomodoro = localStorage.getItem("chronoPomodoroState");
-
-let timerInitial = 0;
-let timerRemaining = 0;
-let timerEndTime = 0;
-let timerInterval = null;
-let isTimerRunning = false;
-const timerSet = document.getElementById("timerSet");
 
 let pomodoroFocusTime = 25 * 60; //25m * 60 = 1500 segundos
 let pomodoroBreakTime = 5 * 60; // 5m * 60 = 300s
@@ -37,7 +47,18 @@ let pomodoroRunning = false;
 let pomodoroFocus = true;
 
 let currentTitle = null;
+setStopwatchCallbacks(refreshTabOwner);
 let activeModule = "stopwatch";
+
+setTimerCallbacks(
+    refreshTabOwner,
+    (module) => {
+        activeModule = module;
+    },
+    () => currentTitle
+);
+
+setupTimerListeners();
 
 const setAlarm = document.getElementById("setAlarm");
 const clearAlarmButton = document.getElementById("clearAlarm");
@@ -50,50 +71,9 @@ let alarmInterval = null;
 const alarmShortcuts = document.querySelectorAll(".alarmShortcuts button")
 
 renderIcons();
-updateTime();
 
-setInterval(updateTime, 1000);
+restoreLapHistory();
 
-function updateTime() {
-    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-
-    const now = new Date();
-    const locale = navigator.language;
-
-    const formatter = new Intl.DateTimeFormat(locale, { timeZone: timeZone, timeZoneName: "longGeneric" });
-
-    const parts = formatter.formatToParts(now);
-
-    const zonePart = parts.find(part => part.type === "timeZoneName");
-
-    const timeZoneLabel = zonePart ? zonePart.value : timeZone;
-
-    document.getElementById("clock-time").innerText = now.toLocaleTimeString(locale, { hourCycle: "h23" });
-    document.getElementById("date").innerText = now.toLocaleDateString(locale);
-    document.getElementById("timezone").innerText = timeZoneLabel;
-}
-
-if (savedLaps) {
-    try {
-        const parsed = JSON.parse(savedLaps);
-
-        if (Array.isArray(parsed) && parsed.length > 0) {
-            lapHistory = parsed;
-            lapCount = lapHistory.length;
-            fastestLap = Math.min(...lapHistory.map(lap => lap.time));
-            slowestLap = Math.max(...lapHistory.map(lap => lap.time));
-            renderLapHistory();
-
-            document.querySelector(".lapDisplay").style.display = "flex";
-            document.querySelector(".lapDisplay").classList.add("collapsed");
-            document.getElementById("toggleLaps").setAttribute("aria-expanded", "false");
-        }
-    }
-    catch {
-        console.error("savedLaps inválido");
-    }
-
-}
 if (savedPomodoro) //blitz SINISTRA (passa NADA mlk)
 {
     try {
@@ -160,360 +140,6 @@ if (savedPomodoro) //blitz SINISTRA (passa NADA mlk)
 
         localStorage.removeItem("chronoPomodoroState");
     }
-}
-
-function toggleStopwatch() {
-    const now = Date.now();
-    activeModule = "stopwatch";
-
-    if (isRunning) {
-        elapsed += now - startTime;
-        lapElapsed += now - lapStartTime;
-        isRunning = false;
-        clearInterval(intervalId);
-        updateStopwatch();
-        setButtonState(startButton, "play", "Start stopwatch");
-
-        if (currentTitle === "stopwatch") {
-            refreshTabOwner();
-        }
-    }
-    else {
-        startTime = now;
-        lapStartTime = now;
-        isRunning = true;
-        intervalId = setInterval(updateStopwatch, 50);
-        setButtonState(startButton, "pause", "Pause stopwatch");
-        refreshTabOwner();
-    }
-}
-
-function updateStopwatch() {
-    let total = 0;
-    let lapTotal = lapElapsed;
-    if (isRunning) {
-        total = elapsed + (Date.now() - startTime);
-        lapTotal += Date.now() - lapStartTime;
-
-        const formatted = formatDuration(total, true);
-        if (currentTitle === "stopwatch") {
-            document.title = `(${formatted.slice(0, -3)}) Stopwatch - Chrono`;
-        }
-    }
-    else {
-        total = elapsed;
-    }
-    timeDisplay.textContent = formatDuration(total, true);
-    lapTimeDisplay.textContent = formatDuration(lapTotal, true);
-}
-
-
-function resetStopwatch() {
-    clearInterval(intervalId);
-    isRunning = false;
-    lapElapsed = 0;
-    lapStartTime = 0;
-    lapHistory = [];
-    lapCount = 0;
-    fastestLap = null;
-    slowestLap = null;
-    timeDisplay.textContent = '00:00:00.00';
-    lapTimeDisplay.textContent = '00:00:00.00';
-
-    localStorage.removeItem("chronoLapHistory");
-    elapsed = 0;
-    startTime = 0;
-    intervalId = null;
-    document.getElementById("laps").textContent = "";
-    document.querySelector("#lapTimeDisplay").style.display = "none";
-    document.querySelector(".lapDisplay").style.display = "none";
-    setButtonState(startButton, "play", "Start stopwatch");
-    refreshTabOwner();
-}
-
-function markLap() {
-    if (!isRunning) {
-        return;
-    }
-
-    const now = Date.now();
-    let lap = lapElapsed + (now - lapStartTime);
-    let lapTotal = elapsed + (now - startTime);
-
-    resetLapTime(now);
-
-    lapCount++;
-    lapHistory.push({
-        number: lapCount,
-        time: lap,
-        totalTime: lapTotal
-    });
-    localStorage.setItem("chronoLapHistory", JSON.stringify(lapHistory));
-    checkLap(lap);
-    checkSlowestLap(lap);
-    console.log("Volta mais rápida: ", formatDuration(fastestLap, true));
-    renderLapHistory();
-    document.querySelector("#lapTimeDisplay").style.display = "flex";
-    document.querySelector(".lapDisplay").style.display = "flex";
-}
-
-function resetLapTime(now) {
-    lapElapsed = 0;
-    lapStartTime = now;
-    lapTimeDisplay.textContent = '00:00:00.00';
-}
-
-function checkLap(lap) {
-    if (fastestLap == null) {
-        fastestLap = lap;
-    }
-    else {
-        if (lap < fastestLap) {
-            fastestLap = lap;
-        }
-    }
-}
-
-function checkSlowestLap(lap) {
-    if (slowestLap == null || lap > slowestLap) {
-        slowestLap = lap;
-    }
-}
-
-function toggleLapHistory() {
-    document.querySelector(".lapDisplay").classList.toggle("collapsed");
-
-    document.getElementById("toggleLaps").setAttribute("aria-expanded", !document.querySelector(".lapDisplay").classList.contains("collapsed"));
-}
-
-function renderLapHistory() {
-    document.getElementById("laps").innerHTML = lapHistory.map(
-        lap => {
-            let lapClass = "";
-            let lapIcon = "";
-
-            if (lap.time === fastestLap) {
-                lapClass = "fastest-lap";
-                lapIcon = "↑ | ";
-            }
-            else if (lap.time === slowestLap) {
-                lapClass = "slowest-lap";
-                lapIcon = "↓ | ";
-            }
-
-            return `
-                <div class="lap-row ${lapClass}">
-                    ${lapIcon}Lap ${lap.number}: ${formatDuration(lap.time, true)}
-                    | Total: ${formatDuration(lap.totalTime, true)}
-                </div>
-            `;
-        }).join("");
-}
-
-timerSet.addEventListener("click", () => {
-    const input = document.getElementById("timerSecondaryInput").value;
-
-    let seconds = universalInputParser(input);
-
-    if (seconds === null) {
-        return; //previne entradas vazias
-    }
-
-    activeModule = "timer";
-    timerRemaining = seconds;
-    timerInitial = seconds;
-
-    if (isTimerRunning) {
-        timerEndTime = Date.now() + timerRemaining * 1000;
-    }
-    updateTimerDisplay();
-});
-
-function updateTimerDisplay() {
-    const total = Math.round(timerRemaining * 1000);
-    const formatted = formatDuration(total, true);
-
-    document.getElementById("timerTime").textContent = formatted;
-
-    if (isTimerRunning && currentTitle === "timer") {
-        const titleTime = formatted.slice(0, -3);
-        document.title = `(${titleTime}) Timer - Chrono`;
-    }
-}
-
-const minuteButtons = document.querySelectorAll("[data-minutes]");
-
-minuteButtons.forEach(button => {
-    button.addEventListener("click", () => {
-        timerRemaining = Math.max(0, timerRemaining + Number(button.dataset.minutes) * 60);
-        timerInitial = Math.max(0, timerInitial + Number(button.dataset.minutes) * 60);
-        if (isTimerRunning) {
-            timerEndTime = Date.now() + timerRemaining * 1000;
-        }
-        updateTimerDisplay();
-    })
-})
-
-function isNumber(isNum) {
-    return ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(String(isNum)); //calcify calling back lol (reused it)
-}
-
-function isValidSeconds(value) {
-    const parts = value.split(".");
-
-    if (parts.length > 2 || !isDigits(parts[0])) {
-        return false;
-    }
-
-    if (parts.length === 1) {
-        return true;
-    }
-
-    if (parts[1].length >= 1 && parts[1].length <= 2 && isDigits(parts[1])) {
-        return true;
-    }
-
-    return false;
-}
-
-function isDigits(value) {
-    return value.length > 0 && value.split("").every(isNumber);
-}
-
-document.getElementById("timerToggle").addEventListener("click", timerToggle);
-
-document.getElementById("timerReset").addEventListener("click", timerReset);
-
-function timerReset() {
-    if (isTimerRunning) {
-        stopTimer();
-    }
-
-    timerRemaining = timerInitial;
-
-    if (currentTitle === "timer") {
-        refreshTabOwner();
-    }
-
-    updateTimerDisplay();
-}
-
-
-function timerToggle() {
-    activeModule = "timer";
-    if (isTimerRunning) {
-        timerRemaining = Math.max(0, (timerEndTime - Date.now()) / 1000);
-        stopTimer();
-
-        if (currentTitle === "timer") {
-            refreshTabOwner();
-        }
-    }
-    else {
-        if (timerRemaining <= 0) {
-            return;
-        }
-        timerEndTime = Date.now() + timerRemaining * 1000;
-        isTimerRunning = true;
-        timerInterval = setInterval(updateTimer, 50);
-        setButtonState(document.getElementById("timerToggle"), "pause", "Pause timer");
-        refreshTabOwner();
-    }
-    updateTimerDisplay();
-}
-
-function updateTimer() {
-    const timeLeft = timerEndTime - Date.now();
-
-    timerRemaining = Math.max(0, timeLeft / 1000);
-    updateTimerDisplay();
-
-    if (timeLeft <= 0) {
-        playAlarm();
-        stopTimer();
-    }
-}
-
-document.getElementById("timerClear").addEventListener("click", timerClear);
-
-function timerClear() {
-    stopTimer();
-    timerInitial = 0;
-    timerRemaining = 0;
-    timerEndTime = 0;
-    document.getElementById("timerSecondaryInput").value = '';
-    if (currentTitle === "timer") {
-        refreshTabOwner();
-    }
-    updateTimerDisplay();
-}
-
-function stopTimer() {
-    clearInterval(timerInterval);
-    timerInterval = null;
-    isTimerRunning = false;
-    setButtonState(document.getElementById("timerToggle"), "play", "Start timer");
-}
-
-function colonParser(value) {
-    const parts = value.trim().split(":");
-
-    if (parts.length !== 3 || !isDigits(parts[0]) || !isDigits(parts[1]) || !isValidSeconds(parts[2])) {
-        return null;
-    }
-
-    const secondParts = parts[2].split(".");
-    const centiseconds = secondParts.length === 2 ? Number(secondParts[1].padEnd(2, "0")) : 0;
-    const min = Number(parts[1]);
-    const sec = Number(secondParts[0]);
-
-    if (min >= 60 || sec >= 60) {
-        return null; // pra previnir o 25:60:60
-    }
-
-    return Number(parts[0]) * 3600 + Number(parts[1]) * 60 + Number(secondParts[0]) + centiseconds / 100;
-}
-
-function textParser(value) {
-    const text = value.trim().toLowerCase();
-
-    if (text === "") {
-        return null;
-    }
-
-    const parts = text.split(" ").filter(part => part !== "");
-
-    let totalSeconds = 0;
-
-    for (const part of parts) {
-        const unit = part[part.length - 1];
-        const valueStr = part.slice(0, -1);
-
-        if (!isDigits(valueStr)) return null;
-
-        const amount = Number(valueStr);
-
-        if (isNaN(amount) || amount < 0) {
-            return null;
-        }
-
-        if (unit === "h") {
-            totalSeconds += amount * 3600;
-        }
-        else if (unit === "m") {
-            totalSeconds += amount * 60;
-        }
-        else if (unit === "s") {
-            totalSeconds += amount;
-        }
-        else if (unit === "c") {
-            totalSeconds += amount / 100;
-        }
-        else {
-            return null;
-        }
-    }
-    return totalSeconds;
 }
 
 function updatePomodoroDisplay() {
@@ -604,44 +230,11 @@ function resetPomodoro() {
     savePomodoroState()
 }
 
-const alarmSound = new Audio("../../assets/Chrono/audio/bell.wav");
-
-function playAlarm() {
-    alarmSound.currentTime = 0;
-    alarmSound.play().catch(error => console.error("Erro ao reproduzir alarme:", error));
-}
-
-function renderIcons() {
-    if (window.lucide) lucide.createIcons();
-}
-
-function setButtonState(buttons, icon, label) {
-    buttons.innerHTML = `<i data-lucide="${icon}" aria-hidden="true"></i>`;
-    buttons.setAttribute("aria-label", label);
-    renderIcons();
-}
-
-function updatePageTitle(timeString, moduleName, extraInfo = "") {
-    if (currentTitle === moduleName) {
-        let base;
-
-        if (extraInfo) {
-            base = `${timeString} ${extraInfo}`;
-
-        }
-        else {
-            base = timeString;
-        }
-
-        document.title = `(${base}) - Chrono`;
-    }
-}
-
 function refreshTabOwner() {
-    if (isRunning) {
+    if (isStopwatchRunning()) {
         currentTitle = "stopwatch";
     }
-    else if (isTimerRunning) {
+    else if (isTimerRunning()) {
         currentTitle = "timer";
     }
     else if (pomodoroRunning) {
@@ -675,7 +268,7 @@ document.addEventListener("keydown", (key) => {
             toggleStopwatch();
         }
     }
-    if (key.code === "KeyR") {
+    if (key.code === "KeyR" && !key.ctrlKey && !key.altKey && !key.shiftKey) {
         if (activeModule === "stopwatch") {
             resetStopwatch();
         }
@@ -744,65 +337,6 @@ document.getElementById("pomodoroSet").addEventListener("click", () => {
 
     document.getElementById("pomodoroInput").value = "";
 })
-
-function formatDuration(ms, showCentiseconds = false) {
-
-    if (isNaN(ms) || ms < 0) {
-        ms = 0;
-    }
-    const totalHours = Math.floor(ms / 3600000);
-    const totalMinutes = Math.floor(ms / 60000);
-
-    const formattedMinutes = String(totalMinutes % 60).padStart(2, "0");
-    const formattedSeconds = String(Math.floor(ms / 1000) % 60).padStart(2, "0");
-
-    if (totalHours > 0 || showCentiseconds) {
-        const formattedHours = String(totalHours).padStart(2, "0");
-        let result = `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
-
-        if (showCentiseconds) {
-            const formmatedCent = String(Math.floor(ms / 10) % 100).padStart(2, "0");
-            result += `.${formmatedCent}`;
-        }
-        return result;
-    }
-    return `${totalMinutes}:${formattedSeconds}`;
-}
-
-function universalInputParser(value) {
-    const input = value.trim().toLowerCase();
-
-    if (input === "") {
-        return null; //previne entrada vazia
-    }
-
-    if (isDigits(input)) {
-        return Number(input) * 60; //consideira minutos
-    }
-
-    if (input.includes(":")) //formato colon
-    {
-        const parts = input.split(":")
-
-        //MM:SS (2 parte)
-        if (parts.length === 2 && isDigits(parts[0]) && isDigits(parts[1])) {
-            const minutes = Number(parts[0]);
-            const seconds = Number(parts[1]);
-
-            if (seconds >= 60) {
-                return null;
-            }
-
-            return minutes * 60 + seconds;
-        }
-
-        //HH:MM:SS (3 parte)
-        if (parts.length === 3) {
-            return colonParser(input);
-        }
-    }
-    return textParser(input);
-}
 
 function savePomodoroState() {
     const state = {
@@ -917,30 +451,7 @@ alarmShortcuts.forEach(button => {
     });
 });
 
-const xmasTime = document.getElementById("xmasTime");
-
-function updateXmas() {
-    const now = new Date();
-    let year = now.getFullYear();
-
-    // after day 25, counts to next year
-    if (now.getMonth() === 11 && now.getDate() > 25) year++;
-
-    const diff = new Date(year, 11, 25) - now;
-
-    if (diff <= 0) {
-        xmasTime.textContent = "Merry Christmas!";
-        return;
-    }
-
-    const total = Math.floor(diff / 1000);
-    const d = Math.floor(total / 86400);
-    const h = Math.floor(total / 3600) % 24;
-    const m = Math.floor(total / 60) % 60;
-    const s = total % 60;
-
-    xmasTime.textContent = `${d}d ${h}h ${m}m ${s}s`;
-}
-
-updateXmas();
-setInterval(updateXmas, 1000);
+window.toggleStopwatch = toggleStopwatch;
+window.resetStopwatch = resetStopwatch;
+window.markLap = markLap;
+window.toggleLapHistory = toggleLapHistory;
