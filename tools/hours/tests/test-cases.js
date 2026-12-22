@@ -39,5 +39,37 @@ export const tests = [
         firstTime: "1h30",
         secondTime: "02:00",
         expected: "Invalid time format!"
+    },
+
+    {
+        name: "basic subtraction",
+        firstTime: "05:30",
+        secondTime: "02:45",
+        operation: "subtract",
+        expected: "02:45"
+    },
+
+    {
+        name: "negative subtraction",
+        firstTime: "02:15",
+        secondTime: "08:30",
+        operation: "subtract",
+        expected: "-06:15"
+    },
+
+    {
+        name: "zero subtraction",
+        firstTime: "10:00",
+        secondTime: "10:00",
+        operation: "subtract",
+        expected: "00:00"
+    },
+
+    {
+        name: "addition with operation selector",
+        firstTime: "05:30",
+        secondTime: "02:45",
+        operation: "add",
+        expected: "08:15"
     }
 ];

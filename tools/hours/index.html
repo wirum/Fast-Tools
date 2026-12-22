@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="../calcify/css/style.css" />
     <script src="../calcify/js/script.js"></script>
     <script type="module" src="./tests/test-engine.js"></script>
+    <link rel="stylesheet" href="./style.css" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="../calcify/assets/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="../calcify/assets/favicon/favicon-32x32.png">
@@ -27,20 +28,46 @@
 
     <main>
         <div class="Calculator">
-            <p>Add hours!</p>
+            <p>Calculate hours!</p>
 
-            <input type="text" id="firstTime" placeholder="First time (HH:MM)">
+            <div class="hours-input-row">
+                <input type="text" id="firstTime" placeholder="First time (HH:MM)">
 
-            <span>+</span>
+                <select id="operation" aria-label="Operation">
+                    <option value="add">+</option>
+                    <option value="subtract">-</option>
+                </select>
 
-            <input type="text" id="secondTime" placeholder="Second time (HH:MM)">
+                <input type="text" id="secondTime" placeholder="Second time (HH:MM)">
 
-            <button onclick="addHours()">=</button>
+                <button id="calculate" onclick="addHours()">=</button>
+            </div>
 
             <div class="result">
                 <h2 id="hoursResult">Enter two times</h2>
             </div>
         </div>
+
+        <div class="TimeConverter">
+            <p>Convert time format!</p>
+
+            <div class="time-input-row">
+                <input type="text" id="timeInput" placeholder="HH:MM">
+
+                <select id="timeFormat">
+                    <option value="" disabled selected>Choose a format</option>
+                    <option value="12">12-hour</option>
+                    <option value="24">24-hour</option>
+                </select>
+
+                <button id="convertTime" onclick="convertTime()">Convert</button>
+            </div>
+
+            <div class="result">
+                <h2 id="timeResult">Enter a time</h2>
+            </div>
+        </div>
+
     </main>
 
     <footer>

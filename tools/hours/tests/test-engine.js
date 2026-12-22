@@ -7,6 +7,8 @@ window.testing = function () {
     for (const test of tests) {
         document.getElementById("firstTime").value = test.firstTime;
         document.getElementById("secondTime").value = test.secondTime;
+        document.getElementById("operation").value = test.operation || "add";
+        document.getElementById("calculate").click();
 
         addHours();
 

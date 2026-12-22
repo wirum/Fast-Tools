@@ -896,12 +896,97 @@ function addHours() {
         const firstMinutes = Number(firstParts[0]) * 60 + Number(firstParts[1]);
         const secondMinutes = Number(secondParts[0]) * 60 + Number(secondParts[1]);
 
-        const totalMinutes = firstMinutes + secondMinutes;
+        let totalMinutes;
 
-        const hours = Math.floor(totalMinutes / 60);
-        const minutes = totalMinutes % 60;
+        if (document.getElementById("operation").value === "subtract") {
+            totalMinutes = firstMinutes - secondMinutes;
+        } else {
+            totalMinutes = firstMinutes + secondMinutes;
+        }
+
+        const sign = totalMinutes < 0 ? "-" : "";
+        const absoluteMinutes = Math.abs(totalMinutes);
+
+        const hours = Math.floor(absoluteMinutes / 60);
+        const minutes = absoluteMinutes % 60;
 
         document.getElementById("hoursResult").innerText =
-            `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+            `${sign}${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+    }
+}
+
+function convertTime() {
+    const timeInput = document.getElementById("timeInput");
+    const formatSelect = document.getElementById("timeFormat");
+    const timeResult = document.getElementById("timeResult");
+
+    if (!timeInput || !formatSelect || !timeResult) {
+        return;
+    }
+
+    const value = timeInput.value.trim();
+    const targetFormat = formatSelect.value;
+
+    if (targetFormat === "12") {
+        const match = /^(\d{1,2}):([0-5]\d)$/.exec(value);
+
+        if (!match) {
+            timeResult.innerText = "Invalid time format!";
+            return;
+        }
+
+        let hours = Number(match[1]);
+        const minutes = match[2];
+
+        if (hours > 23) {
+            timeResult.innerText = "Invalid time format!";
+            return;
+        }
+
+        const period = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12 || 12;
+        timeResult.innerText = `${String(hours).padStart(2, "0")}:${minutes} ${period}`;
+        return;
+    }
+
+    if (targetFormat === "24") {
+        const twelveHourMatch = /^(\d{1,2}):([0-5]\d)\s*(AM|PM)$/i.exec(value);
+
+        if (twelveHourMatch) {
+            let convertedHours = Number(twelveHourMatch[1]);
+            const convertedMinutes = twelveHourMatch[2];
+            const period = twelveHourMatch[3].toUpperCase();
+
+            if (convertedHours < 1 || convertedHours > 12) {
+                timeResult.innerText = "Invalid time format!";
+                return;
+            }
+
+            if (period === "PM" && convertedHours !== 12) {
+                convertedHours += 12;
+            } else if (period === "AM" && convertedHours === 12) {
+                convertedHours = 0;
+            }
+
+            timeResult.innerText = `${String(convertedHours).padStart(2, "0")}:${convertedMinutes}`;
+            return;
+        }
+
+        const match = /^(\d{1,2}):([0-5]\d)$/.exec(value);
+
+        if (!match) {
+            timeResult.innerText = "Invalid time format!";
+            return;
+        }
+
+        let hours = Number(match[1]);
+        const minutes = match[2];
+
+        if (hours > 23) {
+            timeResult.innerText = "Invalid time format!";
+            return;
+        }
+
+        timeResult.innerText = `${String(hours).padStart(2, "0")}:${minutes}`;
     }
 }
