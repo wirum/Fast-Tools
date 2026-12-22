@@ -11,6 +11,7 @@
     --border: #2e4a73;
 
     --secondary: #5fd38d;
+    --natal-red: #c8323c;
 }
 
 body {
@@ -696,13 +697,6 @@ button:active,
     }
 }
 
-/* Tema de Natal: carregar DEPOIS do style.css */
-
-:root {
-    --natal-red: #c8323c;
-}
-
-/* Pisca-pisca no topo de cada cartão (duas camadas que alternam) */
 .clock::before,
 .clock::after,
 .stopwatch::before,
