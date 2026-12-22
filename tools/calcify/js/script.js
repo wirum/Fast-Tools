@@ -916,21 +916,45 @@ function addHours() {
 }
 
 function convertTime() {
+    console.log("[convertTime] Starting conversion...");
+
     const timeInput = document.getElementById("timeInput");
     const formatSelect = document.getElementById("timeFormat");
     const timeResult = document.getElementById("timeResult");
 
+    console.log("[convertTime] Elements:", {
+        timeInput,
+        formatSelect,
+        timeResult
+    });
+
     if (!timeInput || !formatSelect || !timeResult) {
+        console.error("[convertTime] Missing HTML element!");
         return;
     }
 
     const value = timeInput.value.trim();
     const targetFormat = formatSelect.value;
 
+    console.log("[convertTime] Input:", value);
+    console.log("[convertTime] Target format:", targetFormat);
+
+    if (!targetFormat) {
+        console.warn("[convertTime] No format selected.");
+        timeResult.innerText = "Choose a format first!";
+        return;
+    }
+
+    // 24-hour -> 12-hour
     if (targetFormat === "12") {
+        console.log("[convertTime] Converting to 12-hour format...");
+
         const match = /^(\d{1,2}):([0-5]\d)$/.exec(value);
 
+        console.log("[convertTime] Regex match:", match);
+
         if (!match) {
+            console.error("[convertTime] Invalid 24-hour input.");
             timeResult.innerText = "Invalid time format!";
             return;
         }
@@ -939,54 +963,76 @@ function convertTime() {
         const minutes = match[2];
 
         if (hours > 23) {
+            console.error("[convertTime] Hours out of range:", hours);
             timeResult.innerText = "Invalid time format!";
             return;
         }
 
         const period = hours >= 12 ? "PM" : "AM";
         hours = hours % 12 || 12;
-        timeResult.innerText = `${String(hours).padStart(2, "0")}:${minutes} ${period}`;
+
+        const result = `${String(hours).padStart(2, "0")}:${minutes} ${period}`;
+
+        console.log("[convertTime] Result:", result);
+        timeResult.innerText = result;
         return;
     }
 
+    // 12-hour -> 24-hour
     if (targetFormat === "24") {
-        const twelveHourMatch = /^(\d{1,2}):([0-5]\d)\s*(AM|PM)$/i.exec(value);
+        console.log("[convertTime] Converting to 24-hour format...");
 
-        if (twelveHourMatch) {
-            let convertedHours = Number(twelveHourMatch[1]);
-            const convertedMinutes = twelveHourMatch[2];
-            const period = twelveHourMatch[3].toUpperCase();
+        const normalizedValue = value.replace(/(\d)(AM|PM)$/i, "$1 $2");
+        const parts = normalizedValue.split(/\s+/);
+        const timeParts = parts[0].split(":");
+        const period = parts[1]?.toUpperCase();
 
-            if (convertedHours < 1 || convertedHours > 12) {
-                timeResult.innerText = "Invalid time format!";
-                return;
-            }
+        console.log("[convertTime] Parsed input:", {
+            parts,
+            timeParts,
+            period
+        });
 
-            if (period === "PM" && convertedHours !== 12) {
-                convertedHours += 12;
-            } else if (period === "AM" && convertedHours === 12) {
-                convertedHours = 0;
-            }
-
-            timeResult.innerText = `${String(convertedHours).padStart(2, "0")}:${convertedMinutes}`;
-            return;
-        }
-
-        const match = /^(\d{1,2}):([0-5]\d)$/.exec(value);
-
-        if (!match) {
+        if (parts.length !== 2 || !["AM", "PM"].includes(period)) {
+            console.error("[convertTime] Invalid 12-hour input structure.");
             timeResult.innerText = "Invalid time format!";
             return;
         }
 
-        let hours = Number(match[1]);
-        const minutes = match[2];
+        let hours = Number(timeParts[0]);
+        const minutes = timeParts[1] || "00";
 
-        if (hours > 23) {
+        if (
+            timeParts.length > 2 ||
+            hours < 1 ||
+            hours > 12 ||
+            !Number.isInteger(hours) ||
+            minutes.length !== 2 ||
+            ![...minutes].every(char => char >= "0" && char <= "9") ||
+            Number(minutes) > 59
+        ) {
+            console.error("[convertTime] Invalid time values:", {
+                hours,
+                minutes
+            });
+
             timeResult.innerText = "Invalid time format!";
             return;
         }
 
-        timeResult.innerText = `${String(hours).padStart(2, "0")}:${minutes}`;
+        if (period === "PM" && hours !== 12) {
+            hours += 12;
+        } else if (period === "AM" && hours === 12) {
+            hours = 0;
+        }
+
+        const result = `${String(hours).padStart(2, "0")}:${minutes}`;
+
+        console.log("[convertTime] Result:", result);
+        timeResult.innerText = result;
+        return;
     }
+
+    console.error("[convertTime] Unknown target format:", targetFormat);
+    timeResult.innerText = "Invalid format!";
 }

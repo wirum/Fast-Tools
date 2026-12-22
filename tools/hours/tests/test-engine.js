@@ -5,14 +5,24 @@ window.testing = function () {
     let failed = 0;
 
     for (const test of tests) {
-        document.getElementById("firstTime").value = test.firstTime;
-        document.getElementById("secondTime").value = test.secondTime;
-        document.getElementById("operation").value = test.operation || "add";
-        document.getElementById("calculate").click();
+        let actual;
 
-        addHours();
+        if (test.type === "time") {
+            document.getElementById("timeInput").value = test.input;
+            document.getElementById("timeFormat").value = test.targetFormat;
 
-        const actual = document.getElementById("hoursResult").innerText;
+            convertTime();
+
+            actual = document.getElementById("timeResult").innerText;
+        } else {
+            document.getElementById("firstTime").value = test.firstTime;
+            document.getElementById("secondTime").value = test.secondTime;
+            document.getElementById("operation").value = test.operation || "add";
+
+            addHours();
+
+            actual = document.getElementById("hoursResult").innerText;
+        }
 
         if (actual === test.expected) {
             passed++;

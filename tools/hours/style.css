@@ -1,3 +1,30 @@
+/*----------------------/
+/       CONTROLS        /
+/----------------------*/
+
+.Calculator input,
+.TimeConverter input,
+#operation,
+#calculate,
+#convertTime,
+.TimeConverter select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    padding: 0 12px;
+
+    background-color: color-mix(in srgb, var(--surface), #000 25%);
+    color: var(--text);
+    border: 1px solid var(--border-soft);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
 #operation,
 #calculate,
 #convertTime,
@@ -5,44 +32,50 @@
     appearance: none;
     -webkit-appearance: none;
     -moz-appearance: none;
-
     background-color: var(--surface);
-    color: var(--text);
-
-    border: 1px solid var(--border);
-    border-radius: 8px;
-
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 18px;
+    border-color: var(--border);
     font-weight: 600;
-
-    cursor: pointer;
     text-align: center;
-    transition: 0.2s ease;
+    text-align-last: center;
+    cursor: pointer;
+}
+
+#operation {
+    font-size: 18px;
+}
+
+#calculate,
+#convertTime {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #0b1a2b;
+    font-weight: 700;
+}
+
+#calculate {
+    font-size: 20px;
 }
 
 /*----------------------/
 /    INTERACTIONS       /
 /----------------------*/
 
+.Calculator input:focus,
+.TimeConverter input:focus,
 #operation:hover,
-#operation:focus,
-#calculate:hover,
-#calculate:focus,
-#convertTime:hover,
-#convertTime:focus,
-.TimeConverter select:hover,
-.TimeConverter select:focus {
+.TimeConverter select:hover {
     border-color: var(--accent);
-    color: var(--accent);
 }
 
-#operation:focus-visible,
-#calculate:focus-visible,
-#convertTime:focus-visible,
-.TimeConverter select:focus-visible {
+#calculate:hover,
+#convertTime:hover {
+    background-color: color-mix(in srgb, var(--accent), #fff 20%);
+}
+
+.Calculator :focus-visible,
+.TimeConverter :focus-visible {
     outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 #operation option,
@@ -52,43 +85,52 @@
 }
 
 /*----------------------/
-/     HOURS LAYOUT      /
+/        LAYOUT         /
 /----------------------*/
+
+header h1 {
+    font-size: 24px;
+}
 
 main {
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 1100px;
-    gap: 20px;
-    margin: 0 auto 20px;
+    max-width: 620px;
+    gap: 16px;
+    margin: 0 auto 16px;
 }
 
 .Calculator,
 .TimeConverter {
+    position: relative;
+    box-sizing: border-box;
     flex: none;
     width: 100%;
-    box-sizing: border-box;
     margin: 0;
+    padding: 22px 24px 24px;
 
-    background-color: var(--surface);
-    border: 2px solid var(--border-soft);
-    padding: 24px;
-    border-radius: 12px;
-    position: relative;
-}
-
-.Calculator,
-.TimeConverter {
     display: flex;
     flex-direction: column;
     gap: 12px;
+
+    background-color: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
+}
+
+.Calculator {
+    padding-top: 40px;
 }
 
 .Calculator p,
 .TimeConverter p {
     margin: 0;
+    font-size: 15px;
+    font-weight: 600;
 }
 
 .hours-input-row,
@@ -100,46 +142,38 @@ main {
 }
 
 .hours-input-row {
-    grid-template-columns: minmax(150px, 1fr) 52px minmax(150px, 1fr) 52px;
-    max-width: 620px;
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 56px;
 }
 
-.hours-input-row input,
-.time-input-row input,
-.time-input-row select,
-.time-input-row button {
-    box-sizing: border-box;
-    width: 100%;
-}
-
-.hours-input-row input,
-.hours-input-row select,
-.hours-input-row button {
-    margin: 0;
+.time-input-row {
+    grid-template-columns: minmax(0, 1fr) 150px 110px;
 }
 
 /*----------------------/
-/    TIME CONVERTER     /
+/        RESULT         /
 /----------------------*/
 
-.time-input-row {
-    grid-template-columns: minmax(150px, 1fr) minmax(150px, 180px) 120px;
-    max-width: 620px;
-}
-
-.time-input-row button {
-    white-space: nowrap;
-}
-
 .result {
-    min-height: 48px;
     box-sizing: border-box;
     display: flex;
     align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: color-mix(in srgb, var(--surface), #000 30%);
 }
 
 .result h2 {
     margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
 }
 
 /*----------------------/
@@ -148,9 +182,19 @@ main {
 
 footer {
     width: 100%;
-    max-width: 1100px;
-    margin: 20px auto 0;
+    max-width: 620px;
+    margin: 16px auto 0;
     justify-content: center;
+}
+
+footer p {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+footer img {
+    width: 24px;
+    height: auto;
 }
 
 @media (max-width: 700px) {
@@ -160,20 +204,93 @@ footer {
 
     .Calculator,
     .TimeConverter {
-        padding: 18px;
+        padding-inline: 16px;
     }
 
     .hours-input-row {
         grid-template-columns: minmax(0, 1fr) 52px;
     }
 
-    .hours-input-row input,
-    .hours-input-row select,
-    .hours-input-row button {
-        width: 100%;
-    }
-
     .time-input-row {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+/*----------------------/
+/    COR E RESPIRO      /
+/----------------------*/
+
+#calculate,
+#calculate:hover,
+#calculate:active,
+#convertTime,
+#convertTime:hover,
+#convertTime:active {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    color: var(--background);
+}
+
+#calculate:hover,
+#convertTime:hover {
+    filter: brightness(1.12);
+}
+
+.Calculator input:focus,
+.TimeConverter input:focus,
+#operation:hover,
+#operation:focus,
+.TimeConverter select:hover,
+.TimeConverter select:focus {
+    border-color: var(--secondary);
+    color: var(--text);
+}
+
+header h1 {
+    margin-bottom: 32px;
+}
+
+main {
+    max-width: 660px;
+    gap: 28px;
+}
+
+.Calculator,
+.TimeConverter {
+    padding: 24px 24px 28px;
+    gap: 18px;
+}
+
+.hours-input-row,
+.time-input-row {
+    gap: 12px;
+}
+
+.Calculator input,
+.TimeConverter input,
+#operation,
+#calculate,
+#convertTime,
+.TimeConverter select {
+    height: 44px;
+}
+
+.result {
+    width: 100%;
+    margin-top: 0;
+}
+
+.result h2 {
+    color: var(--text);
+}
+
+footer {
+    margin-top: 24px;
+}
+
+.Calculator::before {
+    top: -24px;
+    height: 18px;
+    margin: -24px -12px 0;
+    background-size: 84px 18px;
 }
