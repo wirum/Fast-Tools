@@ -1325,6 +1325,21 @@ body[data-page="compress-tool"] .report-export {
     color: var(--accent);
 }
 
+/* pisca-pisca */
+header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 18px;
+    z-index: 5;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26' preserveAspectRatio='none'%3E%3Cstyle%3Eellipse{animation:p 1.6s infinite alternate}.b{animation-delay:-1.6s}@keyframes p{to{opacity:.3}}@media(prefers-reduced-motion:reduce){ellipse{animation:none}}%3C/style%3E%3Cpath fill='none' stroke='%232f6b47' stroke-width='2' d='M0 3Q15 12 30 3T60 3T90 3T120 3'/%3E%3Cpath stroke='%23777' stroke-width='6' d='M15 6v5M45 6v5M75 6v5M105 6v5'/%3E%3Cellipse cx='15' cy='17' rx='5' ry='7' fill='%23ff4d5a'/%3E%3Cellipse class='b' cx='45' cy='17' rx='5' ry='7' fill='%234be08a'/%3E%3Cellipse cx='75' cy='17' rx='5' ry='7' fill='%23ffd257'/%3E%3Cellipse class='b' cx='105' cy='17' rx='5' ry='7' fill='%2356b8ff'/%3E%3C/svg%3E") repeat-x;
+    background-size: 90px 18px;
+    background-repeat: round no-repeat;
+}
+
 @media (max-width: 600px) {}
 
 @media (max-width: 900px) {
