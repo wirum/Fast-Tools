@@ -1036,3 +1036,105 @@ function convertTime() {
     console.error("[convertTime] Unknown target format:", targetFormat);
     timeResult.innerText = "Invalid format!";
 }
+
+
+
+function convertTimezone() {
+    const timezoneInput = document.getElementById("timezoneInput");
+    const fromTimezone = document.getElementById("fromTimezone").value;
+    const toTimezone = document.getElementById("toTimezone").value;
+    const timezoneResult = document.getElementById("timezoneResult");
+
+    const value = timezoneInput.value;
+
+    if (!value || !fromTimezone || !toTimezone) {
+        timezoneResult.innerText = "Complete all fields!";
+        return;
+    }
+
+    let year, month, day, hours, minutes;
+
+    if (timezoneInput.type === "time") {
+        [hours, minutes] = value.split(":").map(Number);
+
+        // Uses today's date as a reference for timezone rules.
+        const today = new Date();
+        year = today.getFullYear();
+        month = today.getMonth() + 1;
+        day = today.getDate();
+    } else {
+        const [datePart, timePart] = value.split("T");
+
+        [year, month, day] = datePart.split("-").map(Number);
+        [hours, minutes] = timePart.split(":").map(Number);
+    }
+
+    function getTimezoneOffset(timezone, date) {
+        const formatted = new Intl.DateTimeFormat("en-US", {
+            timeZone: timezone,
+            timeZoneName: "longOffset"
+        }).formatToParts(date);
+
+        const offset = formatted.find(
+            part => part.type === "timeZoneName"
+        ).value;
+
+        if (offset === "GMT") return 0;
+
+        const match = /GMT([+-])(\d{2}):(\d{2})/.exec(offset);
+
+        if (!match) return 0;
+
+        const sign = match[1] === "+" ? 1 : -1;
+
+        return sign * (
+            Number(match[2]) * 60 +
+            Number(match[3])
+        );
+    }
+
+    const localTimestamp = Date.UTC(
+        year, month - 1, day, hours, minutes
+    );
+
+    let timestamp = localTimestamp;
+
+    for (let i = 0; i < 3; i++) {
+        const offset = getTimezoneOffset(
+            fromTimezone,
+            new Date(timestamp)
+        );
+
+        timestamp = localTimestamp - offset * 60000;
+    }
+
+    const convertedDate = new Date(timestamp);
+
+    const result = new Intl.DateTimeFormat("en-GB", {
+        ...(timezoneInput.type === "time" ? {} : {
+            day: "2-digit",
+            month: "2-digit",
+            year: "numeric"
+        }),
+        timeZone: toTimezone,
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+    }).format(convertedDate);
+
+    timezoneResult.innerText = result;
+}
+
+
+function toggleTimezoneDate() {
+    const input = document.getElementById("timezoneInput");
+    const button = document.getElementById("toggleDate");
+
+    if (input.type === "time") {
+        input.type = "datetime-local";
+        button.innerText = "Remove date";
+    } else {
+        input.type = "time";
+        button.innerText = "Add date";
+    }
+}
