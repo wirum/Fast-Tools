@@ -695,3 +695,73 @@ button:active,
         transition: none !important;
     }
 }
+
+/* Tema de Natal: carregar DEPOIS do style.css */
+
+:root {
+    --natal-red: #c8323c;
+}
+
+/* Pisca-pisca no topo de cada cartão (duas camadas que alternam) */
+.clock::before,
+.clock::after,
+.stopwatch::before,
+.stopwatch::after,
+.timer::before,
+.timer::after,
+.pomodoro::before,
+.pomodoro::after,
+.alarm::before,
+.alarm::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 26px;
+    pointer-events: none;
+    animation: pisca 1.6s ease-in-out infinite alternate;
+}
+
+.clock::before,
+.stopwatch::before,
+.timer::before,
+.pomodoro::before,
+.alarm::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26'%3E%3Cpath fill='none' stroke='%232f6b47' stroke-width='2' d='M0 3Q15 12 30 3T60 3T90 3T120 3'/%3E%3Cpath stroke='%23777' stroke-width='6' d='M15 6v5M75 6v5'/%3E%3Cellipse cx='15' cy='17' rx='5' ry='7' fill='%23ff4d5a'/%3E%3Cellipse cx='75' cy='17' rx='5' ry='7' fill='%23ffd257'/%3E%3C/svg%3E") repeat-x;
+}
+
+.clock::after,
+.stopwatch::after,
+.timer::after,
+.pomodoro::after,
+.alarm::after {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26'%3E%3Cpath stroke='%23777' stroke-width='6' d='M45 6v5M105 6v5'/%3E%3Cellipse cx='45' cy='17' rx='5' ry='7' fill='%234be08a'/%3E%3Cellipse cx='105' cy='17' rx='5' ry='7' fill='%2356b8ff'/%3E%3C/svg%3E") repeat-x;
+    animation-delay: -1.6s;
+}
+
+@keyframes pisca {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.3;
+    }
+}
+
+main>section {
+    padding-top: 44px;
+    border-color: var(--natal-red);
+}
+
+main>section:first-child {
+    background-color: #4a1420;
+    border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        display: none;
+    }
+}
