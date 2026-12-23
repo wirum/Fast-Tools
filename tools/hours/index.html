@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" href="../calcify/css/style.css" />
-    <script src="../calcify/js/script.js"></script>
+    <script src="../calcify/js/script.js" defer></script>
     <script type="module" src="./tests/test-engine.js"></script>
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
@@ -15,6 +15,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../calcify/assets/favicon/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../calcify/assets/favicon/favicon-16x16.png">
     <link rel="manifest" href="../calcify/assets/favicon/site.webmanifest">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
 
     <title>Hours Calculator</title>
 </head>
@@ -78,25 +79,55 @@
                 <button type="button" id="toggleDate" onclick="toggleTimezoneDate()">
                     Add date
                 </button>
+
+                <button type="button" id="myTimezone">
+                    What's my timezone?
+                </button>
             </div>
 
             <div class="timezone-select-row">
                 <select id="fromTimezone">
                     <option value="" disabled selected>From timezone</option>
+                    <option value="UTC">UTC</option>
                     <option value="America/Sao_Paulo">São Paulo</option>
                     <option value="Europe/London">London</option>
                     <option value="America/New_York">New York</option>
                     <option value="Asia/Tokyo">Tokyo</option>
+                    <option value="America/Los_Angeles">Los Angeles</option>
+                    <option value="America/Chicago">Chicago</option>
+                    <option value="America/Toronto">Toronto</option>
+                    <option value="Europe/Paris">Paris</option>
+                    <option value="Europe/Berlin">Berlin</option>
+                    <option value="Europe/Moscow">Moscow</option>
+                    <option value="Asia/Dubai">Dubai</option>
+                    <option value="Asia/Kolkata">Mumbai</option>
+                    <option value="Asia/Singapore">Singapore</option>
+                    <option value="Australia/Sydney">Sydney</option>
+                    <option value="Pacific/Auckland">Auckland</option>
+                    <option value="Asia/Hong_Kong">Hong Kong</option>
                 </select>
 
                 <span><i class="bi bi-arrow-right"></i></span>
 
                 <select id="toTimezone">
                     <option value="" disabled selected>To timezone</option>
+                    <option value="UTC">UTC</option>
                     <option value="America/Sao_Paulo">São Paulo</option>
                     <option value="Europe/London">London</option>
                     <option value="America/New_York">New York</option>
                     <option value="Asia/Tokyo">Tokyo</option>
+                    <option value="America/Los_Angeles">Los Angeles</option>
+                    <option value="America/Chicago">Chicago</option>
+                    <option value="America/Toronto">Toronto</option>
+                    <option value="Europe/Paris">Paris</option>
+                    <option value="Europe/Berlin">Berlin</option>
+                    <option value="Europe/Moscow">Moscow</option>
+                    <option value="Asia/Dubai">Dubai</option>
+                    <option value="Asia/Kolkata">Mumbai</option>
+                    <option value="Asia/Singapore">Singapore</option>
+                    <option value="Australia/Sydney">Sydney</option>
+                    <option value="Pacific/Auckland">Auckland</option>
+                    <option value="Asia/Hong_Kong">Hong Kong</option>
                 </select>
             </div>
 
@@ -109,8 +140,37 @@
 
     </main>
 
+    <dialog class="noncrash-modal">
+        <div class="noncrash-panel">
+
+            <div class="noncrash-icon">
+                <span class="material-symbols-outlined non-icon1">
+                    info
+                </span>
+            </div>
+
+            <h2 class="noncrash-title"></h2>
+
+
+            <p class="noncrash-description"></p>
+            <p class="noncrash-details"></p>
+
+            <strong class="comment noncrash-recommendation"></strong>
+
+            <div class="modal-actions">
+                <button class="noncrash-close" type="warning">
+                    Close
+                </button>
+                <button class="noncrash-retry" type="export" hidden>
+                    Retry
+                    <!--esse caso é pra caso o venha storage unavaliable a pessoa ser instruida e ativar e recarregar pelo retry, se ela quiser ela ativa e aperta retry ele recarrega e segue a vida, se não só fecha-->
+                </button>
+            </div>
+        </div>
+    </dialog>
+
     <footer>
-        <p>&copy; 2026 Calcify - Made by Lucas</p>
+        <p>&copy; 2026 Hours Calculator - Made by Lucas</p>
         <img src="../../assets/images/Brasil.svg">
     </footer>
 </body>

@@ -1151,3 +1151,31 @@ function toggleTimezoneDate() {
         button.innerText = "Add date";
     }
 }
+
+document.querySelector("#myTimezone").addEventListener("click", () => {
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const offset = -new Date().getTimezoneOffset();
+
+    const sign = offset >= 0 ? "+" : "-";
+    const hours = String(Math.floor(Math.abs(offset) / 60)).padStart(2, "0");
+    const minutes = String(Math.abs(offset) % 60).padStart(2, "0");
+
+    const modal = document.querySelector(".noncrash-modal");
+
+    modal.querySelector(".noncrash-title").textContent = "Your timezone";
+    modal.querySelector(".noncrash-description").textContent =
+        `Your local timezone is ${timezone}.`;
+    modal.querySelector(".noncrash-details").textContent =
+        `UTC difference: ${sign}${hours}:${minutes}`;
+
+    modal.querySelector(".noncrash-recommendation").textContent =
+        "This information is detected automatically by your browser.";
+
+    modal.querySelector(".noncrash-retry").hidden = true;
+
+    modal.showModal();
+});
+
+document.querySelector(".noncrash-close").addEventListener("click", () => {
+    document.querySelector(".noncrash-modal").close();
+});
