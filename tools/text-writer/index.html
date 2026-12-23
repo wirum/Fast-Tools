@@ -23,7 +23,22 @@
         </section>
 
         <div class="TextWriter-controls">
-            <button id="exportText">Export TXT</button>
+
+            <button id="exportText" type="button">
+                Export TXT
+            </button>
+
+            <div class="TextWriter-actions">
+                <div class="TextWriter-stats">
+                    <span id="charCount">0 characters</span>
+                    <span id="paragraphCount">0 paragraphs</span>
+                    <span id="lineCount">0 lines</span>
+                </div>
+
+                <button id="focusMode" type="button">
+                    Focus Mode
+                </button>
+            </div>
 
             <div class="TextWriter-promo">
                 <p>Need your text as a PDF or DOCX?</p>
@@ -31,20 +46,20 @@
                 <a href="../fileon/pages/documents.html" target="_blank">
                     <strong>Check out FileOn!</strong>
                 </a>
-                <span>Your text will be uploaded right away for conversion in FileOn.</span>
-            </div>
 
-            <div class="TextWriter-stats">
-                <span id="charCount">0 characters</span>
-                <span id="paragraphCount">0 paragraphs</span>
-                <span id="lineCount">0 lines</span>
+                <span>Your text will be uploaded right away for conversion in FileOn.</span>
             </div>
 
             <footer class="TextWriter-footer">
                 <p>&copy; 2026 Text Writer - Made by Lucas</p>
                 <img src="../../assets/images/Brasil.svg" alt="Brazilian flag">
             </footer>
+
         </div>
+
+        <button id="exitFocusMode" type="button">
+            Exit Focus Mode
+        </button>
     </main>
 </body>
 

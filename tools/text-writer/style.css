@@ -137,82 +137,100 @@ body::after {
 /        BUTTONS        /
 /----------------------*/
 
-#exportText {
-    align-self: center;
+#exportText,
+#focusMode,
+#exitFocusMode {
     padding: 10px 22px;
-
     background-color: var(--surface);
     color: var(--text);
-
     border: 1px solid var(--border-soft);
     border-radius: 10px;
-
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
-
+    white-space: nowrap;
     cursor: pointer;
     transition: 0.2s ease;
 }
 
-#exportText:hover {
+#exportText:hover,
+#focusMode:hover,
+#exitFocusMode:hover {
     background-color: var(--accent);
     border-color: var(--accent);
     color: #081222;
 }
 
-#exportText:active {
+#exportText:active,
+#focusMode:active,
+#exitFocusMode:active {
     transform: scale(0.97);
 }
 
-#exportText:focus-visible {
+#exportText:focus-visible,
+#focusMode:focus-visible,
+#exitFocusMode:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
-@media (max-width: 600px) {
-    .TextWriter {
-        padding: 12px;
-        gap: 10px;
-    }
-
-    #textInput {
-        padding: 14px;
-    }
-}
-
 /*----------------------/
-/     EDITOR STATS      /
+/       CONTROLS        /
+/  contadores | exportar | foco
+/        promo e rodapé embaixo
 /----------------------*/
 
-.TextWriter-stats {
-    display: flex;
-    justify-content: center;
+.TextWriter-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
+    gap: 12px;
+    width: 100%;
+}
+
+/* tudo que não é botão/contador ocupa uma linha inteira, centralizado */
+.TextWriter-controls>* {
+    grid-column: 1 / -1;
+    justify-self: center;
+}
+
+/* deixa os contadores e o Focus Mode entrarem direto na grade */
+.TextWriter-actions {
+    display: contents;
+}
+
+.TextWriter-stats {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    display: flex;
     flex-wrap: wrap;
     gap: 8px;
 }
 
+#exportText {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+}
+
+#focusMode {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+}
+
 .TextWriter-stats span {
-    padding: 7px 12px;
-
+    min-width: 120px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    text-align: center;
     background-color: var(--surface);
-    color: var(--text);
-
     border: 1px solid var(--border-soft);
-    border-radius: 8px;
-
+    border-radius: 10px;
     font-size: 12px;
     font-weight: 500;
     opacity: 0.85;
-}
-
-.TextWriter-controls {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
 }
 
 .TextWriter-footer {
@@ -220,24 +238,26 @@ body::after {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    width: 100%;
     margin: 0;
 }
 
-.TextWriter-stats span {
-    min-width: 120px;
-    box-sizing: border-box;
-    text-align: center;
+.TextWriter-footer p {
+    margin: 0;
+    font-size: 13px;
+    opacity: 0.7;
 }
 
-/*----------------------/
-/      FILEON PROMO     /
-/----------------------*/
+.TextWriter-footer img {
+    width: 24px;
+    height: auto;
+}
 
 .TextWriter-promo {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
+    text-align: center;
     font-size: 13px;
     opacity: 0.75;
 }
@@ -250,10 +270,104 @@ body::after {
     color: #62d394;
     font-weight: 700;
     text-decoration: none;
-    transition: 0.2s ease;
 }
 
 .TextWriter-promo a:hover {
     color: var(--accent);
     text-decoration: underline;
+}
+
+/*----------------------/
+/      FOCUS MODE       /
+/----------------------*/
+
+#exitFocusMode {
+    display: none;
+}
+
+body.focus-mode .TextWriter {
+    padding: 24px;
+    gap: 0;
+}
+
+body.focus-mode .TextWriter-header,
+body.focus-mode .TextWriter-controls {
+    display: none;
+}
+
+body.focus-mode .TextWriter-editor {
+    flex: 1;
+    width: min(100%, 900px);
+    align-self: center;
+}
+
+body.focus-mode #textInput {
+    font-size: 18px;
+    line-height: 1.7;
+    padding: 40px;
+}
+
+body.focus-mode #exitFocusMode {
+    display: block;
+    position: fixed;
+    top: 18px;
+    right: 24px;
+    z-index: 1001;
+}
+
+/*----------------------/
+/        MOBILE         /
+/----------------------*/
+
+@media (max-width: 800px) {
+    .TextWriter-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .TextWriter-stats {
+        grid-column: 1 / -1;
+        justify-self: center;
+        justify-content: center;
+    }
+
+    .TextWriter-stats span {
+        min-width: 0;
+    }
+
+    #exportText {
+        grid-column: 1;
+        grid-row: 2;
+        justify-self: end;
+    }
+
+    #focusMode {
+        grid-column: 2;
+        grid-row: 2;
+        justify-self: start;
+    }
+}
+
+@media (max-width: 600px) {
+    .TextWriter {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    #textInput {
+        padding: 14px;
+    }
+
+    body.focus-mode .TextWriter {
+        padding: 12px;
+    }
+
+    body.focus-mode #textInput {
+        padding: 48px 18px 18px;
+        font-size: 16px;
+    }
+
+    body.focus-mode #exitFocusMode {
+        top: 12px;
+        right: 12px;
+    }
 }

@@ -88,3 +88,14 @@ fileOnLink.addEventListener("click", () => {
 
     console.log("[Text Writer] Text saved:", text);
 });
+
+const focusModeButton = document.querySelector("#focusMode");
+const exitFocusModeButton = document.querySelector("#exitFocusMode");
+
+focusModeButton.addEventListener("click", () => {
+    document.body.classList.add("focus-mode");
+});
+
+exitFocusModeButton.addEventListener("click", () => {
+    document.body.classList.remove("focus-mode");
+});

@@ -2,14 +2,14 @@
 
 A lightweight, browser-based text editor built as part of the Fast Tools project.
 
-Text Writer provides a simple writing enviroment with basci text statistics and TXT export. It also integrates with FileOn, allowing users to send their text directly to the document converter for further processing into PDF's or DOCX's.
+Text Writer provides a simple writing environment with basic text statistics and TXT export. It also integrates with FileOn, allowing users to send their text directly to the document converter for further processing into PDFs or DOCXs.
 
 ## Features
 
 - **Text Editor:** Write and edit plain text directly in the browser
 - **Live Statistics:** Displays character, paragraph, and line counts while typing
 - **TXT Export:** Download your current text as a txt file
-- **Tab identation:** Insert spaces using the tab key inside the editor
+- **Tab indentation:** Insert spaces using the tab key inside the editor
 - **FileOn integration:** Transfer your current text directly to FileOn for conversion into PDF or DOCX
 
 ## FileOn Integration
