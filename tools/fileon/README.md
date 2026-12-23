@@ -36,6 +36,13 @@ Use **Go back** to choose more files.
 
 ### Image compress
 
+1. Add your file 
+2. Select a compression percentage*¹
+3. Click compress
+
+*¹ **Important:**
+If your image file is a PNG, it will be converted to WebP so the compression works, otherwise the file would just get bigger.
+
 ## Running
 
 ## Running on web
@@ -62,7 +69,7 @@ HTML, CSS, JavaScript, PDF-lib, Fontkit, DOCX, Mammoth.js, PDF.js, JSZip, and ff
 
 ## File Interpreter
 
-The File Interpreter is a small internal tool for checking file metadata. It is separate from the main conversion tools.
+The File Interpreter is a small internal tool for checking file metadata. It is separate from the main conversion tools. To access it, on the main page, Not the dedicated/tools, click the Brazil flag on the footer. It shall open.
 
 ## Credits and AI use
 
