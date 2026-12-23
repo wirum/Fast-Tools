@@ -52,11 +52,15 @@ A basic calculator for hours.
 
 ## Text Writer
 
-Write text directly from your browser and export it
+Write and edit text directly in your browser, track your writing time, and export your documents.
 
-- Text Writing
-- Paragraph, Lines, and character counting
-- Connection with FileOn for DOCX and PDF conversions
+- Text Editing
+- Live Character, Paragraph, and Line Counting
+- Writing Time Tracking
+- Session and Total Usage Statistics
+- Focus Mode
+- TXT Export
+- FileOn Integration for PDF and DOCX Conversion
 
 ### Graph
 
