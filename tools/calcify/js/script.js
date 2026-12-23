@@ -883,6 +883,14 @@ function verifyHours() {
         return false;
     }
 
+    const firstHours = Number(firstTime.split(":")[0]);
+    const secondHours = Number(secondTime.split(":")[0]);
+
+    if (!Number.isFinite(firstHours) || !Number.isFinite(secondHours)) {
+        document.getElementById("hoursResult").innerText = "Invalid time value!";
+        return false;
+    }
+
     return true;
 }
 
@@ -902,6 +910,11 @@ function addHours() {
             totalMinutes = firstMinutes - secondMinutes;
         } else {
             totalMinutes = firstMinutes + secondMinutes;
+        }
+
+        if (!Number.isFinite(totalMinutes)) {
+            document.getElementById("hoursResult").innerText = "Calculation error!";
+            return;
         }
 
         const sign = totalMinutes < 0 ? "-" : "";
