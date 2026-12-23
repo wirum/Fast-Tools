@@ -60,11 +60,27 @@ body::after {
 }
 
 .TextWriter-header {
-    text-align: center;
+    text-align: left;
+}
+
+.TextWriter-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.TextWriter-header h1 span {
+    color: #62d394;
+}
+
+.TextWriter-header p {
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: 0.7;
 }
 
 .TextWriter-header>* {
-    margin: 0;
+    margin-bottom: 0;
 }
 
 .TextWriter-editor {
@@ -212,4 +228,32 @@ body::after {
     min-width: 120px;
     box-sizing: border-box;
     text-align: center;
+}
+
+/*----------------------/
+/      FILEON PROMO     /
+/----------------------*/
+
+.TextWriter-promo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.TextWriter-promo p {
+    margin: 0;
+}
+
+.TextWriter-promo a {
+    color: #62d394;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.TextWriter-promo a:hover {
+    color: var(--accent);
+    text-decoration: underline;
 }
