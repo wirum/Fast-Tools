@@ -2,7 +2,7 @@
 
 Este documento descreve a organização atual dos arquivos e diretórios do projeto Fast Tools.
 
-## Visao geral
+## Visão geral
 
 ```text
 Fast Tools/
@@ -16,8 +16,8 @@ Fast Tools/
 |   |-- Chrono/
 |   |-- FileOn/
 |   |-- Graph/
+|   |-- Hours/
 |   |-- Odd/
-|   |-- cards/
 |   `-- images/
 |-- css/
 |   `-- style.css
@@ -28,24 +28,25 @@ Fast Tools/
     |-- chrono/
     |-- fileon/
     |-- graph/
-    `-- odd/
+    |-- hours/
+    |-- odd/
+    `-- text-writer/
 ```
 
 ## Arquivos da raiz
 
-- `index.html`: pagina principal e hub de acesso às ferramentas.
-- `css/style.css`: estilos compartilhados da pagina inicial.
-- `js/script.js`: scripts da pagina inicial; atualmente nao possui conteudo.
-- `README.md`: apresentacao geral, ferramentas, tecnologias e instrucoes de uso.
+- `index.html`: página principal e hub de acesso às ferramentas.
+- `css/style.css`: estilos compartilhados da página inicial.
+- `js/script.js`: scripts da página inicial.
+- `README.md`: apresentação geral, ferramentas, tecnologias e instruções de uso.
 - `ROADMAP.md`: etapas planejadas e concluídas do projeto.
-- `LICENSE.md`: licenca MIT do projeto.
-- `.gitignore`: regras de arquivos e diretorios ignorados pelo Git.
+- `LICENSE.md`: licença MIT do projeto.
+- `.gitignore`: regras de arquivos e diretórios ignorados pelo Git.
 
 ## Recursos compartilhados
 
 ```text
 assets/
-|-- cards/
 |-- Chrono/
 |   |-- Current1.png
 |   |-- Current2.png
@@ -53,6 +54,7 @@ assets/
 |   |-- Current4.png
 |   |-- V1-1.png
 |   |-- V1-2.png
+|   |-- favicon.ico
 |   |-- halloweensticker.png
 |   |-- pumpkin.png
 |   |-- spiderweb.svg
@@ -69,16 +71,20 @@ assets/
 |   |-- Current2.png
 |   |-- Current3.png
 |   |-- OSOD.png
-|   `-- RSOD.png
+|   |-- RSOD.png
+|   `-- favicon.ico
+|-- Hours/
+|   `-- Current.png
 |-- Odd/
 |   `-- Current.png
 `-- images/
     |-- Brasil.svg
     |-- Current.png
+    |-- favicon.ico
     `-- hat.png
 ```
 
-Os arquivos em `assets/` fornecem imagens, iconografia, fontes e sons usados pelo hub e pelas ferramentas integradas.
+Os arquivos em `assets/` fornecem imagens, ícones, fontes e sons usados pelo hub e pelas ferramentas integradas.
 
 ## Ferramentas
 
@@ -91,21 +97,30 @@ tools/chrono/
 |-- css/
 |   `-- style.css
 `-- js/
-    `-- script.js
+    |-- alarm.js
+    |-- clock.js
+    |-- pomodoro.js
+    |-- script.js
+    |-- seasonal.js
+    |-- stopwatch.js
+    |-- timer.js
+    `-- utils/
+        |-- audio-utils.js
+        |-- time-utils.js
+        `-- ui-utils.js
 ```
 
 - `index.html`: interface do Chrono.
-- `css/style.css`: aparencia visual da ferramenta.
-- `js/script.js`: cronometro, temporizador, Pomodoro e relogio local.
-- `README.md`: descricao e documentacao da ferramenta.
+- `css/style.css`: aparência visual da ferramenta.
+- `js/`: módulos de alarme, relógio, Pomodoro, efeitos sazonais, cronômetro, temporizador e utilitários.
+- `README.md`: descrição e documentação da ferramenta.
 
 ### Calcify
 
 ```text
 tools/calcify/
-|-- README.md
 |-- KNOWNBUGS.md
-|-- LICENSE
+|-- README.md
 |-- index.html
 |-- assets/
 |   |-- favicon/
@@ -137,10 +152,10 @@ tools/calcify/
 
 - `index.html`: interface da calculadora.
 - `css/style.css`: estilos da interface.
-- `js/script.js`: avaliacao de expressões, historico e recursos matematicos.
-- `tests/`: runner e casos de teste do mecanismo de calculo.
+- `js/script.js`: avaliação de expressões, histórico e recursos matemáticos.
+- `tests/`: runner e casos de teste do mecanismo de cálculo.
 - `KNOWNBUGS.md`: lista de problemas conhecidos.
-- `assets/`: favicons e imagens de versoes da interface.
+- `assets/`: favicons e imagens de versões da interface.
 
 ### Odd ou Even
 
@@ -149,7 +164,7 @@ tools/odd/
 `-- index.html
 ```
 
-- `index.html`: pagina independente para verificar se um numero inteiro é par ou impar.
+- `index.html`: página independente para verificar se um número inteiro é par ou ímpar.
 
 ### Graph
 
@@ -164,11 +179,42 @@ tools/graph/
     `-- script.js
 ```
 
-- `index.html`: interface para criacao de graficos.
+- `index.html`: interface para criação de gráficos.
 - `css/style.css`: estilos e layout da ferramenta.
-- `js/script.js`: gerenciamento dos dados, configuracoes e exportacoes.
-- `test-data.json`: dados de exemplo para testes e demonstracoes.
-- `README.md`: descricao e documentacao da ferramenta.
+- `js/script.js`: gerenciamento dos dados, configurações e exportações.
+- `test-data.json`: dados de exemplo para testes e demonstrações.
+- `README.md`: descrição e documentação da ferramenta.
+
+### Hours
+
+```text
+tools/hours/
+|-- README.md
+|-- index.html
+|-- style.css
+`-- tests/
+    |-- test-cases.js
+    `-- test-engine.js
+```
+
+- `index.html`: interface da ferramenta Hours.
+- `style.css`: estilos da interface.
+- `tests/`: casos e mecanismo de teste da ferramenta.
+- `README.md`: descrição e documentação da ferramenta.
+
+### Text Writer
+
+```text
+tools/text-writer/
+|-- index.html
+|-- style.css
+`-- js/
+    `-- script.js
+```
+
+- `index.html`: interface do Text Writer.
+- `style.css`: estilos da ferramenta.
+- `js/script.js`: lógica interativa da ferramenta.
 
 ### FileOn
 
@@ -227,25 +273,26 @@ tools/fileon/
             `-- file3.txt
 ```
 
-- `index.html`: pagina inicial do FileOn.
+- `index.html`: página inicial do FileOn.
 - `css/style.css`: estilos principais da interface.
-- `js/script.js`: inicializacao e orquestracao da aplicacao.
+- `js/script.js`: inicialização e orquestração da aplicação.
 - `js/ui-manager.js`: gerenciamento da interface e dos elementos visuais.
-- `js/converters/`: modulos de conversao por categoria.
-- `js/utils/`: validacao, filas, memoria, erros, decodificacao e relatorios.
-- `pages/`: categorias e paginas das ferramentas de conversao.
-- `test stuff/`: arquivos HTML, CSS e JavaScript usados em testes locais.
-- `README.md`: descricao e instrucoes da ferramenta.
-- `STRUCTURE.md`: estrutura especifica do FileOn.
-- `to-do.md`: pendencias e melhorias planejadas.
+- `js/converters/`: módulos de conversão por categoria.
+- `js/utils/`: validação, filas, memória, erros, decodificação e relatórios.
+- `pages/`: categorias e páginas das ferramentas de conversão.
+- `test stuff/`: arquivos HTML, CSS, JavaScript e dados usados em testes locais.
+- `README.md`: descrição e instruções da ferramenta.
+- `STRUCTURE.md`: estrutura específica do FileOn.
+- `to-do.md`: pendências e melhorias planejadas.
 
 ## Tecnologias
 
 O projeto utiliza principalmente HTML, CSS e JavaScript no navegador. Bibliotecas integradas podem incluir Bootstrap, Lucide, ApexCharts, pdf-lib, PDF.js, Mammoth e DOCX, dependendo da ferramenta.
 
-## Observacoes
+## Observações
 
 - Cada ferramenta possui uma estrutura independente dentro de `tools/`.
-- A pagina raiz funciona como hub e direciona o usuario para cada ferramenta.
+- A página raiz funciona como hub e direciona o usuário para cada ferramenta.
 - Recursos compartilhados ficam em `assets/`.
-- Arquivos de documentacao específicos ficam junto das respectivas ferramentas.
+- Arquivos de documentação específicos ficam junto das respectivas ferramentas.
+- Os arquivos em `tests/` e `test stuff/` são recursos de teste e demonstração.
