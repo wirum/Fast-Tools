@@ -167,5 +167,32 @@ export const tests = [
         input: "12 PM",
         targetFormat: "24",
         expected: "12:00"
+    },
+
+    {
+        type: "timezone",
+        name: "same timezone",
+        input: "2026-01-15T12:00",
+        fromTimezone: "America/Sao_Paulo",
+        toTimezone: "America/Sao_Paulo",
+        expected: "15/01/2026, 12:00"
+    },
+
+    {
+        type: "timezone",
+        name: "São Paulo to London",
+        input: "2026-01-15T12:00",
+        fromTimezone: "America/Sao_Paulo",
+        toTimezone: "Europe/London",
+        expected: "15/01/2026, 15:00"
+    },
+
+    {
+        type: "timezone",
+        name: "São Paulo to New York",
+        input: "2026-01-15T12:00",
+        fromTimezone: "America/Sao_Paulo",
+        toTimezone: "America/New_York",
+        expected: "15/01/2026, 10:00"
     }
 ];

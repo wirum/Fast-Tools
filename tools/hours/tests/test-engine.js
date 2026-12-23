@@ -14,6 +14,18 @@ window.testing = function () {
             convertTime();
 
             actual = document.getElementById("timeResult").innerText;
+        } else if (test.type === "timezone") {
+            const input = document.getElementById("timezoneInput");
+
+            input.type = "datetime-local";
+            input.value = test.input;
+
+            document.getElementById("fromTimezone").value = test.fromTimezone;
+            document.getElementById("toTimezone").value = test.toTimezone;
+
+            convertTimezone();
+
+            actual = document.getElementById("timezoneResult").innerText;
         } else {
             document.getElementById("firstTime").value = test.firstTime;
             document.getElementById("secondTime").value = test.secondTime;
