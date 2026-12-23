@@ -81,18 +81,12 @@ header {
 .main-hero {
     color: var(--text-primary);
     background:
-        /* pinheiros e neve branca para continuar no fundo */
-        /* névoa de neve: suave em cima, branca embaixo */
-        /* pinheiros, sem a onda branca */
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23ffffff' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
-        /* estrelas */
-        radial-gradient(circle at 20px 30px, #fff 1px, transparent 2px) 0 0 / 170px 190px,
-        radial-gradient(circle at 90px 120px, #ffffff99 1px, transparent 2px) 0 0 / 230px 210px,
-        /* aurora */
-        linear-gradient(168deg, transparent 12%, #8eb8a522 28%, transparent 44%),
-        linear-gradient(168deg, transparent 32%, #86aaa01a 46%, #a59bb51a 56%, transparent 70%),
-        /* céu */
-        linear-gradient(#111c2c, #263d50);
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23fff' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
+        radial-gradient(circle at 20px 30px, #8fa8ba 1px, transparent 2px) 0 0 / 170px 190px,
+        radial-gradient(circle at 90px 120px, #8fa8ba 1px, transparent 2px) 0 0 / 230px 210px,
+        linear-gradient(168deg, transparent 8%, #3dffa826 18%, transparent 30%),
+        linear-gradient(168deg, transparent 22%, #35d6c51c 32%, #8a6cff1c 40%, transparent 52%),
+        linear-gradient(#050a18, #102a43);
 }
 
 .hero {
@@ -284,12 +278,9 @@ header {
 
 .tools-section {
     padding: 220px 0 100px;
-    /* espaço pra neve derreter antes do título */
     color: var(--text-dark-primary);
     background:
-        /* o derretimento */
         linear-gradient(#fff, #c3d6e6cc 40px, #6c89a866 100px, transparent 200px),
-        /* montes de neve ao luar, bem de leve */
         radial-gradient(ellipse 60% 260px at 0% 55%, #7fa6c91f, transparent),
         radial-gradient(ellipse 50% 300px at 100% 80%, #8fb8a814, transparent),
         var(--bg-primary);
@@ -380,7 +371,8 @@ header {
 .terra-art,
 .chrono-art,
 .graph-art,
-.fileon-art {
+.fileon-art,
+.hours-art {
     position: absolute;
     right: 55px;
     top: 50%;
@@ -406,7 +398,8 @@ header {
 .terra-art span,
 .chrono-art span,
 .graph-art span,
-.fileon-art span {
+.fileon-art span,
+.hours-art span {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -415,7 +408,8 @@ header {
 .tool-card:hover .terra-art,
 .tool-card:hover .chrono-art,
 .tool-card:hover .graph-art,
-.tool-card:hover .fileon-art {
+.tool-card:hover .fileon-art,
+.tool-card:hover .hours-art {
     color: var(--accent);
     opacity: 0.3;
 }
@@ -459,7 +453,8 @@ header {
 .terra-art i,
 .chrono-art i,
 .graph-art i,
-.fileon-art i {
+.fileon-art i,
+.hours-art i {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
 }
@@ -567,6 +562,27 @@ header {
 
 .tool-card:hover .fileon-art i:nth-child(2) {
     transform: rotate(12deg) translate(18px, 20px);
+}
+
+.hours-art {
+    gap: 28px;
+    font-size: 4.8rem;
+}
+
+.hours-art i:nth-child(1) {
+    transform: rotate(-12deg) translate(-8px, -12px);
+}
+
+.hours-art i:nth-child(2) {
+    transform: rotate(10deg) translate(8px, 12px);
+}
+
+.tool-card:hover .hours-art i:nth-child(1) {
+    transform: rotate(-20deg) translate(-16px, -20px);
+}
+
+.tool-card:hover .hours-art i:nth-child(2) {
+    transform: rotate(18deg) translate(16px, 20px);
 }
 
 .about-section {
@@ -680,4 +696,12 @@ footer p {
 .development:hover h1,
 .development:hover span {
     color: var(--accent);
+}
+
+.tool-card.new {
+    border-color: #5bb8e8;
+}
+
+.tool-card.new .tool-status {
+    color: #5bb8e8;
 }
