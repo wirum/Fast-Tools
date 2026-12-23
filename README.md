@@ -48,7 +48,7 @@ A basic calculator for hours.
 - 24hrs and 12hrs conversions
 - Timezone conversions
 
-![Hours calculator screenshot](assets/hours/Current.png)
+![Hours calculator screenshot](assets/Hours/Current.png)
 
 ### Graph
 
@@ -60,7 +60,7 @@ A chart creation tool for building and customizing data visualizations.
 - Data import and export
 - Customizable chart appearance
 
-![Graph screenshot](assets/Graph/Current1.png)
+![Graph screenshot](assets/Graph/Current2.png)
 
 ### FileOn
 
@@ -122,3 +122,5 @@ AI was used for debugging assistance and as a guide for technical research. All 
 ## License
 
 MIT License.
+
+# And to whoever is reading this, Merry Christmas and Happy new Year!
