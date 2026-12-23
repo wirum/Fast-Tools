@@ -1,5 +1,6 @@
 import {
     downloadFile,
+    showError
 } from "../script.js";
 
 function parseXML(node) {
@@ -75,6 +76,22 @@ function parseCSV(input) {
 
     const headers = rows.shift();
 
+    const duplicateHeaders = headers.filter(
+        (header, index) => headers.indexOf(header) !== index
+    );
+
+    if (duplicateHeaders.length > 0) {
+        const duplicates = [...new Set(duplicateHeaders)];
+
+        showError(
+            "Duplicate CSV headers",
+            "The CSV file contains duplicate column names.",
+            `Duplicate columns: ${duplicates.join(", ")}`
+        );
+
+        return null;
+    }
+
     return rows.map(values => {
         const entry = {};
 
@@ -147,6 +164,10 @@ export async function convertData(file, format, onProgress, shouldDownload = tru
         data = parseXML(xml.documentElement);
     } else if (extension === "csv") {
         data = parseCSV(content);
+
+        if (data === null) {
+            return null;
+        }
     } else {
         throw new Error(`Unsupported input format: ${extension}`);
     }
