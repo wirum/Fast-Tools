@@ -26,7 +26,25 @@ Some conversions may have limits depending on the file and browser. Large files 
 
 Use **Go back** to choose more files.
 
-## Run Locally
+### Zip tool
+
+1. Choose ZIP or UN-ZIP
+2. Drop your compressed file
+3. Click compress/extract
+4. In case of extract, you can download each file individually or all at once (Caution with large files/large quantities)
+5. In case of compress, your file should be downloaded right away
+
+## Running
+
+## Running on web
+
+You can run it by the domain, which is prefferable.
+
+[Open FileOn](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
+
+## Running locally
+
+Or you can run it on your device.
 
 Clone the repository:
 
@@ -35,10 +53,6 @@ git clone https://github.com/wirum/Fast-Tools.git
 ```
 
 Serve the repository over HTTP using a local server, such as VS Code Live Server, then open `tools/fileon/index.html` through that server. Opening the file directly as a `file://` URL is not supported.
-
-Or you can run it by the domain, which is prefferable.
-
-[Open FileOn online](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
 
 ## Built With
 
