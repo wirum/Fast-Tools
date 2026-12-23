@@ -77,3 +77,14 @@ function updateStats() {
 textInput.addEventListener("input", updateStats);
 
 updateStats();
+
+const fileOnLink = document.querySelector(".TextWriter-promo a");
+
+// Send editor content to FileOn
+fileOnLink.addEventListener("click", () => {
+    const text = textInput.value;
+
+    localStorage.setItem("fileon:incoming-text", text);
+
+    console.log("[Text Writer] Text saved:", text);
+});

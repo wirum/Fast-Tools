@@ -140,8 +140,22 @@ export async function convertDocument(file, format, onProgress, shouldDownload =
 
     pdfDoc.registerFontkit(fontkit);
 
-    const fontBytes = await fetch("../../assets/FileOn/fonts/NotoSans-Regular.ttf").then(response => response.arrayBuffer());
+    const fontUrl = new URL(
+        "../../../../assets/FileOn/fonts/NotoSans-Regular.ttf",
+        import.meta.url
+    );
 
+    const fontResponse = await fetch(fontUrl);
+
+    if (!fontResponse.ok) {
+        throw new Error(`Failed to load NotoSans font: ${fontResponse.status}`);
+    }
+
+    const fontBytes = await fontResponse.arrayBuffer();
+
+    pdfDoc.registerFontkit(fontkit);
+
+    const customFont = await pdfDoc.embedFont(fontBytes);
     const font = await pdfDoc.embedFont(fontBytes);
 
     const fontSize = 11;

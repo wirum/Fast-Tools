@@ -1314,6 +1314,22 @@ export function setupFileUpload(converters) {
         handleFiles(fileInput.files);
     });
 
+    // IMPORT TEXT FROM TEXT WRITER
+    const incomingText = localStorage.getItem("fileon:incoming-text");
+
+    if (incomingText !== null && currentPage === "documents") {
+        localStorage.removeItem("fileon:incoming-text");
+
+        const file = new File(
+            [incomingText],
+            "document.txt",
+            { type: "text/plain" }
+        );
+
+        handleFiles([file]);
+    }
+
+
     fileUpload.addEventListener("dragover", event => {
         event.preventDefault();
         fileUpload.classList.add("drag-over");
