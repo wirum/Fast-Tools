@@ -21,7 +21,7 @@ Some conversions may have limits depending on the file and browser. Large files 
 
 1. Choose a converter from the menu.
 2. Select files or drag them into the upload area.
-3. Choose an output format or configure the tool, such as selecting ZIP/UN-ZIP mode or image-compression quality.
+3. Choose an output format or configure the tool.
 4. Start the conversion or tool action and download the result.
 
 Use **Go back** to choose more files.
@@ -33,6 +33,8 @@ Use **Go back** to choose more files.
 3. Click compress/extract
 4. In case of extract, you can download each file individually or all at once (Caution with large files/large quantities)
 5. In case of compress, your file should be downloaded right away
+
+### Image compress
 
 ## Running
 

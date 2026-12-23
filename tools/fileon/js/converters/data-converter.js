@@ -1,7 +1,10 @@
 import {
-    downloadFile,
-    showError
+    downloadFile
 } from "../script.js";
+
+import {
+    showError
+} from "../utils/errors.js";
 
 function parseXML(node) {
     const result = {};
