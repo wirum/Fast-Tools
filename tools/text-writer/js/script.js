@@ -1,4 +1,3 @@
-
 const textInput = document.querySelector("#textInput");
 const exportButton = document.querySelector("#exportText");
 const charCount = document.querySelector("#charCount");
@@ -28,32 +27,6 @@ textInput.addEventListener("keydown", (event) => {
         event.preventDefault();
 
         document.execCommand("insertText", false, "    "); // TODO: Replace deprecated execCommand with a modern undo-compatible solution
-    }
-});
-
-exportButton.addEventListener("click", () => {
-    const text = textInput.value;
-
-    const blob = new Blob([text], {
-        type: "text/plain;charset=utf-8"
-    });
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "document.txt";
-
-    link.click();
-
-    URL.revokeObjectURL(url);
-});
-
-textInput.addEventListener("keydown", (event) => {
-    if (event.key === "Tab") {
-        event.preventDefault();
-
-        document.execCommand("insertText", false, "    ");
     }
 });
 
@@ -99,3 +72,83 @@ focusModeButton.addEventListener("click", () => {
 exitFocusModeButton.addEventListener("click", () => {
     document.body.classList.remove("focus-mode");
 });
+
+const HEARTBEAT_INTERVAL = 1000; // 1 second
+const IDLE_TIMEOUT = 60000; // 1 minute
+
+let totalUsageTime = 0;
+let sessionUsageTime = 0;
+
+let lastActivityAt = 0;
+let lastHeartbeatAt = 0;
+let isTracking = false;
+
+const savedUsage = Number(localStorage.getItem("textWriter:usage"));
+
+if (Number.isFinite(savedUsage) && savedUsage >= 0) {
+    totalUsageTime = savedUsage;
+}
+
+document.querySelector("#usageTime").textContent = formatUsageTime(totalUsageTime);
+
+function registerActivity() {
+    const now = Date.now();
+
+    lastActivityAt = now;
+
+    if (!isTracking && !document.hidden) {
+        isTracking = true;
+        lastHeartbeatAt = now;
+    }
+}
+
+function updateHeartbeat() {
+    if (!isTracking || document.hidden) {
+        return;
+    }
+
+    const now = Date.now();
+    const elapsed = Math.min(now - lastHeartbeatAt, HEARTBEAT_INTERVAL);
+
+    totalUsageTime += elapsed;
+    sessionUsageTime += elapsed;
+
+    lastHeartbeatAt = now;
+
+    if (now - lastActivityAt > IDLE_TIMEOUT) {
+        isTracking = false;
+    }
+
+    localStorage.setItem("textWriter:usage", totalUsageTime);
+
+    document.querySelector("#usageTime").textContent = formatUsageTime(totalUsageTime);
+    console.log(`[Text Writer] Total: ${Math.floor(totalUsageTime / 60000)} min | Session: ${Math.floor(sessionUsageTime / 60000)} min`);
+}
+
+const activityEvents = ["keydown", "input", "pointerdown", "scroll"];
+
+activityEvents.forEach((event) => {
+    // capture = true: "scroll" does not bubble up from the textarea
+    document.addEventListener(event, registerActivity, true);
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        isTracking = false;
+    }
+});
+
+setInterval(updateHeartbeat, HEARTBEAT_INTERVAL);
+
+function formatUsageTime(milliseconds) {
+    const totalSeconds = Math.floor(milliseconds / 1000);
+
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+
+    if (hours > 0) {
+        return `${hours}h ${minutes}m used`;
+    }
+
+    return `${minutes}m used`;
+}
