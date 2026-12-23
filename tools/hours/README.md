@@ -50,6 +50,10 @@ Use this section to convert a date and time between timezones.
 
 When no date is provided, the converter uses the current date as a reference. Including a date is recommended for more accurate timezone conversions, especially around daylight saving time changes.
 
+**Extra** 
+
+If you don't know your timezone, click on "What's my timezone?" and it will fetch your timezone by the browser API, if you're using a VPN it might not be very accurate.
+
 ## Running
 
 ### Opening on your browser
