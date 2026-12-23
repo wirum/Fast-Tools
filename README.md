@@ -50,6 +50,14 @@ A basic calculator for hours.
 
 ![Hours calculator screenshot](assets/Hours/Current.png)
 
+## Text Writer
+
+Write text directly from your browser and export it
+
+- Text Writing
+- Paragraph, Lines, and character counting
+- Connection with FileOn for DOCX and PDF conversions
+
 ### Graph
 
 A chart creation tool for building and customizing data visualizations.

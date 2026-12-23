@@ -77,6 +77,10 @@ AI tools helped with debugging, research, and English editing. The project code 
 
 Thanks to nichtnichtjemand and Lemion for helping with a critical fix during the FileOnV2 release.
 
+## Part of Fast Tools
+
+FileOn is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities
+
 ## License
 
 MIT License.

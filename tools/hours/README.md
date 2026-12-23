@@ -101,3 +101,7 @@ The console should display the results of each test and a summary of how many pa
 - CSS
 - JavaScript
 - Intl API for timezone conversion
+
+## Part of Fast Tools
+
+Hours Calculator is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities

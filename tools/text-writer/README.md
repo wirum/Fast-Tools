@@ -56,3 +56,7 @@ text-writer/
 ## Part of Fast Tools
 
 Text Writer is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities
+
+## License
+
+MIT License.

@@ -224,6 +224,11 @@ The most significant use of AI was identifying potential bugs and helping with t
 
 AI was also used to help with my English.
 
+## Part of Fast Tools
+
+Graph is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities
+
 ## License
 
 MIT License.
+

@@ -60,9 +60,6 @@ There's also an **Odd or Even checker**. Enter a number and click **Check!** to 
 ![MobileV1 Experience](assets/images/MobileExperienceV1.png)
 ![First Version](assets/images/FirstVersion.png)
 
-
-
-
 ## What I learned
 
 I learned **JavaScript in practice**, which I hadn't really used before! I worked with APIs such as the **Clipboard API**, and learned about alerts, functions, syntax, value handling, and a lot more... haha.
@@ -97,7 +94,7 @@ V2 introduced a single-expression input and a custom evaluation system with toke
 
 The evaluator was built manually instead of relying on JavaScript's `eval()`.
 
-### V3 (to be released)
+### V3
 
 A full on hub for Calcify engine.
 
@@ -105,15 +102,9 @@ Made **Fast Tools**, a tiny hub including Calcify, Even or Odd, and Terra Tracke
 
 Also reviewed Calcify itself, adding acessibility and more mobile integration. (also new css)
 
-## Fast Tools Visual Identity
+## Part of Fast Tools
 
-- Dark navy background
-- Cyan primary accent
-- Lavender secondary accent
-- Bricolage Grotesque
-- Rounded cards
-- Low-opacity thematic background art
-- Subtle hover movement
+Calcify is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities
 
 ## License
 
