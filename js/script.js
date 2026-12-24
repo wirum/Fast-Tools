@@ -1,4 +1,6 @@
 const favoriteKey = "fast-tools-favorites";
+const sortPreferenceKey = "fast-tools-favorites-first";
+
 
 const cardsContainer = document.querySelector("#tools .row");
 const cardColumns = Array.from(cardsContainer.children);
@@ -6,8 +8,14 @@ const cardColumns = Array.from(cardsContainer.children);
 let favorites = [];
 
 
+
 const sortFavoritesButton = document.querySelector("#sort-favorites");
-let favoritesFirst = false;
+let favoritesFirst = localStorage.getItem(sortPreferenceKey) !== "false";
+
+sortFavoritesButton.classList.toggle("active", favoritesFirst);
+sortFavoritesButton.setAttribute("aria-pressed", favoritesFirst);
+sortFavoritesButton.innerHTML = favoritesFirst ? '<i class="bi bi-star-fill"></i> Favorites first' : '<i class="bi bi-star"></i> Favorites first';
+
 
 
 try {
@@ -134,9 +142,10 @@ sortFavoritesButton.addEventListener("click", () => {
     sortFavoritesButton.classList.toggle("active", favoritesFirst);
     sortFavoritesButton.setAttribute("aria-pressed", favoritesFirst);
 
-    sortFavoritesButton.innerHTML = favoritesFirst
-        ? '<i class="bi bi-star-fill"></i> Favorites first'
-        : '<i class="bi bi-star"></i> Favorites first';
+    sortFavoritesButton.innerHTML = favoritesFirst ? '<i class="bi bi-star-fill"></i> Favorites first' : '<i class="bi bi-star"></i> Favorites first';
+
+    localStorage.setItem(sortPreferenceKey, favoritesFirst);
 
     updateFavorites(true);
 });
+
