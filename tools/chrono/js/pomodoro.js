@@ -226,16 +226,21 @@ pomodoroButtons.forEach(button => {
     });
 });
 
+const pomodoroInput = document.getElementById("pomodoroInput");
+pomodoroInput.addEventListener("input", () => pomodoroInput.setCustomValidity(""));
+
 document.getElementById("pomodoroSet").addEventListener("click", () => {
     if (pomodoroRunning) {
         return;
     }
 
-    const input = document.getElementById("pomodoroInput").value;
+    const input = pomodoroInput.value;
     let seconds = universalInputParser(input); //agora  com o nosso parser geral
 
     if (seconds === null || seconds <= 0) // checa por invalidos
     {
+        pomodoroInput.setCustomValidity("Enter a positive duration, such as 5m or 00:00:05.");
+        pomodoroInput.reportValidity();
         return;
     }
 

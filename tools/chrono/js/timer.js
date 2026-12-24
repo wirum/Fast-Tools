@@ -113,12 +113,17 @@ export function isTimerPaused() {
 
 export function setupTimerListeners() {
     const timerSet = document.getElementById("timerSet");
+    const timerInput = document.getElementById("timerSecondaryInput");
+
+    timerInput.addEventListener("input", () => timerInput.setCustomValidity(""));
 
     timerSet.addEventListener("click", () => {
-        const input = document.getElementById("timerSecondaryInput").value;
+        const input = timerInput.value;
         let seconds = universalInputParser(input);
 
         if (seconds === null || seconds <= 0) {
+            timerInput.setCustomValidity("Enter a positive duration, such as 5m or 00:00:05.");
+            timerInput.reportValidity();
             return;
         }
 

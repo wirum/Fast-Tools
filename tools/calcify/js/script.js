@@ -32,6 +32,10 @@ function calculate() {
         let originalInput = input;
 
         tokenizer();
+        if (!isZero && !Number.isFinite(result)) {
+            document.getElementById("result").innerText = "Result is outside the supported numeric range.";
+            return;
+        }
         if (!isZero) {
             calcHistory(originalInput, result);
 
@@ -80,7 +84,16 @@ function verify() {
     }
 
     if (invalidChars.length > 0) {
-        alert(`These characters will be ingored: ${invalidChars.join(", ")}`);
+        document.getElementById("result").innerText = `Invalid characters: ${invalidChars.join(", ")}`;
+        return false;
+    }
+
+    if (/\d*[.,]\d*[.,]/.test(input) ||
+        /(^|[^\d])[.,](?!\d)/.test(input) ||
+        /\d\s+\d|\d\s*\(|\)\s*(?:\(|\d|[.,])|\(\s*\)/.test(input) ||
+        /^[*/%^]/.test(input.trim())) {
+        document.getElementById("result").innerText = "Invalid expression. Check decimal numbers and operators.";
+        return false;
     }
 
     for (let i = 0; i < input.length; i++) {
@@ -670,6 +683,8 @@ window.addEventListener("load", loadHistory);
 
 
 function loadHistory() {
+    if (!document.getElementById("calcHistory")) return;
+
     if (JSON.parse(localStorage.getItem("history")) != null) {
         calchistory = JSON.parse(localStorage.getItem("history"));
         historytext = calchistory.join("\n");

@@ -1,6 +1,22 @@
 const favoriteKey = "fast-tools-favorites";
 const sortPreferenceKey = "fast-tools-favorites-first";
 
+function readPreference(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (error) {
+        return null;
+    }
+}
+
+function savePreference(key, value) {
+    try {
+        localStorage.setItem(key, value);
+    } catch (error) {
+        // Keep the current state usable when storage is unavailable.
+    }
+}
+
 
 const cardsContainer = document.querySelector("#tools .row");
 const cardColumns = Array.from(cardsContainer.children);
@@ -10,7 +26,7 @@ let favorites = [];
 
 
 const sortFavoritesButton = document.querySelector("#sort-favorites");
-let favoritesFirst = localStorage.getItem(sortPreferenceKey) !== "false";
+let favoritesFirst = readPreference(sortPreferenceKey) !== "false";
 
 sortFavoritesButton.classList.toggle("active", favoritesFirst);
 sortFavoritesButton.setAttribute("aria-pressed", favoritesFirst);
@@ -19,7 +35,7 @@ sortFavoritesButton.innerHTML = favoritesFirst ? '<i class="bi bi-star-fill"></i
 
 
 try {
-    const savedFavorites = JSON.parse(localStorage.getItem(favoriteKey));
+    const savedFavorites = JSON.parse(readPreference(favoriteKey));
 
     if (Array.isArray(savedFavorites)) {
         favorites = savedFavorites;
@@ -29,6 +45,7 @@ try {
 }
 
 const originalOrder = new Map();
+const cardAnimations = new Map();
 
 cardColumns.forEach((column, index) => {
     const card = column.querySelector(".tool-card");
@@ -39,6 +56,8 @@ cardColumns.forEach((column, index) => {
 });
 
 function updateFavorites(animate = false) {
+    animate = animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const positions = new Map();
 
     if (animate) {
@@ -46,6 +65,14 @@ function updateFavorites(animate = false) {
             positions.set(column, column.getBoundingClientRect());
         });
     }
+
+    cardColumns.forEach(column => {
+        const animation = cardAnimations.get(column);
+        if (animation) {
+            animation.cancel();
+            cardAnimations.delete(column);
+        }
+    });
 
     cardColumns.sort((a, b) => {
         const toolA = a.querySelector(".tool-card").dataset.tool;
@@ -65,9 +92,17 @@ function updateFavorites(animate = false) {
         return originalOrder.get(toolA) - originalOrder.get(toolB);
     });
 
+    const focusedElement = cardsContainer.contains(document.activeElement)
+        ? document.activeElement
+        : null;
+
     cardColumns.forEach(column => {
         cardsContainer.appendChild(column);
     });
+
+    if (focusedElement && document.activeElement !== focusedElement) {
+        focusedElement.focus({ preventScroll: true });
+    }
 
     if (animate) {
         cardColumns.forEach(column => {
@@ -77,7 +112,7 @@ function updateFavorites(animate = false) {
             const deltaX = oldPosition.left - newPosition.left;
             const deltaY = oldPosition.top - newPosition.top;
 
-            column.animate([
+            const animation = column.animate([
                 {
                     transform: `translate(${deltaX}px, ${deltaY}px)`
                 },
@@ -88,6 +123,13 @@ function updateFavorites(animate = false) {
                 duration: 450,
                 easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
             });
+
+            cardAnimations.set(column, animation);
+            animation.onfinish = () => {
+                if (cardAnimations.get(column) === animation) {
+                    cardAnimations.delete(column);
+                }
+            };
         });
     }
 }
@@ -125,7 +167,7 @@ document.querySelectorAll(".favorite-btn").forEach(button => {
             favorites.push(toolId);
         }
 
-        localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+        savePreference(favoriteKey, JSON.stringify(favorites));
 
         updateFavoriteButton(button, favorites.includes(toolId));
         if (favoritesFirst) {
@@ -144,7 +186,7 @@ sortFavoritesButton.addEventListener("click", () => {
 
     sortFavoritesButton.innerHTML = favoritesFirst ? '<i class="bi bi-star-fill"></i> Favorites first' : '<i class="bi bi-star"></i> Favorites first';
 
-    localStorage.setItem(sortPreferenceKey, favoritesFirst);
+    savePreference(sortPreferenceKey, favoritesFirst);
 
     updateFavorites(true);
 });

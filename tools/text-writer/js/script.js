@@ -1,6 +1,7 @@
 const textInput = document.querySelector("#textInput");
 const exportButton = document.querySelector("#exportText");
 const charCount = document.querySelector("#charCount");
+const wordCount = document.querySelector("#wordCount");
 const paragraphCount = document.querySelector("#paragraphCount");
 const lineCount = document.querySelector("#lineCount");
 
@@ -43,6 +44,7 @@ function updateStats() {
     }
 
     charCount.textContent = `${characters} characters`;
+    wordCount.textContent = `${text.trim() ? text.trim().split(/\s+/).length : 0} words`;
     paragraphCount.textContent = `${paragraphs} paragraphs`;
     lineCount.textContent = `${lines} lines`;
 }
@@ -59,7 +61,6 @@ fileOnLink.addEventListener("click", () => {
 
     localStorage.setItem("fileon:incoming-text", text);
 
-    console.log("[Text Writer] Text saved:", text);
 });
 
 const focusModeButton = document.querySelector("#focusMode");
@@ -122,7 +123,7 @@ function updateHeartbeat() {
     localStorage.setItem("textWriter:usage", totalUsageTime);
 
     document.querySelector("#usageTime").textContent = formatUsageTime(totalUsageTime);
-    console.log(`[Text Writer] Total: ${Math.floor(totalUsageTime / 60000)} min | Session: ${Math.floor(sessionUsageTime / 60000)} min`);
+    updateReport();
 }
 
 const activityEvents = ["keydown", "input", "pointerdown", "scroll"];
@@ -161,79 +162,46 @@ if (savedText !== null) {
     textInput.value = savedText;
 }
 
+updateStats();
+
 textInput.addEventListener("input", () => {
     localStorage.setItem(TEXT_STORAGE_KEY, textInput.value);
 });
 
 function textStatus() {
     const text = textInput.value;
+    const trimmed = text.trim();
 
-    const characters = text.length;
-    const words = text.trim().length > 0
-        ? text.trim().split(/\s+/).length
-        : 0;
-
-    const paragraphs = text.trim().length > 0
-        ? text.trim().split(/\n\s*\n/).length
-        : 0;
-
-    const lines = text.length > 0
-        ? text.split("\n").length
-        : 0;
-
-    const localStorageData = {};
-
-    Object.keys(localStorage).forEach(key => {
-        const value = localStorage.getItem(key);
-
-        try {
-            localStorageData[key] = JSON.parse(value);
-        }
-        catch {
-            localStorageData[key] = value;
-        }
-    });
-
-    const report = {
+    return {
         editor: {
-            characters,
-            words,
-            paragraphs,
-            lines
+            characters: text.length,
+            words: trimmed ? trimmed.split(/\s+/).length : 0,
+            paragraphs: trimmed ? trimmed.split(/\n\s*\n/).length : 0,
+            lines: text.length ? text.split("\n").length : 0
         },
-
         usage: {
             total: totalUsageTime,
             session: sessionUsageTime,
             tracking: isTracking
-        },
-
-        localStorage: localStorageData
+        }
     };
-
-    console.group("Text Writer Status Report");
-
-    console.log("Editor Statistics:");
-    console.table(report.editor);
-
-    console.log("Usage Statistics:");
-    console.table(report.usage);
-
-    console.log("Current localStorage:");
-    console.table(
-        Object.entries(localStorageData).map(([key, value]) => ({
-            key,
-            value: typeof value === "object"
-                ? JSON.stringify(value)
-                : value
-        }))
-    );
-
-    console.log("Complete Report:", report);
-
-    console.groupEnd();
-
-    return report;
 }
 
+function updateReport() {
+    const report = textStatus();
+    const content = document.querySelector("#writerReportContent");
+    content.textContent = [
+        `Characters: ${report.editor.characters}`,
+        `Words: ${report.editor.words}`,
+        `Paragraphs: ${report.editor.paragraphs}`,
+        `Lines: ${report.editor.lines}`,
+        `Session: ${Math.floor(report.usage.session / 1000)}s`,
+        `Total: ${Math.floor(report.usage.total / 1000)}s`,
+        `Tracking: ${report.usage.tracking ? "active" : "paused"}`
+    ].join("\n");
+}
+
+textInput.addEventListener("input", updateReport);
+document.querySelector("#writerReport").addEventListener("toggle", updateReport);
+updateReport();
 window.textStatus = textStatus;
