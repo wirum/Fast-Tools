@@ -1,10 +1,23 @@
 # Fast Tools
 
-A collection of lightweight browser-based tools designed to make everyday tasks easier. Fast Tools brings together different utilities in one place, focusing on simplicity, accessibility, and practical functionality.
+A collection of lightweight, browser-based tools designed to make everyday tasks easier. Fast Tools brings together practical utilities in one place, focusing on simplicity, accessibility, and ease of use.
 
-The project currently includes five tools: Chrono, Calcify, Odd or Even, Graph, and FileOn. Each tool has its own purpose and interface, and everything runs directly in the browser without requiring installation.
+The project currently includes six tools: Chrono, Calcify, Odd or Even, Hours Calculator, Graph, and FileOn. Each tool has its own purpose and interface, with everything running directly in the browser without requiring installation.
 
 **Website:** [Open Fast Tools](https://wirum.github.io/Fast-Tools/)
+
+## Homepage Features
+
+- Favorite tools for quick access.
+- Favorites-first sorting.
+- Smooth card animations when reorganizing tools.
+- Favorite preferences saved locally in the browser.
+
+## Images
+
+Current website
+
+![Current](assets/images/Current.png)
 
 ## Tools
 
@@ -12,10 +25,10 @@ The project currently includes five tools: Chrono, Calcify, Odd or Even, Graph, 
 
 A time utility combining several features in one interface.
 
-- Stopwatch with lap tracking
-- Countdown timer
-- Pomodoro timer
-- Live local clock
+- Stopwatch with lap tracking.
+- Countdown timer.
+- Pomodoro timer.
+- Live local clock.
 
 ![Chrono screenshot](assets/Chrono/Current1.png)
 
@@ -23,10 +36,10 @@ A time utility combining several features in one interface.
 
 A calculator with a custom-built expression engine, designed to provide more than just numerical results.
 
-- Mathematical expression evaluation
-- Step-by-step calculations with **HowTo**
-- Calculation history
-- Tools for everyday mathematics
+- Mathematical expression evaluation.
+- Step-by-step calculations with **HowTo**.
+- Calculation history.
+- Tools for everyday mathematics.
 
 ![Calcify screenshot](tools/calcify/assets/images/Current.png)
 
@@ -34,43 +47,45 @@ A calculator with a custom-built expression engine, designed to provide more tha
 
 A simple number checker that determines whether an integer is odd or even.
 
-- Instant number checking
-- Straightforward interface
-- Quick results
+- Instant number checking.
+- Straightforward interface.
+- Quick results.
 
 ![Odd or Even screenshot](assets/Odd/Current.png)
 
-### Hours calculator
+### Hours Calculator
 
-A basic calculator for hours.
+A utility for calculating and converting time.
 
-- Addition, Subtraction
-- 24hrs and 12hrs conversions
-- Timezone conversions
+- Time addition and subtraction.
+- 12-hour and 24-hour format conversions.
+- Timezone conversions.
 
-![Hours calculator screenshot](assets/Hours/Current.png)
+![Hours Calculator screenshot](assets/Hours/Current.png)
 
-## Text Writer
+### Text Writer
 
-Write and edit text directly in your browser, track your writing time, and export your documents.
+A browser-based writing tool for creating and editing text, tracking writing sessions, and exporting documents.
 
-- Text Editing
-- Live Character, Paragraph, and Line Counting
-- Writing Time Tracking
-- Session and Total Usage Statistics
-- Focus Mode
-- TXT Export
-- FileOn Integration for PDF and DOCX Conversion
+- Text editing.
+- Live character, paragraph, and line counting.
+- Writing time tracking.
+- Session and total usage statistics.
+- Focus mode.
+- TXT export.
+- FileOn integration for PDF and DOCX conversion.
+
+![Text-Writer screenshot](assets/Text-Writer/Current.png)
 
 ### Graph
 
 A chart creation tool for building and customizing data visualizations.
 
-- Multiple chart types and visualization options
-- Customizable datasets
-- Independent chart configuration
-- Data import and export
-- Customizable chart appearance
+- Multiple chart types and visualization options.
+- Customizable datasets.
+- Independent chart configuration.
+- Data import and export.
+- Customizable chart appearance.
 
 ![Graph screenshot](assets/Graph/Current2.png)
 
@@ -78,13 +93,15 @@ A chart creation tool for building and customizing data visualizations.
 
 A browser-based file converter that processes files locally without uploading them to an external server.
 
-- Image conversions (PNG, JPG, JPEG, WEBP)
-- Document conversions (PDF, DOCX, TXT)
-- Data conversions (JSON, XML, CSV)
-- Drag-and-drop file selection
-- Multiple file selection
+- Image conversions.
+- Document conversions.
+- Data conversions (JSON, XML, CSV).
+- Archive handling.
+- Drag-and-drop file selection.
+- Multiple file selection.
+- Batch processing and conversion reports.
 
-Some data conversions are still partially implemented. Archive conversions are not currently supported.
+Some conversion features may have format-specific limitations. Refer to the tool's interface for supported formats and available operations.
 
 ![FileOn screenshot](assets/FileOn/Current.png)
 
@@ -105,10 +122,13 @@ Fast Tools is built primarily with:
 - PDF.js
 - Mammoth
 - DOCX
+- JSZip
+- fflate
+- fontkit
 
 Different tools use different libraries depending on their functionality.
 
-## How to use
+## How to Use
 
 You can access Fast Tools directly through the [website](https://wirum.github.io/Fast-Tools/).
 
@@ -119,7 +139,7 @@ You can access Fast Tools directly through the [website](https://wirum.github.io
 
 No installation is required.
 
-## Running locally
+## Running Locally
 
 You can clone or download this repository and open the main `index.html` file in your browser.
 
@@ -127,12 +147,14 @@ For local development, you can also use a development server such as VS Code Liv
 
 Some features rely on external libraries, which may require an internet connection depending on how they are loaded.
 
-## AI declarations
+## AI Declarations
 
-AI was used for debugging assistance and as a guide for technical research. All project code is original.
+AI was used for debugging assistance and technical research. All project code is original.
 
 ## License
 
 MIT License.
 
-# And to whoever is reading this, Merry Christmas and Happy new Year!
+---
+
+**And to everyone reading this: Merry Christmas and Happy New Year!**

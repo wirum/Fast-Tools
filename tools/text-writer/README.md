@@ -15,6 +15,10 @@ Text Writer provides a simple writing environment with basic text statistics, us
 - **Focus Mode:** Provides a distraction-free writing environment.
 - **FileOn Integration:** Transfer your current text directly to FileOn for conversion into PDF or DOCX.
 
+## Images
+
+![Current](../../assets/Text-Writer/Current.png)
+
 ## FileOn Integration
 
 Text Writer communicates with FileOn through the browser's localStorage.
