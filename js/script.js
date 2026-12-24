@@ -1,0 +1,124 @@
+const favoriteKey = "fast-tools-favorites";
+
+const cardsContainer = document.querySelector("#tools .row");
+const cardColumns = Array.from(cardsContainer.children);
+
+let favorites = [];
+
+try {
+    const savedFavorites = JSON.parse(localStorage.getItem(favoriteKey));
+
+    if (Array.isArray(savedFavorites)) {
+        favorites = savedFavorites;
+    }
+} catch (error) {
+    favorites = [];
+}
+
+const originalOrder = new Map();
+
+cardColumns.forEach((column, index) => {
+    const card = column.querySelector(".tool-card");
+
+    if (card) {
+        originalOrder.set(card.dataset.tool, index);
+    }
+});
+
+
+
+function updateFavorites(animate = false) {
+    const positions = new Map();
+
+    if (animate) {
+        cardColumns.forEach(column => {
+            positions.set(column, column.getBoundingClientRect());
+        });
+    }
+
+    cardColumns.sort((a, b) => {
+        const toolA = a.querySelector(".tool-card").dataset.tool;
+        const toolB = b.querySelector(".tool-card").dataset.tool;
+
+        const favoriteA = favorites.includes(toolA);
+        const favoriteB = favorites.includes(toolB);
+
+        if (favoriteA && !favoriteB) {
+            return -1;
+        }
+
+        if (!favoriteA && favoriteB) {
+            return 1;
+        }
+
+        return originalOrder.get(toolA) - originalOrder.get(toolB);
+    });
+
+    cardColumns.forEach(column => {
+        cardsContainer.appendChild(column);
+    });
+
+    if (animate) {
+        cardColumns.forEach(column => {
+            const oldPosition = positions.get(column);
+            const newPosition = column.getBoundingClientRect();
+
+            const deltaX = oldPosition.left - newPosition.left;
+            const deltaY = oldPosition.top - newPosition.top;
+
+            column.animate([
+                {
+                    transform: `translate(${deltaX}px, ${deltaY}px)`
+                },
+                {
+                    transform: "translate(0, 0)"
+                }
+            ], {
+                duration: 450,
+                easing: "cubic-bezier(0.2, 0.8, 0.2, 1)"
+            });
+        });
+    }
+}
+
+
+
+function updateFavoriteButton(button, isFavorite) {
+    const toolName = button.closest(".tool-card")
+        .querySelector("h3").textContent.trim();
+
+    button.classList.toggle("active", isFavorite);
+
+    button.setAttribute("aria-pressed", isFavorite);
+    button.setAttribute(
+        "aria-label",
+        `${isFavorite ? "Remove" : "Add"} ${toolName} ${isFavorite ? "from" : "to"} favorites`
+    );
+
+    const icon = button.querySelector("i");
+
+    icon.classList.toggle("bi-star-fill", isFavorite);
+    icon.classList.toggle("bi-star", !isFavorite);
+}
+
+document.querySelectorAll(".favorite-btn").forEach(button => {
+    const card = button.closest(".tool-card");
+    const toolId = card.dataset.tool;
+
+    updateFavoriteButton(button, favorites.includes(toolId));
+
+    button.addEventListener("click", () => {
+        if (favorites.includes(toolId)) {
+            favorites = favorites.filter(favorite => favorite !== toolId);
+        } else {
+            favorites.push(toolId);
+        }
+
+        localStorage.setItem(favoriteKey, JSON.stringify(favorites));
+
+        updateFavoriteButton(button, favorites.includes(toolId));
+        updateFavorites(true);
+    });
+});
+
+updateFavorites();
