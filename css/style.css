@@ -177,83 +177,6 @@ header {
     color: var(--accent);
 }
 
-.hero-visual {
-    position: relative;
-    height: 340px;
-}
-
-.hero-chip {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-
-    padding: 16px 22px;
-
-    background-color: var(--bg-surface);
-    color: var(--text-primary);
-
-    border: 2px solid var(--border-dark);
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-
-    font-size: 1.1rem;
-    font-weight: 500;
-
-    transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    animation: chip-float 6s ease-in-out infinite;
-}
-
-.hero-chip i {
-    font-size: 1.6rem;
-    color: var(--accent);
-}
-
-.hero-chip:hover {
-    border-color: var(--accent);
-    will-change: transform;
-}
-
-.chip-1 {
-    top: 0;
-    left: 8%;
-    --rot: -4deg;
-    animation-delay: 0s;
-}
-
-.chip-2 {
-    top: 80px;
-    right: 0;
-    --rot: 3deg;
-    animation-delay: -1.5s;
-}
-
-.chip-3 {
-    top: 175px;
-    left: 0;
-    --rot: 2deg;
-    animation-delay: -3s;
-}
-
-.chip-4 {
-    top: 262px;
-    right: 10%;
-    --rot: -3deg;
-    animation-delay: -4.5s;
-}
-
-@keyframes chip-float {
-
-    0%,
-    100% {
-        transform: translate3d(0, 0, 0) rotate(var(--rot));
-    }
-
-    50% {
-        transform: translate3d(0, -10px, 0) rotate(var(--rot));
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -268,11 +191,6 @@ header {
     body::after {
         animation: none;
         opacity: 0.05;
-    }
-
-    .hero-chip {
-        transform: rotate(var(--rot));
-        will-change: auto;
     }
 }
 
@@ -372,7 +290,8 @@ header {
 .chrono-art,
 .graph-art,
 .fileon-art,
-.hours-art {
+.hours-art,
+.text-writer-art {
     position: absolute;
     right: 55px;
     top: 50%;
@@ -399,7 +318,8 @@ header {
 .chrono-art span,
 .graph-art span,
 .fileon-art span,
-.hours-art span {
+.hours-art span,
+.text-writer-art span {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -409,7 +329,8 @@ header {
 .tool-card:hover .chrono-art,
 .tool-card:hover .graph-art,
 .tool-card:hover .fileon-art,
-.tool-card:hover .hours-art {
+.tool-card:hover .hours-art,
+.tool-card:hover .text-writer-art {
     color: var(--accent);
     opacity: 0.3;
 }
@@ -454,7 +375,8 @@ header {
 .chrono-art i,
 .graph-art i,
 .fileon-art i,
-.hours-art i {
+.hours-art i,
+.text-writer-art i {
     display: inline-block;
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
 }
@@ -583,6 +505,27 @@ header {
 
 .tool-card:hover .hours-art i:nth-child(2) {
     transform: rotate(18deg) translate(16px, 20px);
+}
+
+.text-writer-art {
+    gap: 28px;
+    font-size: 4.8rem;
+}
+
+.text-writer-art i:nth-child(1) {
+    transform: rotate(-12deg) translate(-8px, -12px);
+}
+
+.text-writer-art i:nth-child(2) {
+    transform: rotate(10deg) translate(8px, 12px);
+}
+
+.tool-card:hover .text-writer-art i:nth-child(1) {
+    transform: rotate(-18deg) translate(-16px, -20px) scale(1.08);
+}
+
+.tool-card:hover .text-writer-art i:nth-child(2) {
+    transform: rotate(16deg) translate(16px, 20px) scale(1.08);
 }
 
 .about-section {
