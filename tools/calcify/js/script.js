@@ -1152,7 +1152,7 @@ function toggleTimezoneDate() {
     }
 }
 
-document.querySelector("#myTimezone").addEventListener("click", () => {
+document.querySelector("#myTimezone")?.addEventListener("click", () => {
     const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
     const offset = -new Date().getTimezoneOffset();
 
@@ -1176,6 +1176,6 @@ document.querySelector("#myTimezone").addEventListener("click", () => {
     modal.showModal();
 });
 
-document.querySelector(".noncrash-close").addEventListener("click", () => {
+document.querySelector(".noncrash-close")?.addEventListener("click", () => {
     document.querySelector(".noncrash-modal").close();
 });

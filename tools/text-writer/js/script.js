@@ -235,3 +235,5 @@ function textStatus() {
 
     return report;
 }
+
+window.textStatus = textStatus;
