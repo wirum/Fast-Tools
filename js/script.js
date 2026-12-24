@@ -120,7 +120,9 @@ document.querySelectorAll(".favorite-btn").forEach(button => {
         localStorage.setItem(favoriteKey, JSON.stringify(favorites));
 
         updateFavoriteButton(button, favorites.includes(toolId));
-        updateFavorites(true);
+        if (favoritesFirst) {
+            updateFavorites(true);
+        }
     });
 });
 
