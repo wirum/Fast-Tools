@@ -152,3 +152,15 @@ function formatUsageTime(milliseconds) {
 
     return `${minutes}m used`;
 }
+
+const TEXT_STORAGE_KEY = "textWriter:content";
+
+const savedText = localStorage.getItem(TEXT_STORAGE_KEY);
+
+if (savedText !== null) {
+    textInput.value = savedText;
+}
+
+textInput.addEventListener("input", () => {
+    localStorage.setItem(TEXT_STORAGE_KEY, textInput.value);
+});
