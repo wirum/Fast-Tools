@@ -164,3 +164,74 @@ if (savedText !== null) {
 textInput.addEventListener("input", () => {
     localStorage.setItem(TEXT_STORAGE_KEY, textInput.value);
 });
+
+function textStatus() {
+    const text = textInput.value;
+
+    const characters = text.length;
+    const words = text.trim().length > 0
+        ? text.trim().split(/\s+/).length
+        : 0;
+
+    const paragraphs = text.trim().length > 0
+        ? text.trim().split(/\n\s*\n/).length
+        : 0;
+
+    const lines = text.length > 0
+        ? text.split("\n").length
+        : 0;
+
+    const localStorageData = {};
+
+    Object.keys(localStorage).forEach(key => {
+        const value = localStorage.getItem(key);
+
+        try {
+            localStorageData[key] = JSON.parse(value);
+        }
+        catch {
+            localStorageData[key] = value;
+        }
+    });
+
+    const report = {
+        editor: {
+            characters,
+            words,
+            paragraphs,
+            lines
+        },
+
+        usage: {
+            total: totalUsageTime,
+            session: sessionUsageTime,
+            tracking: isTracking
+        },
+
+        localStorage: localStorageData
+    };
+
+    console.group("Text Writer Status Report");
+
+    console.log("Editor Statistics:");
+    console.table(report.editor);
+
+    console.log("Usage Statistics:");
+    console.table(report.usage);
+
+    console.log("Current localStorage:");
+    console.table(
+        Object.entries(localStorageData).map(([key, value]) => ({
+            key,
+            value: typeof value === "object"
+                ? JSON.stringify(value)
+                : value
+        }))
+    );
+
+    console.log("Complete Report:", report);
+
+    console.groupEnd();
+
+    return report;
+}
