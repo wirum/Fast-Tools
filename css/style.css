@@ -724,3 +724,37 @@ footer p {
 .favorite-btn.active {
     color: var(--accent);
 }
+
+.tools-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+#sort-favorites {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#sort-favorites:hover {
+    background: var(--bg-accent-surface);
+    color: var(--text-primary);
+}
+
+#sort-favorites.active {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+#sort-favorites i {
+    font-size: 1rem;
+}

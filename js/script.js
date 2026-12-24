@@ -5,6 +5,11 @@ const cardColumns = Array.from(cardsContainer.children);
 
 let favorites = [];
 
+
+const sortFavoritesButton = document.querySelector("#sort-favorites");
+let favoritesFirst = false;
+
+
 try {
     const savedFavorites = JSON.parse(localStorage.getItem(favoriteKey));
 
@@ -25,8 +30,6 @@ cardColumns.forEach((column, index) => {
     }
 });
 
-
-
 function updateFavorites(animate = false) {
     const positions = new Map();
 
@@ -40,8 +43,8 @@ function updateFavorites(animate = false) {
         const toolA = a.querySelector(".tool-card").dataset.tool;
         const toolB = b.querySelector(".tool-card").dataset.tool;
 
-        const favoriteA = favorites.includes(toolA);
-        const favoriteB = favorites.includes(toolB);
+        const favoriteA = favoritesFirst && favorites.includes(toolA);
+        const favoriteB = favoritesFirst && favorites.includes(toolB);
 
         if (favoriteA && !favoriteB) {
             return -1;
@@ -122,3 +125,16 @@ document.querySelectorAll(".favorite-btn").forEach(button => {
 });
 
 updateFavorites();
+
+sortFavoritesButton.addEventListener("click", () => {
+    favoritesFirst = !favoritesFirst;
+
+    sortFavoritesButton.classList.toggle("active", favoritesFirst);
+    sortFavoritesButton.setAttribute("aria-pressed", favoritesFirst);
+
+    sortFavoritesButton.innerHTML = favoritesFirst
+        ? '<i class="bi bi-star-fill"></i> Favorites first'
+        : '<i class="bi bi-star"></i> Favorites first';
+
+    updateFavorites(true);
+});
