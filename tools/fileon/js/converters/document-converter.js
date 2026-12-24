@@ -152,12 +152,8 @@ export async function convertDocument(file, format, onProgress, shouldDownload =
     }
 
     const fontBytes = await fontResponse.arrayBuffer();
-
-    pdfDoc.registerFontkit(fontkit);
-
-    const customFont = await pdfDoc.embedFont(fontBytes);
-
     const font = await pdfDoc.embedFont(fontBytes);
+
 
     const fontSize = 11;
     const margin = 50;

@@ -21,12 +21,39 @@ Some conversions may have limits depending on the file and browser. Large files 
 
 1. Choose a converter from the menu.
 2. Select files or drag them into the upload area.
-3. Choose an output format or configure the tool, such as selecting ZIP/UN-ZIP mode or image-compression quality.
+3. Choose an output format or configure the tool.
 4. Start the conversion or tool action and download the result.
 
 Use **Go back** to choose more files.
 
-## Run Locally
+### Zip tool
+
+1. Choose ZIP or UN-ZIP
+2. Drop your compressed file
+3. Click compress/extract
+4. In case of extract, you can download each file individually or all at once (Caution with large files/large quantities)
+5. In case of compress, your file should be downloaded right away
+
+### Image compress
+
+1. Add your file 
+2. Select a compression percentage*¹
+3. Click compress
+
+*¹ **Important:**
+If your image file is a PNG, it will be converted to WebP so the compression works, otherwise the file would just get bigger.
+
+## Running
+
+## Running on web
+
+You can run it by the domain, which is prefferable.
+
+[Open FileOn](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
+
+## Running locally
+
+Or you can run it on your device.
 
 Clone the repository:
 
@@ -36,23 +63,23 @@ git clone https://github.com/wirum/Fast-Tools.git
 
 Serve the repository over HTTP using a local server, such as VS Code Live Server, then open `tools/fileon/index.html` through that server. Opening the file directly as a `file://` URL is not supported.
 
-Or you can run it by the domain, which is prefferable.
-
-[Open FileOn online](https://wirum.github.io/Fast-Tools/tools/fileon/index.html)
-
 ## Built With
 
 HTML, CSS, JavaScript, PDF-lib, Fontkit, DOCX, Mammoth.js, PDF.js, JSZip, and fflate.
 
 ## File Interpreter
 
-The File Interpreter is a small internal tool for checking file metadata. It is separate from the main conversion tools.
+The File Interpreter is a small internal tool for checking file metadata. It is separate from the main conversion tools. To access it, on the main page, Not the dedicated/tools, click the Brazil flag on the footer. It shall open.
 
 ## Credits and AI use
 
 AI tools helped with debugging, research, and English editing. The project code is original.
 
 Thanks to nichtnichtjemand and Lemion for helping with a critical fix during the FileOnV2 release.
+
+## Part of Fast Tools
+
+FileOn is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities
 
 ## License
 

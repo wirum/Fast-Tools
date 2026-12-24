@@ -5,10 +5,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <link rel="icon" href="../../assets/Chrono/favicon.ico" type="image/x-icon" />
+
   <link rel="stylesheet" href="css/style.css" />
-  
+
   <script src="https://unpkg.com/lucide@latest" defer></script>
-  <script src="js/script.js" defer></script>
+  <script type="module" src="js/script.js" defer></script>
 
   <title>Chrono</title>
 </head>
@@ -16,22 +18,27 @@
 <body>
   <header class="title">
     <h1 class="main-title"> Chrono
-        <span class="badge">Timer</span>
+      <span class="badge">Timer</span>
     </h1>
-        <img src="../../assets/Chrono/halloweensticker.png" width="100px" alt="Terra's Halloween Sticker">
+    <i data-lucide="tree-pine" class="title-icon" aria-hidden="true"></i>
   </header>
 
   <main>
     <section class="clock">
-        <h2 class="secondary-title">Clock</h2>
-        <time id="clock-time">00:00:00</time>
-        <div class="clock-info">
-          <time id="date">Loading date..</time>
-          <p id="timezone">Loading timezone..</p>
-        </div>
+      <h2 class="secondary-title">Christmas Countdown</h2>
+      <p id="xmasTime">--</p>
     </section>
 
-    <section class="stopwatch"> 
+    <section class="clock">
+      <h2 class="secondary-title">Clock</h2>
+      <time id="clock-time">00:00:00</time>
+      <div class="clock-info">
+        <time id="date">Loading date..</time>
+        <p id="timezone">Loading timezone..</p>
+      </div>
+    </section>
+
+    <section class="stopwatch">
       <h2 class="secondary-title">Stopwatch</h2>
       <div class="stopwatchDisplay">
         <p id="timeDisplay">00:00:00.00</p>
@@ -56,7 +63,7 @@
         <button id="toggleLaps" onclick="toggleLapHistory()" aria-expanded="true" aria-controls="laps">
           <span class="button-text">Lap History</span>
           <i data-lucide="chevron-down"></i>
-        </button> 
+        </button>
 
         <div id="laps"></div>
       </div>
@@ -134,10 +141,8 @@
   <footer>
     <p>&copy; 2026 Chrono - Made by Lucas</p>
     <img src="../../assets/images/Brasil.svg" alt="Brasil flag">
+    <img src="../../assets/images/hat.png" alt="Christmas Hat">
   </footer>
-  <div id="ghostJumpscare">
-    <img src="https://media.tenor.com/kQWGvbjuE2IAAAAM/sppoky-ghost.gif" alt="Ghost">
-  </div>
 
 </body>
 

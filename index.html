@@ -4,13 +4,16 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Fast Tools - Small utilities built to solve stuff quickly." />
+
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon" />
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-B/GM4XqrwHnWXNOWMbloTmrYXZg10cakYGmpfsR/bbzQ6JAJI4ihuyADKLnBgrCe" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css" />
 
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js" defer></script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL"
         crossorigin="anonymous"></script>
@@ -57,16 +60,6 @@
                                 <a href="https://github.com/wirum" class="btn btn-ghost bi bi-github">Github</a>
                             </div>
                         </div>
-
-                        <div class="col-lg-5 d-none d-lg-block">
-                            <div class="hero-visual" aria-hidden="true">
-                                <div class="hero-chip chip-1"><i class="bi bi-calculator"></i><span>Calcify</span></div>
-                                <div class="hero-chip chip-2"><i class="bi bi-graph-up"></i><span>Graph</span></div>
-                                <div class="hero-chip chip-3"><i class="bi bi-stopwatch"></i><span>Chrono</span></div>
-                                <div class="hero-chip chip-4"><i class="bi bi-signpost-split"></i><span>Odd or
-                                        Even</span></div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </section>
@@ -76,11 +69,22 @@
                 <p class="section-label"> Tools </p>
                 <h2> Pick what you need </h2>
 
+                <div class="tools-controls">
+                    <button id="sort-favorites" type="button" aria-pressed="false">
+                        <i class="bi bi-star"></i>
+                        Favorites first
+                    </button>
+                </div>
+
                 <div class="row g-4 mt-4">
                     <div class="col-md-6 col-lg-4">
-                        <article class="tool-card">
+                        <article class="tool-card" data-tool="calcify">
                             <div class="tool-content">
                                 <span class="tool-status ready">Ready</span>
+
+                                <button class="favorite-btn" type="button" aria-label="Add Calcify to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
 
                                 <h3> Calcify </h3>
 
@@ -99,9 +103,13 @@
                         </article>
                     </div>
                     <div class="col-md-6 col-lg-4">
-                        <article class="tool-card">
+                        <article class="tool-card" data-tool="odd">
                             <div class="tool-content">
                                 <span class="tool-status ready"> Ready </span>
+
+                                <button class="favorite-btn" type="button" aria-label="Add Calcify to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
 
                                 <h3> Odd or Even</h3>
 
@@ -115,25 +123,13 @@
                         </article>
                     </div>
                     <div class="col-md-6 col-lg-4">
-                        <article class="tool-card cmsoon">
-                            <div class="tool-content">
-                                <span class="tool-status soon">Coming soon</span>
-
-                                <h3>Terra Tracker</h3>
-
-                                <p> Plan weekly coding goals and keep track of your progress</p>
-
-                            </div>
-                            <div class="terra-art">
-                                <i class="bi bi-stopwatch bi bi-stopwatch-icon"></i>
-                                <i class="bi bi-calendar bi bi-calendar-icon"></i>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <article class="tool-card ready">
+                        <article class="tool-card" data-tool="chrono">
                             <div class="tool-content">
                                 <span class="tool-status"> Ready </span>
+
+                                <button class="favorite-btn" type="button" aria-label="Add Calcify to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
 
                                 <h3>Chrono</h3>
 
@@ -148,9 +144,13 @@
                         </article>
                     </div>
                     <div class="col-md-6 col-lg-4">
-                        <article class="tool-card ready">
+                        <article class="tool-card" data-tool="fileon">
                             <div class="tool-content">
-                                <span class="tool-status">New Tool!</span>
+                                <span class="tool-status">Ready</span>
+
+                                <button class="favorite-btn" type="button" aria-label="Add Calcify to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
 
                                 <h3>FileOn</h3>
 
@@ -165,9 +165,13 @@
                         </article>
                     </div>
                     <div class="col-md-6 col-lg-4">
-                        <article class="tool-card ready">
+                        <article class="tool-card" data-tool="graph">
                             <div class="tool-content">
                                 <span class="tool-status"> Ready </span>
+
+                                <button class="favorite-btn" type="button" aria-label="Add Calcify to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
 
                                 <h3>Graph</h3>
 
@@ -181,6 +185,58 @@
                             </div>
                         </article>
                     </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <article class="tool-card" data-tool="hours">
+                            <div class="tool-content">
+
+                                <span class="tool-status">New Tool!</span>
+
+                                <button class="favorite-btn" type="button"
+                                    aria-label="Add Hours Calculator to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
+
+                                <h3>Hours Calculator</h3>
+
+                                <p>Calculate time, convert between 12-hour and 24-hour formats, and convert timezones
+                                </p>
+
+                                <a href="tools/hours/index.html">Open tool →</a>
+                            </div>
+
+                            <div class="hours-art">
+                                <i class="bi bi-clock-history"></i>
+                                <i class="bi bi-arrow-left-right"></i>
+                            </div>
+                        </article>
+                    </div>
+
+
+                    <div class="col-md-6 col-lg-4">
+                        <article class="tool-card" data-tool="text-writer">
+                            <div class="tool-content">
+                                <span class="tool-status ready">New Tool!</span>
+
+                                <button class="favorite-btn" type="button" aria-label="Add Text Writer to favorites">
+                                    <i class="bi bi-star"></i>
+                                </button>
+
+                                <h3>Text Writer</h3>
+
+                                <p>Write, edit, track your writing sessions, and export documents directly in your
+                                    browser</p>
+
+                                <a href="tools/text-writer/index.html">Open tool →</a>
+                            </div>
+
+                            <div class="text-writer-art">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <i class="bi bi-pencil-square"></i>
+                            </div>
+                        </article>
+                    </div>
+
 
                 </div>
             </div>
@@ -196,6 +252,7 @@
                         <article class="tool-card">
                             <div class="tool-content">
                                 <h2>About</h2>
+
                                 <h3>This idea started during Terra, but I kind of took it a bit too far, so I decided to
                                     make it a whole
                                     system of tools built around the Calcify engine.
@@ -232,6 +289,10 @@
 
             <li class="nav-item">
                 <img src="assets/images/Brasil.svg">
+            </li>
+
+            <li class="nav-item">
+                <img src="assets/images/hat.png">
             </li>
 
         </ul>

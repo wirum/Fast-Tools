@@ -135,20 +135,4 @@
 
 - [x] Add "Converted by FileOn" metadata to supported formats
 
-## Phase 13
-
-- [ ] Implement automatic file extension correction based on detected file format.
-    - Detect when the actual file format differs from its extension.
-    - Automatically rename the file using the detected format.
-    - Preserve the original filename for logging and reference.
-    - Pass the corrected file to the selected converter.
-    - Handle compound extensions such as `.tar.gz`.
-    - Avoid automatic correction when format detection is inconclusive.
-
-- [ ] Direct Folder Extraction (File System Access API)
-    - Request permission to access a destination folder.
-    - Recreate the original directory structure.
-    - Write extracted files directly into their respective folders.
-    - Validate archive paths to prevent directory traversal.
-    - Add browser compatibility detection.
-    - Keep individual downloads as a fallback for unsupported browsers (e.g. Firefox).
+## Phase 13 (Cancelled)

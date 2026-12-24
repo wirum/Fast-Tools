@@ -690,7 +690,7 @@ const chartOptions = {
         height: "97%",
         width: "100%",
         foreColor: "#E3E2E6",
-        background: "#131721",
+        background: "#1d2c23",
         fontFamily: "Google Sans Flex, sans-serif"
     },
     series: [],

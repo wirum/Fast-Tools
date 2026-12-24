@@ -106,6 +106,10 @@ JS also had some AI help. Not much also.
 
 The most use of AI was to find potential bugs and testing.
 
+## Part of Fast Tools
+
+Chrono is one of the independent tools included in [Fast Tools](../../README.md), a collection of browser-based utilities
+
 ## License
 
 MIT License.

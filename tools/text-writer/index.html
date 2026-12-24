@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Writer</title>
+
+    <link rel="stylesheet" href="./style.css">
+
+    <script type="module" src="./js/script.js" defer></script>
+</head>
+
+<body>
+    <main class="TextWriter">
+        <header class="TextWriter-header">
+            <h1>Text <span>Writer</span></h1>
+            <p>A simple text writer for your daily needs.</p>
+        </header>
+
+        <section class="TextWriter-editor">
+            <textarea id="textInput" placeholder="Start writing..."></textarea>
+        </section>
+
+        <div class="TextWriter-controls">
+
+            <button id="exportText" type="button">
+                Export TXT
+            </button>
+
+            <div class="TextWriter-actions">
+                <div class="TextWriter-stats">
+                    <span id="charCount">0 characters</span>
+                    <span id="wordCount">0 words</span>
+                    <span id="paragraphCount">0 paragraphs</span>
+                    <span id="lineCount">0 lines</span>
+                    <span id="usageTime">0m used</span>
+                </div>
+
+                <button id="focusMode" type="button">
+                    Focus Mode
+                </button>
+            </div>
+
+            <details id="writerReport">
+                <summary>Writing statistics</summary>
+                <pre id="writerReportContent"></pre>
+            </details>
+
+            <div class="TextWriter-promo">
+                <p>Need your text as a PDF or DOCX?</p>
+
+                <a href="../fileon/pages/documents.html" target="_blank">
+                    <strong>Check out FileOn!</strong>
+                </a>
+
+                <span>Your text will be uploaded right away for conversion in FileOn.</span>
+            </div>
+
+            <footer class="TextWriter-footer">
+                <p>&copy; 2026 Text Writer - Made by Lucas</p>
+                <img src="../../assets/images/Brasil.svg" alt="Brazilian flag">
+            </footer>
+
+        </div>
+
+        <button id="exitFocusMode" type="button">
+            Exit Focus Mode
+        </button>
+    </main>
+</body>
+
+</html>
