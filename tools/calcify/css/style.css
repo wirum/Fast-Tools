@@ -105,6 +105,11 @@ body::after {
     overflow-wrap: anywhere;
 }
 
+#result,
+#calcHistory {
+    overflow-wrap: anywhere;
+}
+
 .HowTo {
     display: none;
     position: absolute;

@@ -52,8 +52,8 @@ body::after {
 .TextWriter {
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
     box-sizing: border-box;
     padding: 16px 24px;
     gap: 12px;
@@ -123,10 +123,6 @@ body::after {
 .TextWriter-footer img {
     width: 24px;
     height: auto;
-}
-
-.TextWriter {
-    min-height: 0;
 }
 
 .TextWriter-editor {
