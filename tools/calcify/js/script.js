@@ -1194,3 +1194,13 @@ document.querySelector("#myTimezone")?.addEventListener("click", () => {
 document.querySelector(".noncrash-close")?.addEventListener("click", () => {
     document.querySelector(".noncrash-modal").close();
 });
+
+// Apply festive theme during the holiday season (December 1st to December 27th)
+// this is modular for other tools.
+
+const now = new Date();
+
+if (now.getMonth() === 11 && now.getDate() <= 27) {
+    document.querySelector('link[href="css/style.css"]').href = 'css/festive/jolly.css';
+    document.querySelector('.christmas-hat').hidden = false;
+}
