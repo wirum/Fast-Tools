@@ -207,7 +207,6 @@ updateReport();
 window.textStatus = textStatus;
 
 // Apply festive theme during the holiday season (December 1st to December 27th)
-// this is modular for other tools.
 
 const now = new Date();
 

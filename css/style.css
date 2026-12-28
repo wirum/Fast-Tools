@@ -168,11 +168,12 @@ header nav svg {
     background-color: var(--accent);
     color: var(--bg-secondary);
     border: 2px solid var(--accent);
+    transition: background-color 0.2s ease, color 0.2s ease, filter 0.2s ease;
 }
 
 .hero .btn-primary:hover {
-    background-color: var(--accent);
-    color: var(--bg-secondary);
+    background-color: var(--bg-secondary);
+    color: var(--accent);
     filter: brightness(1.12);
 }
 
@@ -575,7 +576,7 @@ footer p {
 
 .nav-link {
     color: var(--text-primary);
-    transition: transform 0.25s ease, color 0.25s ease;
+    transition: background-color 0.2s ease, color 0.25s ease, filter 0.2s ease, font-weight 0.2s ease;
 }
 
 .nav-link:hover {
