@@ -49,6 +49,11 @@ body::before {
     color: var(--accent);
 }
 
+.description-badge {
+    color: var(--muted);
+    font-weight: 400;
+}
+
 .active-step {
     color: var(--accent);
 }
