@@ -108,6 +108,18 @@ main {
     gap: 1rem;
 }
 
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(#ffffff24 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse, #000 45%, transparent 100%);
+}
+
 footer {
     justify-content: center;
     display: flex;
