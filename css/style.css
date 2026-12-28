@@ -10,25 +10,25 @@
 }
 
 :root {
-    --bg-primary: #0e1a2c;
-    --bg-card: #16263dcc;
-    --bg-secondary: #17263a;
-    --bg-surface: #22354c;
-    --bg-accent-surface: #2b4058;
+    --bg-primary: #0f1115;
+    --bg-secondary: #151821;
+    --bg-surface: #232936;
+    --bg-accent-surface: #1e2a44;
 
-    --text-primary: #f0f5fa;
-    --text-secondary: #b3c3d6;
+    --bg-card: #1a1e27;
 
-    --text-dark-primary: #f0f5fa;
-    --text-dark-secondary: #b3c3d6;
+    --text-primary: #eceff4;
+    --text-secondary: #a3acbd;
 
-    --accent: #d9bd78;
-    --accent-dark: #d9bd78;
-    --accent-light: #eee0b9;
+    --text-dark-primary: #eceff4;
+    --text-dark-secondary: #a3acbd;
 
-    --border: #6f93b833;
-    --border-dark: #29456a8c;
-    --holly: #c8323c;
+    --accent: #5b9dff;
+    --accent-dark: #5b9dff;
+    --accent-light: #a9cbff;
+
+    --border: #2e3546;
+    --border-dark: #2e3546;
 
     scrollbar-gutter: auto;
 }
@@ -47,29 +47,6 @@ body {
         "ROND" 0;
 }
 
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    pointer-events: none;
-    background-image:
-        radial-gradient(circle at 30px 40px, #8fa8ba 1.5px, transparent 2.5px),
-        radial-gradient(circle at 130px 110px, #8fa8ba 1px, transparent 2px),
-        radial-gradient(circle at 80px 220px, #8fa8ba 2px, transparent 3px);
-    background-size: 210px 300px, 170px 300px, 290px 300px;
-    opacity: 0.08;
-    -webkit-mask-image: linear-gradient(#000 45%, transparent 95%);
-    mask-image: linear-gradient(#000 45%, transparent 95%);
-    animation: neve 18s linear infinite;
-}
-
-@keyframes neve {
-    to {
-        background-position: 0 300px, 0 300px, 0 300px;
-    }
-}
-
 header {
     position: relative;
     z-index: 2;
@@ -78,15 +55,49 @@ header {
     border-bottom: 0;
 }
 
-.main-hero {
+header,
+header .navbar {
+    background: var(--bg-primary);
+}
+
+header a {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+header a:hover,
+header .navbar-brand {
     color: var(--text-primary);
-    background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23fff' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
-        radial-gradient(circle at 20px 30px, #8fa8ba 1px, transparent 2px) 0 0 / 170px 190px,
-        radial-gradient(circle at 90px 120px, #8fa8ba 1px, transparent 2px) 0 0 / 230px 210px,
-        linear-gradient(168deg, transparent 8%, #3dffa826 18%, transparent 30%),
-        linear-gradient(168deg, transparent 22%, #35d6c51c 32%, #8a6cff1c 40%, transparent 52%),
-        linear-gradient(#050a18, #102a43);
+}
+
+header .navbar-brand {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+header nav i,
+header nav svg {
+    display: none;
+}
+
+.main-hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+.main-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(#ffffff24 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    -webkit-mask-image: radial-gradient(ellipse, #000 20%, transparent 70%);
+    mask-image: radial-gradient(ellipse, #000 20%, transparent 70%);
 }
 
 .hero {
@@ -187,21 +198,12 @@ header {
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
-
-    body::after {
-        animation: none;
-        opacity: 0.05;
-    }
 }
 
 .tools-section {
     padding: 220px 0 100px;
     color: var(--text-dark-primary);
-    background:
-        linear-gradient(#fff, #c3d6e6cc 40px, #6c89a866 100px, transparent 200px),
-        radial-gradient(ellipse 60% 260px at 0% 55%, #7fa6c91f, transparent),
-        radial-gradient(ellipse 50% 300px at 100% 80%, #8fb8a814, transparent),
-        var(--bg-primary);
+    background: var(--bg-primary);
 }
 
 .tools-section h2 {
@@ -547,20 +549,6 @@ footer {
     background-color: var(--bg-secondary);
     color: var(--text-primary);
     margin-top: 5rem;
-}
-
-footer::before {
-    content: "";
-    display: block;
-    height: 14px;
-    margin-top: -1rem;
-    margin-bottom: 1rem;
-    background:
-        radial-gradient(ellipse 4px 6px at 12px 8px, #ff5a5f 98%, transparent) 0 0 / 96px 14px repeat-x,
-        radial-gradient(ellipse 4px 6px at 36px 8px, #f2c35b 98%, transparent) 0 0 / 96px 14px repeat-x,
-        radial-gradient(ellipse 4px 6px at 60px 8px, #5fd38d 98%, transparent) 0 0 / 96px 14px repeat-x,
-        radial-gradient(ellipse 4px 6px at 84px 8px, #6bb8ff 98%, transparent) 0 0 / 96px 14px repeat-x,
-        linear-gradient(#ffffff33, #ffffff33) 0 2px / 100% 1px no-repeat;
 }
 
 footer a {
