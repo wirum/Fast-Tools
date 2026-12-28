@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wirum.github.io/Fast-Tools/sitemap.xml
