@@ -10,25 +10,25 @@
 }
 
 :root {
-    --bg-primary: #0f1115;
-    --bg-secondary: #151821;
-    --bg-surface: #232936;
-    --bg-accent-surface: #1e2a44;
+    --bg-primary: #101010;
+    --bg-secondary: #151515;
+    --bg-surface: #242424;
+    --bg-accent-surface: #17291f;
 
-    --bg-card: #1a1e27;
+    --bg-card: #1a1a1a;
 
-    --text-primary: #eceff4;
-    --text-secondary: #a3acbd;
+    --text-primary: #ededed;
+    --text-secondary: #a3a3a3;
 
-    --text-dark-primary: #eceff4;
-    --text-dark-secondary: #a3acbd;
+    --text-dark-primary: #ededed;
+    --text-dark-secondary: #a3a3a3;
 
-    --accent: #5b9dff;
-    --accent-dark: #5b9dff;
-    --accent-light: #a9cbff;
+    --accent: #4ade80;
+    --accent-dark: #4ade80;
+    --accent-light: #a7f3c0;
 
-    --border: #2e3546;
-    --border-dark: #2e3546;
+    --border: #2e2e2e;
+    --border-dark: #2e2e2e;
 
     scrollbar-gutter: auto;
 }

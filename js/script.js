@@ -191,3 +191,4 @@ sortFavoritesButton.addEventListener("click", () => {
     updateFavorites(true);
 });
 
+const now 
