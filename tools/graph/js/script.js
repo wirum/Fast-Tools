@@ -684,13 +684,15 @@ nonCrashRetry.addEventListener("click", () => {
     location.reload();
 })
 
+const now = new Date();
+
 const chartOptions = {
     chart: {
         type: "bar",
         height: "97%",
         width: "100%",
         foreColor: "#E3E2E6",
-        background: "#1d2c23",
+        background: now.getMonth() === 11 && now.getDate() <= 27 ? "#1d2c23" : "#222222",
         fontFamily: "Google Sans Flex, sans-serif"
     },
     series: [],
@@ -1781,3 +1783,10 @@ mobileMenuButton.addEventListener("click", () => {
     // se estiver aberta, mostra "close";
     // se estiver fechada, mostra "menu".
 });
+
+// Apply festive theme during the holiday season (December 1st to December 27th)
+
+if (now.getMonth() === 11 && now.getDate() <= 27) {
+    document.querySelector('link[href="css/style.css"]').href = 'css/festive/jolly.css';
+    document.querySelector('.christmas-hat').hidden = false;
+}
