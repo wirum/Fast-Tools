@@ -157,4 +157,4 @@ MIT License.
 
 ---
 
-**And to everyone reading this: Merry Christmas and Happy New Year!**
+**And to everyone reading this: Happy New Year!**
