@@ -1,1 +1,79 @@
-/* Claude's keyboard */
+import getFullSizeAbnt2 from "../layouts/full-size-abnt2.js";
+
+const keyboard = document.querySelector(".keyboard");
+
+async function loadKeyboard() {
+    try {
+        const response = await fetch("./data/keys.json");
+
+        if (!response.ok) {
+            throw new Error("Failed to load keyboard data.");
+        }
+
+        const keys = await response.json();
+        renderKeyboard(getFullSizeAbnt2(keys));
+    } catch (error) {
+        console.error("Failed to initialize KeyCheck:", error);
+    }
+}
+
+function createElement(key) {
+    const element = document.createElement("div");
+
+    if (key.spacer !== undefined) {
+        element.classList.add("keyboard-spacer");
+        element.style.setProperty("--w", key.spacer);
+        return element;
+    }
+
+    element.id = `key-${key.code}`;
+    element.classList.add("key");
+    element.dataset.code = key.code;
+    element.dataset.group = key.group;
+    element.style.setProperty("--w", key.width);
+    element.style.setProperty("--h", key.height);
+
+    [key.label].flat().forEach(text => {
+        const label = document.createElement("span");
+        label.textContent = text;
+        element.appendChild(label);
+    });
+
+    return element;
+}
+
+function renderKeyboard(layout) {
+    keyboard.innerHTML = "";
+
+    layout.rows.forEach(row => {
+        const rowElement = document.createElement("div");
+        rowElement.classList.add("keyboard-row");
+        rowElement.dataset.row = row.id;
+        rowElement.append(...row.keys.map(createElement));
+        keyboard.appendChild(rowElement);
+    });
+}
+
+function setPressed(event, pressed) {
+    const element = document.getElementById(`key-${event.code}`);
+    if (!element) return;
+
+    event.preventDefault();
+    element.classList.toggle("is-pressed", pressed);
+    if (pressed) element.classList.add("is-tested");
+}
+
+window.addEventListener("keydown", event => setPressed(event, true));
+
+window.addEventListener("keyup", event => {
+    // O Windows envia só o keyup para o Print Screen
+    if (event.code === "PrintScreen") setPressed(event, true);
+    setPressed(event, false);
+});
+
+window.addEventListener("blur", () => {
+    document.querySelectorAll(".key.is-pressed")
+        .forEach(element => element.classList.remove("is-pressed"));
+});
+
+loadKeyboard();
