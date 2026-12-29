@@ -70,20 +70,16 @@ function renderKeyboard(layout) {
 
     const newWidth = container.getBoundingClientRect().width;
 
-    container.classList.add("is-resizing");
-
-    const animation = container.animate(
+    container.animate(
         [
-            { width: `${previousWidth}px` },
-            { width: `${newWidth}px` }
+            { width: `${previousWidth}px`, overflow: "hidden" },
+            { width: `${newWidth}px`, overflow: "hidden" }
         ],
         {
             duration: 450,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)"
         }
     );
-
-    animation.onfinish = () => container.classList.remove("is-resizing");
 }
 
 function setPressed(event, pressed) {

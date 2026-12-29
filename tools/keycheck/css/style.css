@@ -201,6 +201,32 @@ footer p {
     cursor: pointer;
 }
 
+
+.fn-help {
+    margin-top: 1rem;
+    max-width: 820px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.fn-help summary {
+    color: var(--text);
+    cursor: pointer;
+    text-align: center;
+}
+
+.fn-help p {
+    line-height: 1.5;
+}
+
+.fn-help ul {
+    display: inline-block;
+    padding-left: 1.25rem;
+    text-align: left;
+    line-height: 1.7;
+}
+
 @media (max-width: 600px) {
     body {
         padding: 16px;
