@@ -1,4 +1,4 @@
-export default function getFullSizeUs(keys) {
+export default function getTklUs(keys) {
     const rows = [
         {
             id: "function",
@@ -99,7 +99,7 @@ export default function getFullSizeUs(keys) {
     }
 
     return {
-        name: "Full-size (US ANSI)",
+        name: "TKL (US ANSI)",
         rows: rows.map(row => ({
             ...row,
             keys: row.keys.map(createKey)
