@@ -2,13 +2,36 @@
 <html lang="en">
 
 <head>
+    <!--Basic-->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Text Writer</title>
+    <title>Text Writer | Online Text Editor</title>
 
+    <!--SEO-->
+    <meta name="description"
+        content="Write and edit text online with Text Writer, a free browser-based editor featuring writing statistics, focus mode and TXT export." />
+
+    <link rel="canonical" href="https://wirum.github.io/Fast-Tools/tools/text-writer/" />
+
+    <!--Open Graph-->
+    <meta property="og:title" content="Text Writer | Online Text Editor">
+    <meta property="og:description"
+        content="Write and edit text directly in your browser with writing statistics, focus mode and TXT export." />
+    <meta property="og:url" content="https://wirum.github.io/Fast-Tools/tools/text-writer/" />
+    <meta property="og:site_name" content="Fast-Tools">
+
+    <!--Twitter-->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Text Writer | Online Text Editor" />
+    <meta name="twitter:description"
+        content="Write and edit text directly in your browser with writing statistics, focus mode and TXT export." />
+
+    <!--Stylesheet-->
     <link rel="stylesheet" href="./style.css">
 
+    <!--Script-->
     <script type="module" src="./js/script.js" defer></script>
+
 </head>
 
 <body>
@@ -42,7 +65,7 @@
                 </button>
             </div>
 
-            <details id="writerReport">
+            <details id="writerReport" hidden>
                 <summary>Writing statistics</summary>
                 <pre id="writerReportContent"></pre>
             </details>
