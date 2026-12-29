@@ -90,6 +90,10 @@ function setPressed(event, pressed) {
     const element = document.getElementById(`key-${event.code}`);
     if (!element) return;
 
+    if (event.code === "AltRight" && pressed) {
+        document.getElementById("key-ControlLeft")?.classList.remove("is-pressed");
+    }
+
     if (event.code === "ControlLeft") {
         const altRight = document.getElementById("key-AltRight");
 
