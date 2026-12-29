@@ -94,7 +94,7 @@ export default function getTklAbnt2(keys) {
     }
 
     return {
-        name: "TKL ABNT2",
+        name: "TKL (ABNT2)",
         rows: rows.map(row => ({
             ...row,
             keys: row.keys.map(createKey)
