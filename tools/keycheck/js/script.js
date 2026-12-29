@@ -70,16 +70,20 @@ function renderKeyboard(layout) {
 
     const newWidth = container.getBoundingClientRect().width;
 
-    container.animate(
+    container.classList.add("is-resizing");
+
+    const animation = container.animate(
         [
-            { width: `${previousWidth}px`, overflow: "hidden" },
-            { width: `${newWidth}px`, overflow: "hidden" }
+            { width: `${previousWidth}px` },
+            { width: `${newWidth}px` }
         ],
         {
             duration: 450,
             easing: "cubic-bezier(0.22, 1, 0.36, 1)"
         }
     );
+
+    animation.onfinish = () => container.classList.remove("is-resizing");
 }
 
 function setPressed(event, pressed) {
@@ -88,10 +92,36 @@ function setPressed(event, pressed) {
 
     event.preventDefault();
     element.classList.toggle("is-pressed", pressed);
+
     if (pressed) element.classList.add("is-tested");
 }
 
-window.addEventListener("keydown", event => setPressed(event, true));
+let lastControl = null;
+
+window.addEventListener("keydown", event => {
+    if (event.code === "ControlLeft") {
+        const element = document.getElementById("key-ControlLeft");
+
+        // Guarda o estado anterior ao evento
+        lastControl = element && {
+            element,
+            time: event.timeStamp,
+            pressed: element.classList.contains("is-pressed"),
+            tested: element.classList.contains("is-tested")
+        };
+    } else {
+        // Desfaz o Ctrl sintético que o Windows envia antes do AltGr
+        if (event.code === "AltRight" && event.key === "AltGraph"
+            && lastControl && event.timeStamp - lastControl.time < 10) {
+            lastControl.element.classList.toggle("is-pressed", lastControl.pressed);
+            lastControl.element.classList.toggle("is-tested", lastControl.tested);
+        }
+
+        lastControl = null;
+    }
+
+    setPressed(event, true);
+});
 
 window.addEventListener("keyup", event => {
     // O Windows envia só o keyup para o Print Screen
