@@ -37,12 +37,23 @@
             <label for="keyboard-layout">Choose your layout/type</label>
 
             <select id="keyboard-layout">
-                <option value="full-size-abnt2">Full-size (ABNT2)</option>
-                <option value="tkl-abnt2">TKL (ABNT2)</option>
-                <option value="75-abnt2">75% (ABNT2)</option>
-                <option value="full-size-us">Full-size (US ANSI)</option>
-                <option value="tkl-us">TKL (US ANSI)</option>
-                <option value="75-us">75% (US ANSI)</option>
+                <optgroup label="ABNT2">
+                    <option value="full-size-abnt2">Full-size (ABNT2)</option>
+                    <option value="tkl-abnt2">TKL (ABNT2)</option>
+                    <option value="75-abnt2">75% (ABNT2)</option>
+                </optgroup>
+
+                <optgroup label="US ANSI">
+                    <option value="full-size-us">Full-size (US ANSI)</option>
+                    <option value="tkl-us">TKL (US ANSI)</option>
+                    <option value="75-us">75% (US ANSI)</option>
+                </optgroup>
+
+                <optgroup label="ISO-UK">
+                    <option value="full-size-iso">Full-size (ISO-UK)</option>
+                    <option value="tkl-iso">TKL (ISO-UK)</option>
+                    <option value="75-iso">75% (ISO-UK)</option>
+                </optgroup>
             </select>
         </section>
 
