@@ -98,6 +98,94 @@ footer p {
     margin: 0;
 }
 
+/* Claude's keyboard */
+
+.keyboard {
+    width: 100%;
+    overflow-x: auto;
+    background: transparent;
+    container-type: inline-size;
+}
+
+.kb {
+    --u: max(32px, calc(100cqw / 22.5));
+    --key: #262628;
+    --edge: #3b3b3f;
+    --text: #e8e8ea;
+    display: grid;
+    grid-template-columns: repeat(90, calc(var(--u) / 4));
+    grid-template-rows: var(--u) calc(var(--u) / 2) repeat(5, var(--u));
+    width: max-content;
+    margin: 0 auto;
+    color: var(--text);
+    user-select: none;
+}
+
+.kb .key {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: calc(var(--u) * .04);
+    min-width: 0;
+    background: var(--key);
+    border: 1px solid var(--edge);
+    border-radius: calc(var(--u) * .12);
+    font-size: calc(var(--u) * .24);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.kb .alt {
+    position: absolute;
+    right: 10%;
+    bottom: 6%;
+    font-size: .85em;
+    color: #9b9ba1;
+}
+
+/* L-shaped ISO Enter */
+.kb #key-Enter {
+    margin: 0;
+    background: none;
+    border: 0;
+    justify-content: flex-start;
+    padding-top: calc(var(--u) * .35);
+}
+
+.kb #key-Enter svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.kb #key-Enter path {
+    fill: var(--key);
+    stroke: var(--edge);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+}
+
+.kb #key-Enter span {
+    position: relative;
+}
+
+/* States: add these classes from any script */
+.kb .is-tested {
+    --key: #234a3a;
+    --edge: #3f8065;
+}
+
+.kb .is-pressed {
+    --key: #e8e8ea;
+    --edge: #fff;
+    --text: #111;
+    color: var(--text);
+}
+
 @media (max-width: 600px) {
     body {
         padding: 16px;
