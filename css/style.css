@@ -293,6 +293,7 @@ header nav svg {
 .chrono-art,
 .graph-art,
 .fileon-art,
+.keycheck-art,
 .hours-art,
 .text-writer-art {
     position: absolute;
@@ -333,7 +334,8 @@ header nav svg {
 .tool-card:hover .graph-art,
 .tool-card:hover .fileon-art,
 .tool-card:hover .hours-art,
-.tool-card:hover .text-writer-art {
+.tool-card:hover .text-writer-art,
+.tool-card:hover .keycheck-art {
     color: var(--accent);
     opacity: 0.3;
 }
@@ -379,25 +381,52 @@ header nav svg {
 .graph-art i,
 .fileon-art i,
 .hours-art i,
-.text-writer-art i {
+.text-writer-art i,
+.keycheck-art i {
     display: inline-block;
-    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+    transition: transform 0.5s ease, opacity 0.4s ease, translate 0.5s ease,
+        rotate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.5s ease;
 }
 
-.tool-card:hover .terra-art i:nth-child(1) {
-    transform: rotate(-10deg) translateY(-5px) scale(1.08);
-}
-
-.tool-card:hover .terra-art i:nth-child(2) {
-    transform: rotate(8deg) translateY(5px) scale(1.06);
+.tool-card:hover .terra-art i {
+    translate: 0 -8px;
 }
 
 .tool-card:hover .chrono-art i:nth-child(1) {
-    transform: rotate(-12deg) translateY(-5px) scale(1.08);
+    rotate: -12deg;
 }
 
 .tool-card:hover .chrono-art i:nth-child(2) {
-    transform: rotate(10deg) translateY(4px) scale(1.06);
+    rotate: 12deg;
+}
+
+.tool-card:hover .graph-art i {
+    scale: 1.12;
+    translate: 0 -6px;
+}
+
+.tool-card:hover .fileon-art i:nth-child(1) {
+    translate: 10px 0;
+}
+
+.tool-card:hover .fileon-art i:nth-child(2) {
+    translate: -10px 0;
+}
+
+.tool-card:hover .hours-art i {
+    scale: 0.88;
+}
+
+.tool-card:hover .text-writer-art i:nth-child(1) {
+    translate: -10px 6px;
+}
+
+.tool-card:hover .text-writer-art i:nth-child(2) {
+    translate: 10px -6px;
+}
+
+.tool-card:hover .keycheck-art i {
+    rotate: 18deg;
 }
 
 .tool-card:hover .plus {
@@ -431,14 +460,6 @@ header nav svg {
 
 .tool-card:hover .bi-stopwatch-fill {
     transform: rotate(4deg) translate(-6px, 32px) scale(1.08);
-}
-
-.tool-card:hover .graph-art i:nth-child(1) {
-    transform: rotate(-12deg) translate(-14px, -20px);
-}
-
-.tool-card:hover .graph-art i:nth-child(2) {
-    transform: rotate(10deg) translate(16px, 18px);
 }
 
 .odd-art {
@@ -481,14 +502,6 @@ header nav svg {
     transform: rotate(8deg) translate(5px, 8px);
 }
 
-.tool-card:hover .fileon-art i:nth-child(1) {
-    transform: rotate(-12deg) translate(-18px, -22px);
-}
-
-.tool-card:hover .fileon-art i:nth-child(2) {
-    transform: rotate(12deg) translate(18px, 20px);
-}
-
 .hours-art {
     gap: 28px;
     font-size: 4.8rem;
@@ -502,14 +515,6 @@ header nav svg {
     transform: rotate(10deg) translate(8px, 12px);
 }
 
-.tool-card:hover .hours-art i:nth-child(1) {
-    transform: rotate(-20deg) translate(-16px, -20px);
-}
-
-.tool-card:hover .hours-art i:nth-child(2) {
-    transform: rotate(18deg) translate(16px, 20px);
-}
-
 .text-writer-art {
     gap: 28px;
     font-size: 4.8rem;
@@ -521,14 +526,6 @@ header nav svg {
 
 .text-writer-art i:nth-child(2) {
     transform: rotate(10deg) translate(8px, 12px);
-}
-
-.tool-card:hover .text-writer-art i:nth-child(1) {
-    transform: rotate(-18deg) translate(-16px, -20px) scale(1.08);
-}
-
-.tool-card:hover .text-writer-art i:nth-child(2) {
-    transform: rotate(16deg) translate(16px, 20px) scale(1.08);
 }
 
 .about-section {
