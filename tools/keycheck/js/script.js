@@ -90,6 +90,14 @@ function setPressed(event, pressed) {
     const element = document.getElementById(`key-${event.code}`);
     if (!element) return;
 
+    if (event.code === "ControlLeft") {
+        const altRight = document.getElementById("key-AltRight");
+
+        if (altRight?.classList.contains("is-pressed")) {
+            return;
+        }
+    }
+
     event.preventDefault();
     element.classList.toggle("is-pressed", pressed);
 
@@ -112,7 +120,7 @@ window.addEventListener("keydown", event => {
     } else {
         // Desfaz o Ctrl sintético que o Windows envia antes do AltGr
         if (event.code === "AltRight" && event.key === "AltGraph"
-            && lastControl && event.timeStamp - lastControl.time < 10) {
+            && lastControl && event.timeStamp - lastControl.time < 100) {
             lastControl.element.classList.toggle("is-pressed", lastControl.pressed);
             lastControl.element.classList.toggle("is-tested", lastControl.tested);
         }
