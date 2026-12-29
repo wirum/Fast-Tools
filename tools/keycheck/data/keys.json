@@ -1,0 +1,639 @@
+{
+    "Escape": {
+        "group": "function",
+        "name": "Escape",
+        "label": "Esc"
+    },
+    "F1": {
+        "group": "function",
+        "name": "F1",
+        "label": "F1"
+    },
+    "F2": {
+        "group": "function",
+        "name": "F2",
+        "label": "F2"
+    },
+    "F3": {
+        "group": "function",
+        "name": "F3",
+        "label": "F3"
+    },
+    "F4": {
+        "group": "function",
+        "name": "F4",
+        "label": "F4"
+    },
+    "F5": {
+        "group": "function",
+        "name": "F5",
+        "label": "F5"
+    },
+    "F6": {
+        "group": "function",
+        "name": "F6",
+        "label": "F6"
+    },
+    "F7": {
+        "group": "function",
+        "name": "F7",
+        "label": "F7"
+    },
+    "F8": {
+        "group": "function",
+        "name": "F8",
+        "label": "F8"
+    },
+    "F9": {
+        "group": "function",
+        "name": "F9",
+        "label": "F9"
+    },
+    "F10": {
+        "group": "function",
+        "name": "F10",
+        "label": "F10"
+    },
+    "F11": {
+        "group": "function",
+        "name": "F11",
+        "label": "F11"
+    },
+    "F12": {
+        "group": "function",
+        "name": "F12",
+        "label": "F12"
+    },
+    "PrintScreen": {
+        "group": "system",
+        "name": "Print Screen",
+        "label": [
+            "PrtSc",
+            "SysRq"
+        ]
+    },
+    "ScrollLock": {
+        "group": "system",
+        "name": "Scroll Lock",
+        "label": "Scroll Lock"
+    },
+    "Pause": {
+        "group": "system",
+        "name": "Pause",
+        "label": [
+            "Pause",
+            "Break"
+        ]
+    },
+    "Backquote": {
+        "group": "symbol",
+        "name": "Posição Backquote",
+        "label": [
+            "'",
+            "\""
+        ]
+    },
+    "Digit1": {
+        "group": "alphanumeric",
+        "name": "Dígito 1",
+        "label": [
+            "1",
+            "!"
+        ]
+    },
+    "Digit2": {
+        "group": "alphanumeric",
+        "name": "Dígito 2",
+        "label": [
+            "2",
+            "@"
+        ]
+    },
+    "Digit3": {
+        "group": "alphanumeric",
+        "name": "Dígito 3",
+        "label": [
+            "3",
+            "#"
+        ]
+    },
+    "Digit4": {
+        "group": "alphanumeric",
+        "name": "Dígito 4",
+        "label": [
+            "4",
+            "$"
+        ]
+    },
+    "Digit5": {
+        "group": "alphanumeric",
+        "name": "Dígito 5",
+        "label": [
+            "5",
+            "%"
+        ]
+    },
+    "Digit6": {
+        "group": "alphanumeric",
+        "name": "Dígito 6",
+        "label": [
+            "6",
+            "¨"
+        ]
+    },
+    "Digit7": {
+        "group": "alphanumeric",
+        "name": "Dígito 7",
+        "label": [
+            "7",
+            "&"
+        ]
+    },
+    "Digit8": {
+        "group": "alphanumeric",
+        "name": "Dígito 8",
+        "label": [
+            "8",
+            "*"
+        ]
+    },
+    "Digit9": {
+        "group": "alphanumeric",
+        "name": "Dígito 9",
+        "label": [
+            "9",
+            "("
+        ]
+    },
+    "Digit0": {
+        "group": "alphanumeric",
+        "name": "Dígito 0",
+        "label": [
+            "0",
+            ")"
+        ]
+    },
+    "Minus": {
+        "group": "symbol",
+        "name": "Posição Minus",
+        "label": [
+            "-",
+            "_"
+        ]
+    },
+    "Equal": {
+        "group": "symbol",
+        "name": "Posição Equal",
+        "label": [
+            "=",
+            "+"
+        ]
+    },
+    "Backspace": {
+        "group": "control",
+        "name": "Backspace",
+        "label": "Backspace"
+    },
+    "Tab": {
+        "group": "control",
+        "name": "Tab",
+        "label": "Tab"
+    },
+    "KeyQ": {
+        "group": "alphanumeric",
+        "name": "Letra Q",
+        "label": "Q"
+    },
+    "KeyW": {
+        "group": "alphanumeric",
+        "name": "Letra W",
+        "label": "W"
+    },
+    "KeyE": {
+        "group": "alphanumeric",
+        "name": "Letra E",
+        "label": "E"
+    },
+    "KeyR": {
+        "group": "alphanumeric",
+        "name": "Letra R",
+        "label": "R"
+    },
+    "KeyT": {
+        "group": "alphanumeric",
+        "name": "Letra T",
+        "label": "T"
+    },
+    "KeyY": {
+        "group": "alphanumeric",
+        "name": "Letra Y",
+        "label": "Y"
+    },
+    "KeyU": {
+        "group": "alphanumeric",
+        "name": "Letra U",
+        "label": "U"
+    },
+    "KeyI": {
+        "group": "alphanumeric",
+        "name": "Letra I",
+        "label": "I"
+    },
+    "KeyO": {
+        "group": "alphanumeric",
+        "name": "Letra O",
+        "label": "O"
+    },
+    "KeyP": {
+        "group": "alphanumeric",
+        "name": "Letra P",
+        "label": "P"
+    },
+    "BracketLeft": {
+        "group": "symbol",
+        "name": "Posição BracketLeft",
+        "label": [
+            "´",
+            "`"
+        ]
+    },
+    "BracketRight": {
+        "group": "symbol",
+        "name": "Posição BracketRight",
+        "label": [
+            "[",
+            "{"
+        ]
+    },
+    "Enter": {
+        "group": "control",
+        "name": "Enter",
+        "label": "Enter"
+    },
+    "CapsLock": {
+        "group": "control",
+        "name": "Caps Lock",
+        "label": "Caps Lock"
+    },
+    "KeyA": {
+        "group": "alphanumeric",
+        "name": "Letra A",
+        "label": "A"
+    },
+    "KeyS": {
+        "group": "alphanumeric",
+        "name": "Letra S",
+        "label": "S"
+    },
+    "KeyD": {
+        "group": "alphanumeric",
+        "name": "Letra D",
+        "label": "D"
+    },
+    "KeyF": {
+        "group": "alphanumeric",
+        "name": "Letra F",
+        "label": "F"
+    },
+    "KeyG": {
+        "group": "alphanumeric",
+        "name": "Letra G",
+        "label": "G"
+    },
+    "KeyH": {
+        "group": "alphanumeric",
+        "name": "Letra H",
+        "label": "H"
+    },
+    "KeyJ": {
+        "group": "alphanumeric",
+        "name": "Letra J",
+        "label": "J"
+    },
+    "KeyK": {
+        "group": "alphanumeric",
+        "name": "Letra K",
+        "label": "K"
+    },
+    "KeyL": {
+        "group": "alphanumeric",
+        "name": "Letra L",
+        "label": "L"
+    },
+    "Semicolon": {
+        "group": "symbol",
+        "name": "Posição Semicolon",
+        "label": "Ç"
+    },
+    "Quote": {
+        "group": "symbol",
+        "name": "Posição Quote",
+        "label": [
+            "~",
+            "^"
+        ]
+    },
+    "Backslash": {
+        "group": "symbol",
+        "name": "Posição Backslash",
+        "label": [
+            "]",
+            "}"
+        ]
+    },
+    "ShiftLeft": {
+        "group": "modifier",
+        "name": "Shift esquerdo",
+        "label": "Shift"
+    },
+    "IntlBackslash": {
+        "group": "symbol",
+        "name": "Posição IntlBackslash",
+        "label": [
+            "\\",
+            "|"
+        ]
+    },
+    "KeyZ": {
+        "group": "alphanumeric",
+        "name": "Letra Z",
+        "label": "Z"
+    },
+    "KeyX": {
+        "group": "alphanumeric",
+        "name": "Letra X",
+        "label": "X"
+    },
+    "KeyC": {
+        "group": "alphanumeric",
+        "name": "Letra C",
+        "label": "C"
+    },
+    "KeyV": {
+        "group": "alphanumeric",
+        "name": "Letra V",
+        "label": "V"
+    },
+    "KeyB": {
+        "group": "alphanumeric",
+        "name": "Letra B",
+        "label": "B"
+    },
+    "KeyN": {
+        "group": "alphanumeric",
+        "name": "Letra N",
+        "label": "N"
+    },
+    "KeyM": {
+        "group": "alphanumeric",
+        "name": "Letra M",
+        "label": "M"
+    },
+    "Comma": {
+        "group": "symbol",
+        "name": "Posição Comma",
+        "label": [
+            ",",
+            "<"
+        ]
+    },
+    "Period": {
+        "group": "symbol",
+        "name": "Posição Period",
+        "label": [
+            ".",
+            ">"
+        ]
+    },
+    "Slash": {
+        "group": "symbol",
+        "name": "Posição Slash",
+        "label": [
+            ";",
+            ":"
+        ]
+    },
+    "IntlRo": {
+        "group": "symbol",
+        "name": "Posição IntlRo",
+        "label": [
+            "/",
+            "?"
+        ]
+    },
+    "ShiftRight": {
+        "group": "modifier",
+        "name": "Shift direito",
+        "label": "Shift"
+    },
+    "ControlLeft": {
+        "group": "modifier",
+        "name": "Control esquerdo",
+        "label": "Ctrl"
+    },
+    "MetaLeft": {
+        "group": "modifier",
+        "name": "Meta esquerdo",
+        "label": "Meta"
+    },
+    "AltLeft": {
+        "group": "modifier",
+        "name": "Alt esquerdo",
+        "label": "Alt"
+    },
+    "Space": {
+        "group": "control",
+        "name": "Barra de espaço",
+        "label": "Space"
+    },
+    "AltRight": {
+        "group": "modifier",
+        "name": "Alt direito",
+        "label": "Alt Gr"
+    },
+    "MetaRight": {
+        "group": "modifier",
+        "name": "Meta direito",
+        "label": "Meta"
+    },
+    "ContextMenu": {
+        "group": "control",
+        "name": "Menu de contexto",
+        "label": "Menu"
+    },
+    "ControlRight": {
+        "group": "modifier",
+        "name": "Control direito",
+        "label": "Ctrl"
+    },
+    "Insert": {
+        "group": "navigation",
+        "name": "Insert",
+        "label": "Insert"
+    },
+    "Home": {
+        "group": "navigation",
+        "name": "Home",
+        "label": "Home"
+    },
+    "PageUp": {
+        "group": "navigation",
+        "name": "Page Up",
+        "label": "PgUp"
+    },
+    "Delete": {
+        "group": "navigation",
+        "name": "Delete",
+        "label": "Delete"
+    },
+    "End": {
+        "group": "navigation",
+        "name": "End",
+        "label": "End"
+    },
+    "PageDown": {
+        "group": "navigation",
+        "name": "Page Down",
+        "label": "PgDn"
+    },
+    "ArrowUp": {
+        "group": "arrow",
+        "name": "Seta para cima",
+        "label": "↑"
+    },
+    "ArrowLeft": {
+        "group": "arrow",
+        "name": "Seta para esquerda",
+        "label": "←"
+    },
+    "ArrowDown": {
+        "group": "arrow",
+        "name": "Seta para baixo",
+        "label": "↓"
+    },
+    "ArrowRight": {
+        "group": "arrow",
+        "name": "Seta para direita",
+        "label": "→"
+    },
+    "NumLock": {
+        "group": "numpad",
+        "name": "Num Lock",
+        "label": "Num Lock"
+    },
+    "NumpadDivide": {
+        "group": "numpad",
+        "name": "Numpad dividir",
+        "label": "/"
+    },
+    "NumpadMultiply": {
+        "group": "numpad",
+        "name": "Numpad multiplicar",
+        "label": "*"
+    },
+    "NumpadSubtract": {
+        "group": "numpad",
+        "name": "Numpad subtrair",
+        "label": "-"
+    },
+    "NumpadAdd": {
+        "group": "numpad",
+        "name": "Numpad somar",
+        "label": "+"
+    },
+    "NumpadEnter": {
+        "group": "numpad",
+        "name": "Numpad Enter",
+        "label": "Enter"
+    },
+    "Numpad0": {
+        "group": "numpad",
+        "name": "Numpad 0",
+        "label": [
+            "0",
+            "Ins"
+        ]
+    },
+    "Numpad1": {
+        "group": "numpad",
+        "name": "Numpad 1",
+        "label": [
+            "1",
+            "End"
+        ]
+    },
+    "Numpad2": {
+        "group": "numpad",
+        "name": "Numpad 2",
+        "label": [
+            "2",
+            "↓"
+        ]
+    },
+    "Numpad3": {
+        "group": "numpad",
+        "name": "Numpad 3",
+        "label": [
+            "3",
+            "PgDn"
+        ]
+    },
+    "Numpad4": {
+        "group": "numpad",
+        "name": "Numpad 4",
+        "label": [
+            "4",
+            "←"
+        ]
+    },
+    "Numpad5": {
+        "group": "numpad",
+        "name": "Numpad 5",
+        "label": "5"
+    },
+    "Numpad6": {
+        "group": "numpad",
+        "name": "Numpad 6",
+        "label": [
+            "6",
+            "→"
+        ]
+    },
+    "Numpad7": {
+        "group": "numpad",
+        "name": "Numpad 7",
+        "label": [
+            "7",
+            "Home"
+        ]
+    },
+    "Numpad8": {
+        "group": "numpad",
+        "name": "Numpad 8",
+        "label": [
+            "8",
+            "↑"
+        ]
+    },
+    "Numpad9": {
+        "group": "numpad",
+        "name": "Numpad 9",
+        "label": [
+            "9",
+            "PgUp"
+        ]
+    },
+    "NumpadDecimal": {
+        "group": "numpad",
+        "name": "Numpad decimal",
+        "label": [
+            ",",
+            "Del"
+        ]
+    },
+    "NumpadComma": {
+        "group": "numpad",
+        "name": "Numpad separador extra",
+        "label": "."
+    }
+}
