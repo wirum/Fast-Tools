@@ -52,7 +52,11 @@ function createElement(key) {
 }
 
 function renderKeyboard(layout) {
-    const previousWidth = keyboard.getBoundingClientRect().width;
+    const container = document.querySelector(".keyboard-container");
+    const previousWidth = container.getBoundingClientRect().width;
+
+    container.getAnimations().forEach(animation => animation.cancel());
+    container.classList.remove("is-resizing");
 
     keyboard.innerHTML = "";
 
@@ -64,20 +68,22 @@ function renderKeyboard(layout) {
         keyboard.appendChild(rowElement);
     });
 
-    const container = document.querySelector(".keyboard-container");
-    const newWidth = keyboard.getBoundingClientRect().width + 48;
+    const newWidth = container.getBoundingClientRect().width;
 
-    container.animate(
+    container.classList.add("is-resizing");
+
+    const animation = container.animate(
         [
-            { width: `${previousWidth + 48}px` },
+            { width: `${previousWidth}px` },
             { width: `${newWidth}px` }
         ],
         {
-            duration: 350,
-            easing: "ease",
-            fill: "none"
+            duration: 450,
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)"
         }
     );
+
+    animation.onfinish = () => container.classList.remove("is-resizing");
 }
 
 function setPressed(event, pressed) {

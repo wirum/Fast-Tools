@@ -157,6 +157,17 @@ footer p {
     color: var(--background);
 }
 
+.keyboard-container.is-resizing {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.keyboard-container.is-resizing .keyboard {
+    flex: none;
+    margin: 0;
+}
+
 /* Selector */
 
 .layout-selector {
