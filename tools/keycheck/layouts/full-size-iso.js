@@ -56,7 +56,7 @@ export default function getFullSizeIso(keys) {
                 "KeyA", "KeyS", "KeyD", "KeyF", "KeyG",
                 "KeyH", "KeyJ", "KeyK", "KeyL",
                 ["Semicolon", { label: [";", ":"] }],
-                ["Quote", { label: ["'", "\""] }],
+                ["Quote", { label: ["'", "@"] }],
                 ["Backslash", { label: ["#", "~"] }],
                 { spacer: 1.25 },
                 { spacer: 0.25 },
