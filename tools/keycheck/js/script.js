@@ -20,7 +20,7 @@
 
         for (const [code, legend, options = {}] of entries) {
             addKey(code, legend, column, row, options);
-            column += options.width || 1;
+            column += options.width ?? 1;
         }
     }
 
