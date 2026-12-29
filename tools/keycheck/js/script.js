@@ -1,6 +1,7 @@
 import getFullSizeAbnt2 from "../layouts/full-size-abnt2.js";
 import getTklAbnt2 from "../layouts/tkl-abnt2.js";
 import getFullSizeUs from "../layouts/full-size-us.js";
+import getTklUs from "../layouts/tkl-us.js";
 
 const keyboard = document.querySelector(".keyboard");
 const layoutSelector = document.querySelector("#keyboard-layout");
@@ -17,7 +18,8 @@ async function loadKeyboard() {
         const layouts = {
             "full-size-abnt2": getFullSizeAbnt2,
             "tkl-abnt2": getTklAbnt2,
-            "full-size-us": getFullSizeUs
+            "full-size-us": getFullSizeUs,
+            "tkl-us": getTklUs
         };
 
         renderKeyboard(layouts[layoutSelector.value](keys));
