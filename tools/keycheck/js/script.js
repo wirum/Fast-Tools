@@ -1,6 +1,8 @@
 import getFullSizeAbnt2 from "../layouts/full-size-abnt2.js";
+import getTklAbnt2 from "../layouts/tkl-abnt2.js";
 
 const keyboard = document.querySelector(".keyboard");
+const layoutSelector = document.querySelector("#keyboard-layout");
 
 async function loadKeyboard() {
     try {
@@ -11,11 +13,18 @@ async function loadKeyboard() {
         }
 
         const keys = await response.json();
-        renderKeyboard(getFullSizeAbnt2(keys));
+        const layouts = {
+            "full-size-abnt2": getFullSizeAbnt2,
+            "tkl-abnt2": getTklAbnt2
+        };
+
+        renderKeyboard(layouts[layoutSelector.value](keys));
     } catch (error) {
         console.error("Failed to initialize KeyCheck:", error);
     }
 }
+
+layoutSelector.addEventListener("change", loadKeyboard);
 
 function createElement(key) {
     const element = document.createElement("div");

@@ -64,8 +64,10 @@ header p {
 main {
     width: 100%;
     max-width: 1100px;
+
     display: flex;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
 }
 
 .keyboard-container {
@@ -132,10 +134,10 @@ footer p {
     width: calc(var(--u) * var(--w) - 4px);
     height: calc(var(--u) * var(--h) - 4px);
     margin: 2px;
-    background: #262628;
-    border: 1px solid #3b3b3f;
+    background: color-mix(in srgb, var(--surface), var(--text) 6%);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    color: #e8e8ea;
+    color: var(--text);
     font-size: 11px;
 }
 
@@ -145,12 +147,46 @@ footer p {
 }
 
 .key.is-tested {
-    background: #234a3a;
+    background: color-mix(in srgb, var(--surface), var(--accent) 25%);
+    border-color: var(--accent);
 }
 
 .key.is-pressed {
-    background: #e8e8ea;
-    color: #111;
+    background: var(--accent);
+    color: var(--background);
+}
+
+/* Selector */
+
+.layout-selector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    margin: 1.5rem auto 0;
+    width: fit-content;
+}
+
+.layout-selector p {
+    margin: 0;
+    color: var(--text);
+    font-weight: 600;
+}
+
+.layout-selector label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.layout-selector select {
+    padding: 0.65rem 1rem;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    cursor: pointer;
 }
 
 @media (max-width: 600px) {
