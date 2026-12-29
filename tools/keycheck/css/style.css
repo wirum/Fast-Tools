@@ -143,7 +143,7 @@ footer p {
 }
 
 /* Enter em formato de L */
-#key-Enter {
+.keyboard-row[data-row="top"] #key-Enter {
     clip-path: polygon(0 0, 100% 0, 100% 100%, 17% 100%, 17% 50%, 0 50%);
 }
 
