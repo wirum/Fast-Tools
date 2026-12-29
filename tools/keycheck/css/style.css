@@ -71,7 +71,8 @@ main {
 }
 
 .keyboard-container {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
     padding: 24px;
 
     background: var(--surface);
@@ -103,6 +104,8 @@ footer p {
 /* Claude's keyboard */
 .keyboard {
     --u: 46px;
+    width: max-content;
+    margin: 0 auto;
     overflow-x: auto;
 }
 
@@ -111,8 +114,6 @@ footer p {
     align-items: flex-start;
     height: var(--u);
     width: max-content;
-    margin: 0 auto;
-    min-width: calc(var(--u) * 22.5);
 }
 
 .keyboard-row[data-row="function"] {

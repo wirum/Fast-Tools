@@ -52,6 +52,8 @@ function createElement(key) {
 }
 
 function renderKeyboard(layout) {
+    const previousWidth = keyboard.getBoundingClientRect().width;
+
     keyboard.innerHTML = "";
 
     layout.rows.forEach(row => {
@@ -61,6 +63,21 @@ function renderKeyboard(layout) {
         rowElement.append(...row.keys.map(createElement));
         keyboard.appendChild(rowElement);
     });
+
+    const container = document.querySelector(".keyboard-container");
+    const newWidth = keyboard.getBoundingClientRect().width + 48;
+
+    container.animate(
+        [
+            { width: `${previousWidth + 48}px` },
+            { width: `${newWidth}px` }
+        ],
+        {
+            duration: 350,
+            easing: "ease",
+            fill: "none"
+        }
+    );
 }
 
 function setPressed(event, pressed) {
