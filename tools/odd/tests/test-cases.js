@@ -659,6 +659,78 @@ export const tests = [
             "Octal: -",
             "Hexadecimal: -"
         ]
+    },
+    {
+        type: "conversion",
+        name: "very very longahh zeros",
+        input: "-" + "0".repeat(4000) + "1010",
+        base: "2",
+        expected: [
+            "Decimal: -10",
+            "Binary: -1010",
+            "Octal: -12",
+            "Hexadecimal: -A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal with many leading zeros",
+        input: "00000000000000000042",
+        base: 10,
+        expected: [
+            "Decimal: 42",
+            "Binary: 101010",
+            "Octal: 52",
+            "Hexadecimal: 2A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "binary with many leading zeros",
+        input: "0000000000000000001010",
+        base: 2,
+        expected: [
+            "Decimal: 10",
+            "Binary: 1010",
+            "Octal: 12",
+            "Hexadecimal: A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal with leading zeros",
+        input: "000000000000000000FF",
+        base: 16,
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "only leading zeros",
+        input: "00000000000000000000",
+        base: 10,
+        expected: [
+            "Decimal: 0",
+            "Binary: 0",
+            "Octal: 0",
+            "Hexadecimal: 0"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "negative number with leading zeros",
+        input: "-00000042",
+        base: 10,
+        expected: [
+            "Decimal: -42",
+            "Binary: -101010",
+            "Octal: -52",
+            "Hexadecimal: -2A"
+        ]
     }
 
 
