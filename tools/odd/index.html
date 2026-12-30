@@ -5,7 +5,7 @@
   <!--Basic-->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Odd or Even | Odd or Even Checker</title>
+  <title>Number Utils | Fast Tools</title>
 
   <!--SEO-->
 
@@ -44,11 +44,7 @@
 
 <body>
   <header>
-    <h1>
-      Odd
-      <span class="badge">or</span>
-      Even
-    </h1>
+    <h1> Number <span class="badge">Utils</span> </h1>
   </header>
 
   <main>
@@ -60,11 +56,36 @@
         <h2 id="result2">Type in a number</h2>
       </div>
     </div>
+
+    <div class="Calculator">
+      <p>Number System Converter</p>
+
+      <input type="text" id="numberInput" placeholder="Enter a number" />
+
+      <label class="input-description" for="fromBase">Input number system:</label>
+
+      <select id="fromBase">
+        <option value="10">Decimal (Base 10)</option>
+        <option value="2">Binary (Base 2)</option>
+        <option value="8">Octal (Base 8)</option>
+        <option value="16">Hexadecimal (Base 16)</option>
+      </select>
+
+      <button id="convertButton" type="button">Convert!</button>
+
+      <div class="result">
+        <h2 id="decimalResult">Decimal: - </h2>
+        <h2 id="binaryResult">Binary: - </h2>
+        <h2 id="octalResult">Octal: -</h2>
+        <h2 id="hexResult">Hexadecimal: -</h2>
+      </div>
+    </div>
   </main>
 
   <footer>
     <p>&copy; 2026 Calcify - Made by Lucas</p>
     <img src="../../assets/images/Brasil.svg">
+    <img class="christmas-hat" src="../../assets/images/hat.png" alt="Christmas Hat" hidden>
   </footer>
 </body>
 

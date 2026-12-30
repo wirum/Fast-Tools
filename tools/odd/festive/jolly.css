@@ -1,0 +1,80 @@
+@import url("../style.css");
+
+:root {
+    --background: #081222;
+    --surface: #11213a;
+
+    --text: #f7f3ea;
+    --muted: #b3c3d6;
+
+    --accent: #f2c35b;
+    --border: #8fabc9;
+    --border-soft: #29456a8c;
+
+    --secondary: #5fd38d;
+}
+
+body {
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='90'%3E%3Cpath fill='%2306141c' d='M20 12L34 40H28L40 62H31L44 82H-4L9 62H0L12 40H6ZM70 34L80 54H75L86 70H78L88 82H52L62 70H54L65 54H60ZM125 4L140 34H133L147 58H137L152 82H98L113 58H103L117 34H110ZM190 42L199 58H195L206 82H174L185 58H181Z'/%3E%3Cpath fill='%23b9cfdd' d='M0 80Q60 72 120 80T240 80V90H0Z'/%3E%3C/svg%3E") left bottom / 240px 90px repeat-x,
+        radial-gradient(circle at 20px 30px, #fff 1px, transparent 2px) 0 0 / 170px 190px,
+        radial-gradient(circle at 90px 120px, #ffffff99 1px, transparent 2px) 0 0 / 230px 210px,
+        linear-gradient(168deg, transparent 8%, #3dffa826 18%, transparent 30%),
+        linear-gradient(168deg, transparent 22%, #35d6c51c 32%, #8a6cff1c 40%, transparent 52%),
+        linear-gradient(#050a18, #102a43);
+}
+
+body::before {
+    display: none;
+}
+
+/* neve caindo */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle at 30px 40px, #fff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 130px 110px, #fff 1px, transparent 2px),
+        radial-gradient(circle at 80px 220px, #fff 2px, transparent 3px);
+    background-size: 210px 300px, 170px 300px, 290px 300px;
+    opacity: 0.25;
+    animation: neve 14s linear infinite;
+}
+
+@keyframes neve {
+    to {
+        background-position: 0 300px, 0 300px, 0 300px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after {
+        animation: none;
+    }
+}
+
+.badge {
+    color: var(--secondary);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline-color: var(--secondary);
+}
+
+/* pisca-pisca */
+.Calculator::before {
+    content: "";
+    display: block;
+    position: sticky;
+    top: -24px;
+    height: 26px;
+    margin: -24px -24px 0;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26' preserveAspectRatio='none'%3E%3Cstyle%3Eellipse{animation:p 1.6s infinite alternate}.b{animation-delay:-1.6s}@keyframes p{to{opacity:.3}}@media(prefers-reduced-motion:reduce){ellipse{animation:none}}%3C/style%3E%3Cpath fill='none' stroke='%232f6b47' stroke-width='2' d='M0 3Q15 12 30 3T60 3T90 3T120 3'/%3E%3Cpath stroke='%23777' stroke-width='6' d='M15 6v5M45 6v5M75 6v5M105 6v5'/%3E%3Cellipse cx='15' cy='17' rx='5' ry='7' fill='%23ff4d5a'/%3E%3Cellipse class='b' cx='45' cy='17' rx='5' ry='7' fill='%234be08a'/%3E%3Cellipse cx='75' cy='17' rx='5' ry='7' fill='%23ffd257'/%3E%3Cellipse class='b' cx='105' cy='17' rx='5' ry='7' fill='%2356b8ff'/%3E%3C/svg%3E") repeat-x;
+    background-size: 120px 26px;
+    background-repeat: round no-repeat;
+}

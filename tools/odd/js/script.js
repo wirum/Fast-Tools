@@ -8,3 +8,13 @@ function oddOreven() {
     }
     result.textContent = value % 2 === 0 ? "Even Number!" : "Odd Number!";
 }
+
+// Festive theme: December 1st to 27th
+document.addEventListener("DOMContentLoaded", () => {
+    const now = new Date();
+
+    if (now.getMonth() === 11 && now.getDate() <= 27) {
+        document.querySelector('link[href="css/style.css"]').href = "css/jolly.css";
+        document.querySelector(".christmas-hat").hidden = false;
+    }
+});
