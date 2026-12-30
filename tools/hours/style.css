@@ -418,6 +418,58 @@ footer img {
     filter: brightness(1.12);
 }
 
+/* Linha de horário + botões */
+.timezone-input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.timezone-input-row input {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.timezone-input-row #currentTime,
+.timezone-input-row #toggleDate,
+.timezone-input-row #myTimezone {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: auto;
+    height: 40px;
+    margin: 0;
+    padding: 0 16px;
+
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.timezone-input-row #currentTime:hover,
+.timezone-input-row #toggleDate:hover,
+.timezone-input-row #myTimezone:hover {
+    border-color: var(--secondary);
+}
+
+@media (max-width: 700px) {
+    .timezone-input-row input {
+        flex-basis: 100%;
+    }
+
+    .timezone-input-row #currentTime,
+    .timezone-input-row #toggleDate,
+    .timezone-input-row #myTimezone {
+        flex: 1 1 auto;
+    }
+}
+
 @media (max-width: 500px) {
     .noncrash-modal {
         width: calc(100% - 32px);

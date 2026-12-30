@@ -1164,6 +1164,28 @@ document.querySelector("#myTimezone")?.addEventListener("click", () => {
     modal.showModal();
 });
 
+const currentTimeButton = document.getElementById("currentTime");
+const timezoneInput = document.getElementById("timezoneInput");
+
+if (currentTimeButton && timezoneInput) {
+    currentTimeButton.addEventListener("click", () => {
+        const now = new Date();
+
+        const hours = String(now.getHours()).padStart(2, "0");
+        const minutes = String(now.getMinutes()).padStart(2, "0");
+
+        if (timezoneInput.type === "datetime-local") {
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, "0");
+            const day = String(now.getDate()).padStart(2, "0");
+
+            timezoneInput.value = `${year}-${month}-${day}T${hours}:${minutes}`;
+        } else {
+            timezoneInput.value = `${hours}:${minutes}`;
+        }
+    });
+}
+
 document.querySelector(".noncrash-close")?.addEventListener("click", () => {
     document.querySelector(".noncrash-modal").close();
 });
