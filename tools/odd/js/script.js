@@ -9,6 +9,42 @@ function oddOreven() {
     result.textContent = value % 2 === 0 ? "Even Number!" : "Odd Number!";
 }
 
+function convertNumber() {
+    const input = document.getElementById("numberInput").value.trim();
+    const base = Number(document.getElementById("fromBase").value);
+
+    const decimalResult = document.getElementById("decimalResult");
+    const binaryResult = document.getElementById("binaryResult");
+    const octalResult = document.getElementById("octalResult");
+    const hexResult = document.getElementById("hexResult");
+
+    if (input === "") {
+        decimalResult.textContent = "Decimal: -";
+        binaryResult.textContent = "Binary: -";
+        octalResult.textContent = "Octal: -";
+        hexResult.textContent = "Hexadecimal: -";
+        return;
+    }
+
+    const number = parseInt(input, base);
+
+    if (!Number.isSafeInteger(number) || number.toString(base).toLowerCase() !== input.replace(/^0+(?=.)/, "").toLowerCase()) {
+        decimalResult.textContent = "Invalid number";
+        binaryResult.textContent = "Binary: -";
+        octalResult.textContent = "Octal: -";
+        hexResult.textContent = "Hexadecimal: -";
+        return;
+    }
+
+    decimalResult.textContent = `Decimal: ${number}`;
+    binaryResult.textContent = `Binary: ${number.toString(2)}`;
+    octalResult.textContent = `Octal: ${number.toString(8)}`;
+    hexResult.textContent = `Hexadecimal: ${number.toString(16).toUpperCase()}`;
+}
+
+document.getElementById("convertButton").addEventListener("click", convertNumber);
+
+
 // Festive theme: December 1st to 27th
 document.addEventListener("DOMContentLoaded", () => {
     const now = new Date();

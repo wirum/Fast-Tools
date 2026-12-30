@@ -49,6 +49,12 @@ body::before {
     color: var(--accent);
 }
 
+.input-description {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
 .result {
     border: 2px solid var(--border-soft);
     border-radius: 12px;
@@ -121,6 +127,71 @@ footer img {
 
 footer p {
     margin: 0;
+}
+
+.converter-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.converter-row button {
+    align-self: flex-start;
+    height: 46px;
+}
+
+.converter-row input,
+.converter-row .input-group {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.converter-row input,
+.converter-row select {
+    box-sizing: border-box;
+    height: 46px;
+    margin: 0;
+}
+
+.converter-row .input-description {
+    margin: 0 0 6px;
+}
+
+.converter-row select {
+    width: 100%;
+    padding: 0 14px;
+    font: 300 0.85rem "Google Sans Flex", sans-serif;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.converter-row select:hover,
+.converter-row select:focus {
+    border-color: var(--accent);
+}
+
+.converter-row select:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.converter-row .input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.converter-row .input-description {
+    order: 1;
+    margin: 6px 0 0;
+}
+
+.converter-row select {
+    order: 0;
 }
 
 @media (max-width: 600px) {
