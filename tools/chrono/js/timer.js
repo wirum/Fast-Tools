@@ -8,6 +8,11 @@ let timerEndTime = 0;
 let timerInterval = null;
 let timerRunning = false;
 let timerPaused = false;
+const TIMER_STORAGE_KEY = "chrono-last-timer-duration";
+
+function saveTimerDuration() {
+    localStorage.setItem(TIMER_STORAGE_KEY, String(timerInitial));
+}
 
 let getCurrentTitle = () => null;
 let refreshTabOwner = () => { };
@@ -56,6 +61,7 @@ function timerClear() {
     timerInitial = 0;
     timerRemaining = 0;
     timerEndTime = 0;
+    localStorage.removeItem(TIMER_STORAGE_KEY);
     document.getElementById("timerSecondaryInput").value = '';
     if (getCurrentTitle() === "timer") {
         refreshTabOwner();
@@ -131,6 +137,8 @@ export function setupTimerListeners() {
         timerRemaining = seconds;
         timerInitial = seconds;
 
+        saveTimerDuration();
+
         if (timerRunning) {
             timerEndTime = Date.now() + timerRemaining * 1000;
         }
@@ -144,6 +152,8 @@ export function setupTimerListeners() {
         button.addEventListener("click", () => {
             timerRemaining = Math.max(0, timerRemaining + Number(button.dataset.minutes) * 60);
             timerInitial = Math.max(0, timerInitial + Number(button.dataset.minutes) * 60);
+
+            saveTimerDuration();
 
             if (timerRunning) {
                 timerEndTime = Date.now() + timerRemaining * 1000;
@@ -161,4 +171,13 @@ export function setupTimerListeners() {
     document.getElementById("timerReset").addEventListener("click", timerReset);
 
     document.getElementById("timerClear").addEventListener("click", timerClear);
+
+    const savedDuration = Number(localStorage.getItem(TIMER_STORAGE_KEY));
+
+    if (Number.isFinite(savedDuration) && savedDuration > 0) {
+        timerInitial = savedDuration;
+        timerRemaining = savedDuration;
+    }
+
+    updateTimerDisplay();
 }
