@@ -105,6 +105,17 @@ Some conversion features may have format-specific limitations. Refer to the tool
 
 ![FileOn screenshot](assets/FileOn/Current.png)
 
+### KeyCheck
+
+A browser-based keyboard tester for checking individual keys and visualizing keyboard input.
+
+- Detect and visually highlight keys when pressed.
+- Track which keys have been tested.
+- Nine keyboard configurations
+    - Full-size, TKL, and 75% layouts in ABNT2, US ANSI, and ISO-UK.
+
+![KeyCheck screenshot](assets/KeyCheck/Current.png)
+
 ## Technologies
 
 Fast Tools is built primarily with:
