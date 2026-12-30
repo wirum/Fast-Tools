@@ -29,22 +29,21 @@ window.testing = function () {
             } else {
                 actual = document.getElementById("decimalResult").innerText;
             }
+        }
+        const success = Array.isArray(test.expected)
+            ? actual.every((value, index) => value === test.expected[index])
+            : actual === test.expected;
 
-            const success = Array.isArray(test.expected)
-                ? actual.every((value, index) => value === test.expected[index])
-                : actual === test.expected;
-
-            if (success) {
-                passed++;
-                console.log("PASS:", test.name);
-            } else {
-                failed++;
-                console.error(
-                    "FAIL:", test.name,
-                    "| esperado:", test.expected,
-                    "| recebido:", actual
-                );
-            }
+        if (success) {
+            passed++;
+            console.log("PASS:", test.name);
+        } else {
+            failed++;
+            console.error(
+                "FAIL:", test.name,
+                "| esperado:", test.expected,
+                "| recebido:", actual
+            );
         }
     }
 

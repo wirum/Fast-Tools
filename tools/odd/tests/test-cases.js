@@ -6,43 +6,43 @@ export const tests = [
         type: "parity",
         name: "even number",
         input: "2",
-        expected: "Even"
+        expected: "Even Number!"
     },
     {
         type: "parity",
         name: "odd number",
         input: "3",
-        expected: "Odd"
+        expected: "Odd Number!"
     },
     {
         type: "parity",
         name: "zero",
         input: "0",
-        expected: "Even"
+        expected: "Even Number!"
     },
     {
         type: "parity",
         name: "negative even number",
         input: "-4",
-        expected: "Even"
+        expected: "Even Number!"
     },
     {
         type: "parity",
         name: "negative odd number",
         input: "-7",
-        expected: "Odd"
+        expected: "Odd Number!"
     },
     {
         type: "parity",
         name: "large even number",
         input: "1000000",
-        expected: "Even"
+        expected: "Even Number!"
     },
     {
         type: "parity",
         name: "large odd number",
         input: "999999",
-        expected: "Odd"
+        expected: "Odd Number!"
     },
     {
         type: "parity",
@@ -60,7 +60,7 @@ export const tests = [
         type: "parity",
         name: "invalid input",
         input: "abc",
-        expected: "Invalid number"
+        expected: "Please enter an integer"
     },
     {
         type: "parity",
@@ -689,7 +689,7 @@ export const tests = [
         type: "parity",
         name: "parity with leading zeros",
         input: "00004",
-        expected: "Even"
+        expected: "Even Number!"
     },
 
     // Parity: negative zero
@@ -697,7 +697,7 @@ export const tests = [
         type: "parity",
         name: "negative zero",
         input: "-0",
-        expected: "Even"
+        expected: "Even Number!"
     },
 
     // Parity: explicit plus sign
@@ -705,7 +705,7 @@ export const tests = [
         type: "parity",
         name: "positive number with plus sign",
         input: "+2",
-        expected: "Even"
+        expected: "Even Number!"
     },
 
     // Parity: scientific notation
@@ -721,7 +721,7 @@ export const tests = [
         type: "parity",
         name: "below minimum safe integer",
         input: "-9007199254740992",
-        expected: "Please enter an integer"
+        expected: "Please enter a whole number within the safe integer range!"
     },
 
     // Conversion: below minimum safe integer

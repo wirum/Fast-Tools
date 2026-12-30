@@ -1,13 +1,28 @@
+
 function oddOreven() {
     const input = document.getElementById("OddOrEven").value.trim();
     const result = document.getElementById("result2");
+
+    if (input === "") {
+        result.textContent = "Please enter a number";
+        return;
+    }
+
+    if (!/^[+-]?\d+$/.test(input)) {
+        result.textContent = "Please enter an integer";
+        return;
+    }
+
     const value = Number(input);
-    if (!/^[+-]?\d+$/.test(input) || !Number.isSafeInteger(value)) {
+
+    if (!Number.isSafeInteger(value)) {
         result.textContent = "Please enter a whole number within the safe integer range!";
         return;
     }
+
     result.textContent = value % 2 === 0 ? "Even Number!" : "Odd Number!";
 }
+
 
 function convertNumber() {
     const input = document.getElementById("numberInput").value.trim();
