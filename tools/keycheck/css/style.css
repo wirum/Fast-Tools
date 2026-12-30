@@ -211,7 +211,7 @@ footer p {
 }
 
 .fn-help summary {
-    color: var(--text);
+    color: var(--accent);
     cursor: pointer;
     text-align: center;
 }
