@@ -316,5 +316,350 @@ export const tests = [
             "Octal: -",
             "Hexadecimal: -"
         ]
+    },
+
+
+    // Additional Number Converter Tests
+
+    {
+        type: "conversion",
+        name: "decimal 42 conversion",
+        input: "42",
+        base: "10",
+        expected: [
+            "Decimal: 42",
+            "Binary: 101010",
+            "Octal: 52",
+            "Hexadecimal: 2A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal 1000 conversion",
+        input: "1000",
+        base: "10",
+        expected: [
+            "Decimal: 1000",
+            "Binary: 1111101000",
+            "Octal: 1750",
+            "Hexadecimal: 3E8"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "octal 1000 conversion",
+        input: "1000",
+        base: "8",
+        expected: [
+            "Decimal: 512",
+            "Binary: 1000000000",
+            "Octal: 1000",
+            "Hexadecimal: 200"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal DEAD",
+        input: "DEAD",
+        base: "16",
+        expected: [
+            "Decimal: 57005",
+            "Binary: 1101111010101101",
+            "Octal: 157255",
+            "Hexadecimal: DEAD"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal BEEF",
+        input: "BEEF",
+        base: "16",
+        expected: [
+            "Decimal: 48879",
+            "Binary: 1011111011101111",
+            "Octal: 137357",
+            "Hexadecimal: BEEF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "negative hexadecimal",
+        input: "-FF",
+        base: "16",
+        expected: [
+            "Decimal: -255",
+            "Binary: -11111111",
+            "Octal: -377",
+            "Hexadecimal: -FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "maximum safe integer",
+        input: "9007199254740991",
+        base: "10",
+        expected: [
+            "Decimal: 9007199254740991",
+            "Binary: 11111111111111111111111111111111111111111111111111111",
+            "Octal: 377777777777777777",
+            "Hexadecimal: 1FFFFFFFFFFFFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "integer beyond safe limit",
+        input: "9007199254740992",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "fractional decimal",
+        input: "1.5",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "negative zero",
+        input: "-0",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "multiple leading zeros",
+        input: "00000000",
+        base: "10",
+        expected: [
+            "Decimal: 0",
+            "Binary: 0",
+            "Octal: 0",
+            "Hexadecimal: 0"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "whitespace around number",
+        input: " 255 ",
+        base: "10",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal with prefix",
+        input: "0xFF",
+        base: "16",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+
+    // Number Converter Stress Tests
+
+    {
+        type: "conversion",
+        name: "large hexadecimal",
+        input: "FFFFFFFF",
+        base: "16",
+        expected: [
+            "Decimal: 4294967295",
+            "Binary: 11111111111111111111111111111111",
+            "Octal: 37777777777",
+            "Hexadecimal: FFFFFFFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "large binary",
+        input: "11111111111111111111111111111111",
+        base: "2",
+        expected: [
+            "Decimal: 4294967295",
+            "Binary: 11111111111111111111111111111111",
+            "Octal: 37777777777",
+            "Hexadecimal: FFFFFFFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "maximum safe integer from hexadecimal",
+        input: "1FFFFFFFFFFFFF",
+        base: "16",
+        expected: [
+            "Decimal: 9007199254740991",
+            "Binary: 11111111111111111111111111111111111111111111111111111",
+            "Octal: 377777777777777777",
+            "Hexadecimal: 1FFFFFFFFFFFFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "maximum safe integer from binary",
+        input: "11111111111111111111111111111111111111111111111111111",
+        base: "2",
+        expected: [
+            "Decimal: 9007199254740991",
+            "Binary: 11111111111111111111111111111111111111111111111111111",
+            "Octal: 377777777777777777",
+            "Hexadecimal: 1FFFFFFFFFFFFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "maximum safe integer plus one in hexadecimal",
+        input: "20000000000000",
+        base: "16",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "maximum safe integer plus one in binary",
+        input: "100000000000000000000000000000000000000000000000000000",
+        base: "2",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid binary character",
+        input: "10102",
+        base: "2",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid octal character",
+        input: "128",
+        base: "8",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid hexadecimal symbol",
+        input: "12G4",
+        base: "16",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal with plus sign",
+        input: "+255",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal with leading zeros",
+        input: "0000255",
+        base: "10",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "negative zero in hexadecimal",
+        input: "-0",
+        base: "16",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal with spaces",
+        input: " FF ",
+        base: "16",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "binary with negative sign and leading zeros",
+        input: "-00001010",
+        base: "2",
+        expected: [
+            "Decimal: -10",
+            "Binary: -1010",
+            "Octal: -12",
+            "Hexadecimal: -A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal scientific notation",
+        input: "1e3",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
     }
+
+
 ];
