@@ -88,6 +88,23 @@ document.getElementById("copyResultsButton").addEventListener("click", async () 
         status.textContent = "Unable to copy results.";
     }
 });
+
+document.getElementById("clearAllButton").addEventListener("click", () => {
+    document.getElementById("OddOrEven").value = "";
+    document.getElementById("result2").textContent = "Type in a number";
+
+    document.getElementById("numberInput").value = "";
+
+    document.getElementById("decimalResult").textContent = "Decimal: ";
+    document.getElementById("binaryResult").textContent = "Binary: ";
+    document.getElementById("octalResult").textContent = "Octal: ";
+    document.getElementById("hexResult").textContent = "Hexadecimal: ";
+
+    document.getElementById("copyStatus").textContent = "";
+    document.getElementById("clearStatus").textContent = "Fields cleared!";
+});
+
+
 // Festive theme: December 1st to 27th
 document.addEventListener("DOMContentLoaded", () => {
     const now = new Date();
