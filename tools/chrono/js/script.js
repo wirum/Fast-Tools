@@ -63,6 +63,26 @@ renderIcons();
 
 restoreLapHistory();
 
+if (copyStopwatch && timeDisplay) {
+    copyStopwatch.addEventListener("click", async () => {
+        const time = timeDisplay.textContent.trim();
+
+        try {
+            await navigator.clipboard.writeText(time);
+
+            copyStopwatch.title = "Copied!";
+            copyStopwatch.setAttribute("aria-label", "Stopwatch time copied!");
+
+            setTimeout(() => {
+                copyStopwatch.title = "Copy stopwatch time";
+                copyStopwatch.setAttribute("aria-label", "Copy stopwatch time");
+            }, 1500);
+        } catch {
+            copyStopwatch.title = "Failed to copy";
+        }
+    });
+}
+
 function refreshTabOwner() {
     if (isStopwatchRunning()) {
         currentTitle = "stopwatch";
