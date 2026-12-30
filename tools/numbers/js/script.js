@@ -64,7 +64,30 @@ function convertNumber() {
 
 document.getElementById("convertButton").addEventListener("click", convertNumber);
 
+document.getElementById("copyResultsButton").addEventListener("click", async () => {
+    const results = [
+        document.getElementById("decimalResult").textContent,
+        document.getElementById("binaryResult").textContent,
+        document.getElementById("octalResult").textContent,
+        document.getElementById("hexResult").textContent
+    ];
 
+    const status = document.getElementById("copyStatus");
+
+    if (results.some(result => result.includes("-") || result.includes("Invalid"))) {
+        status.textContent = "No valid results to copy!";
+        return;
+    }
+
+    const text = results.join("\n");
+
+    try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied to clipboard!";
+    } catch (error) {
+        status.textContent = "Unable to copy results.";
+    }
+});
 // Festive theme: December 1st to 27th
 document.addEventListener("DOMContentLoaded", () => {
     const now = new Date();

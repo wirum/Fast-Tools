@@ -194,6 +194,14 @@ footer p {
     order: 0;
 }
 
+#copyResultsButton {
+    margin-top: 12px;
+}
+
+.result:not(:last-child) {
+    min-width: 370px;
+}
+
 @media (max-width: 600px) {
     main {
         display: block;
