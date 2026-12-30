@@ -32,7 +32,8 @@ export async function convertDocument(file, format, onProgress, shouldDownload =
         const buffer = await file.arrayBuffer();
 
         const pdf = await pdfjsLib.getDocument({
-            data: buffer
+            data: buffer,
+            isEvalSupported: false
         }).promise;
 
         content = "";
