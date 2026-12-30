@@ -684,6 +684,87 @@ export const tests = [
             "Hexadecimal: 2A"
         ]
     },
+    // Parity: leading zeros
+    {
+        type: "parity",
+        name: "parity with leading zeros",
+        input: "00004",
+        expected: "Even"
+    },
+
+    // Parity: negative zero
+    {
+        type: "parity",
+        name: "negative zero",
+        input: "-0",
+        expected: "Even"
+    },
+
+    // Parity: explicit plus sign
+    {
+        type: "parity",
+        name: "positive number with plus sign",
+        input: "+2",
+        expected: "Even"
+    },
+
+    // Parity: scientific notation
+    {
+        type: "parity",
+        name: "scientific notation",
+        input: "1e2",
+        expected: "Please enter an integer"
+    },
+
+    // Parity: below minimum safe integer
+    {
+        type: "parity",
+        name: "below minimum safe integer",
+        input: "-9007199254740992",
+        expected: "Please enter an integer"
+    },
+
+    // Conversion: below minimum safe integer
+    {
+        type: "conversion",
+        name: "below minimum safe integer",
+        input: "-9007199254740992",
+        base: 10,
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+
+    // Conversion: sign only
+    {
+        type: "conversion",
+        name: "only negative sign",
+        input: "-",
+        base: 10,
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+
+    // Conversion: thousands of trailing zeros
+    {
+        type: "conversion",
+        name: "very long trailing zeros",
+        input: "1010" + "0".repeat(4000),
+        base: 2,
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
     {
         type: "conversion",
         name: "binary with many leading zeros",
