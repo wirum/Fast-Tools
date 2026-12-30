@@ -388,47 +388,6 @@ header nav svg {
         rotate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.5s ease;
 }
 
-.tool-card:hover .terra-art i {
-    translate: 0 -8px;
-}
-
-.tool-card:hover .chrono-art i:nth-child(1) {
-    rotate: -12deg;
-}
-
-.tool-card:hover .chrono-art i:nth-child(2) {
-    rotate: 12deg;
-}
-
-.tool-card:hover .graph-art i {
-    scale: 1.12;
-    translate: 0 -6px;
-}
-
-.tool-card:hover .fileon-art i:nth-child(1) {
-    translate: 10px 0;
-}
-
-.tool-card:hover .fileon-art i:nth-child(2) {
-    translate: -10px 0;
-}
-
-.tool-card:hover .hours-art i {
-    scale: 0.88;
-}
-
-.tool-card:hover .text-writer-art i:nth-child(1) {
-    translate: -10px 6px;
-}
-
-.tool-card:hover .text-writer-art i:nth-child(2) {
-    translate: 10px -6px;
-}
-
-.tool-card:hover .keycheck-art i {
-    rotate: 18deg;
-}
-
 .tool-card:hover .plus {
     transform: rotate(-12deg) translate(-4px, -20px) scale(1.08);
 }
@@ -494,38 +453,14 @@ header nav svg {
     font-size: 4.8rem;
 }
 
-.fileon-art i:nth-child(1) {
-    transform: rotate(-12deg) translate(-5px, -8px);
-}
-
-.fileon-art i:nth-child(2) {
-    transform: rotate(8deg) translate(5px, 8px);
-}
-
 .hours-art {
     gap: 28px;
     font-size: 4.8rem;
 }
 
-.hours-art i:nth-child(1) {
-    transform: rotate(-12deg) translate(-8px, -12px);
-}
-
-.hours-art i:nth-child(2) {
-    transform: rotate(10deg) translate(8px, 12px);
-}
-
 .text-writer-art {
     gap: 28px;
     font-size: 4.8rem;
-}
-
-.text-writer-art i:nth-child(1) {
-    transform: rotate(-12deg) translate(-8px, -12px);
-}
-
-.text-writer-art i:nth-child(2) {
-    transform: rotate(10deg) translate(8px, 12px);
 }
 
 .about-section {
@@ -686,4 +621,121 @@ footer p {
 
 #sort-favorites i {
     font-size: 1rem;
+}
+
+.terra-art i:nth-child(1) {
+    transform: rotate(-14deg) translate(-4px, -16px) scale(1);
+}
+
+.tool-card:hover .terra-art i:nth-child(1) {
+    transform: rotate(-8deg) translate(-6px, -22px) scale(1.08);
+}
+
+.terra-art i:nth-child(2) {
+    transform: rotate(12deg) translate(4px, 18px) scale(1);
+}
+
+.tool-card:hover .terra-art i:nth-child(2) {
+    transform: rotate(6deg) translate(6px, 24px) scale(1.08);
+}
+
+.chrono-art i:nth-child(1) {
+    transform: rotate(10deg) translate(-6px, 14px) scale(1.1);
+}
+
+.tool-card:hover .chrono-art i:nth-child(1) {
+    transform: rotate(2deg) translate(-10px, 8px) scale(1.18);
+}
+
+.chrono-art i:nth-child(2) {
+    transform: rotate(-16deg) translate(6px, -18px) scale(0.95);
+}
+
+.tool-card:hover .chrono-art i:nth-child(2) {
+    transform: rotate(-8deg) translate(10px, -12px) scale(1.02);
+}
+
+.graph-art i:nth-child(1) {
+    transform: rotate(-6deg) translate(-2px, 20px) scale(0.95);
+}
+
+.tool-card:hover .graph-art i:nth-child(1) {
+    transform: rotate(-14deg) translate(-8px, 14px) scale(1.05);
+}
+
+.graph-art i:nth-child(2) {
+    transform: rotate(14deg) translate(4px, -22px) scale(1.15);
+}
+
+.tool-card:hover .graph-art i:nth-child(2) {
+    transform: rotate(20deg) translate(10px, -16px) scale(1.05);
+}
+
+.fileon-art i:nth-child(1) {
+    transform: rotate(-12deg) translate(-5px, -8px) scale(1);
+}
+
+.tool-card:hover .fileon-art i:nth-child(1) {
+    transform: rotate(-18deg) translate(-14px, -16px) scale(0.92);
+}
+
+.fileon-art i:nth-child(2) {
+    transform: rotate(8deg) translate(5px, 8px) scale(1);
+}
+
+.tool-card:hover .fileon-art i:nth-child(2) {
+    transform: rotate(14deg) translate(14px, 16px) scale(0.92);
+}
+
+.hours-art i:nth-child(1) {
+    transform: rotate(-18deg) translate(-6px, 12px) scale(1.15);
+}
+
+.tool-card:hover .hours-art i:nth-child(1) {
+    transform: rotate(-10deg) translate(-2px, 4px) scale(1.05);
+}
+
+.hours-art i:nth-child(2) {
+    transform: rotate(14deg) translate(8px, -14px) scale(0.95);
+}
+
+.tool-card:hover .hours-art i:nth-child(2) {
+    transform: rotate(6deg) translate(2px, -6px) scale(1.1);
+}
+
+.text-writer-art i:nth-child(1) {
+    transform: rotate(8deg) translate(-8px, -20px) scale(0.95);
+}
+
+.tool-card:hover .text-writer-art i:nth-child(1) {
+    transform: rotate(16deg) translate(-12px, -24px) scale(1.08);
+}
+
+.text-writer-art i:nth-child(2) {
+    transform: rotate(-10deg) translate(8px, 16px) scale(1.1);
+}
+
+.tool-card:hover .text-writer-art i:nth-child(2) {
+    transform: rotate(-18deg) translate(12px, 22px) scale(0.98);
+}
+
+.keycheck-art i {
+    transform: rotate(-15deg);
+}
+
+.tool-card:hover .keycheck-art i {
+    transform: rotate(-4deg) scale(1.1);
+}
+
+.tool-card [class$="-art"] i,
+.tool-card [class$="-art"] span {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tool-card [class$="-art"]> :nth-child(2) {
+    transition-delay: 0.06s;
+}
+
+.tool-card [class$="-art"] {
+    transition: opacity 0.6s ease, color 0.6s ease;
 }
