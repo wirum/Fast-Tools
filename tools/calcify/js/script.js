@@ -709,6 +709,21 @@ function copyResult() {
     document.getElementById("copyResult").innerText = "Copied!";
 }
 
+const inputField = document.getElementById("Input");
+
+const reuseResult = document.getElementById("reuseResult");
+
+if (reuseResult && inputField) {
+    reuseResult.addEventListener("click", () => {
+        const value = String(result);
+
+        inputField.value = value;
+        inputField.setSelectionRange(value.length, value.length);
+        inputField.focus();
+    });
+}
+
+
 
 function copyHistory() {
     let historytext = calchistory.join("\n");
@@ -777,7 +792,6 @@ function clearInput() {
 /   MOBILE KEYPAD       /
 /----------------------*/
 
-const inputField = document.getElementById("Input");
 const deleteKey = document.querySelector(".delete-key");
 
 if (inputField && deleteKey) {
