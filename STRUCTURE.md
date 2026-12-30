@@ -17,7 +17,7 @@ Fast Tools/
 |   |-- FileOn/
 |   |-- Graph/
 |   |-- Hours/
-|   |-- Odd/
+|   |-- Numbers/
 |   `-- images/
 |-- css/
 |   `-- style.css
@@ -29,7 +29,7 @@ Fast Tools/
     |-- fileon/
     |-- graph/
     |-- hours/
-    |-- odd/
+    |-- numbers/
     `-- text-writer/
 ```
 
@@ -75,7 +75,7 @@ assets/
 |   `-- favicon.ico
 |-- Hours/
 |   `-- Current.png
-|-- Odd/
+|-- Numbers/
 |   `-- Current.png
 `-- images/
     |-- Brasil.svg
@@ -157,14 +157,28 @@ tools/calcify/
 - `KNOWNBUGS.md`: lista de problemas conhecidos.
 - `assets/`: favicons e imagens de versões da interface.
 
-### Odd ou Even
+### Numbers
 
 ```text
-tools/odd/
-`-- index.html
+tools/numbers/
+|-- README.md
+|-- index.html
+|-- css/
+|   `-- style.css
+|-- festive/
+|   `-- jolly.css
+|-- js/
+|   `-- script.js
+`-- tests/
+    |-- test-cases.js
+    `-- test-engine.js
 ```
 
-- `index.html`: página independente para verificar se um número inteiro é par ou ímpar.
+- `index.html`: interface para verificar paridade e converter sistemas numéricos.
+- `css/` e `festive/`: estilos da interface e tema sazonal.
+- `js/script.js`: lógica de paridade e conversão numérica.
+- `tests/`: casos e mecanismo de teste.
+- `README.md`: documentação da ferramenta.
 
 ### Graph
 
