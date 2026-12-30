@@ -68,3 +68,7 @@ You can run the project locally using a development server, such as the VS Code 
 2. Open `tools/keycheck/index.html`
 3. Start the Live Server
 4. KeyCheck shall open in your browser
+
+## Part of Fast-Tools
+
+KeyCheck is part of **Fast-Tools**, a collection of free browser-based utilities designed to make everyday tasks easier.
