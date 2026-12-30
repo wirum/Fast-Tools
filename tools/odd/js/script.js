@@ -31,8 +31,9 @@ function convertNumber() {
     console.log("Select value:", document.getElementById("fromBase").value);
 
     const number = parseInt(input, base);
+    const normalizedInput = input.replace(/^(-?)0+(?=.)/, "$1");
 
-    if (!Number.isSafeInteger(number) || number.toString(base).toLowerCase() !== input.replace(/^0+(?=.)/, "").toLowerCase()) {
+    if (!Number.isSafeInteger(number) || number.toString(base).toLowerCase() !== normalizedInput.toLowerCase()) {
         decimalResult.textContent = "Invalid number";
         binaryResult.textContent = "Binary: -";
         octalResult.textContent = "Octal: -";
