@@ -2,7 +2,7 @@
 
 A collection of lightweight, browser-based tools designed to make everyday tasks easier. Fast Tools brings together practical utilities in one place, focusing on simplicity, accessibility, and ease of use.
 
-The project currently includes six tools: Chrono, Calcify, Odd or Even, Hours Calculator, Graph, and FileOn. Each tool has its own purpose and interface, with everything running directly in the browser without requiring installation.
+The project currently includes eight tools: Chrono, Calcify, Number Utils, Hours Calculator, Text Writer, Graph, FileOn, and KeyCheck. Each tool has its own purpose and interface, with everything running directly in the browser without requiring installation.
 
 **Website:** [Open Fast Tools](https://wirum.github.io/Fast-Tools/)
 
@@ -43,15 +43,16 @@ A calculator with a custom-built expression engine, designed to provide more tha
 
 ![Calcify screenshot](tools/calcify/assets/images/Current.png)
 
-### Odd or Even
+### Number Utils
 
-A simple number checker that determines whether an integer is odd or even.
+A browser-based number utility for checking integer parity and converting numbers between different number systems.
 
-- Instant number checking.
-- Straightforward interface.
-- Quick results.
+- Odd or even checking.
+- Decimal, binary, octal, and hexadecimal conversions.
+- Simultaneous conversion results.
+- Input validation.
 
-![Odd or Even screenshot](assets/Odd/Current.png)
+![Number Utils screenshot](assets/Numbers/Current.png)
 
 ### Hours Calculator
 
@@ -111,7 +112,7 @@ A browser-based keyboard tester for checking individual keys and visualizing key
 
 - Detect and visually highlight keys when pressed.
 - Track which keys have been tested.
-- Nine keyboard configurations
+- Nine keyboard configurations:
     - Full-size, TKL, and 75% layouts in ABNT2, US ANSI, and ISO-UK.
 
 ![KeyCheck screenshot](assets/KeyCheck/Current.png)

@@ -13,7 +13,6 @@ Calcify started as a simple calculator and eventually became a much bigger proje
 - Unary positive and negative numbers
 - Custom expression tokenizer and evaluator
 - Step-by-step calculation with **HowTo**
-- Odd/even checker
 - Calculation history
 - Persistent history using `localStorage`
 - Copy results and history to clipboard
@@ -42,8 +41,6 @@ Calcify evaluates the expression following operator precedence and parentheses:
 `2*7-5`  
 `14-5`  
 `9`
-
-There's also an **Odd or Even checker**. Enter a number and click **Check!** to see the result.
 
 ## Screenshots
 

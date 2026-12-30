@@ -421,7 +421,7 @@ header nav svg {
     transform: rotate(4deg) translate(-6px, 32px) scale(1.08);
 }
 
-.odd-art {
+.numbers-art {
     position: absolute;
     right: 70px;
     top: 50px;
@@ -439,7 +439,7 @@ header nav svg {
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.tool-card:hover .odd-art {
+.tool-card:hover .numbers-art {
     color: var(--accent);
     opacity: 0.3;
 }

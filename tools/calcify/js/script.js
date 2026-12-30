@@ -5,7 +5,6 @@
 let result = 0;
 let click = 0
 let input = 0;
-let oddeven = 0;
 let calchistory = [];
 let howTo = [];
 let historytext = "";
@@ -773,46 +772,6 @@ function clearInput() {
     cleanInput = [];
     result = 0;
 }
-
-
-
-/*----------------------/
-/   ODD OR EVEN         /
-/----------------------*/
-
-function readOdd() {
-    oddeven = document.getElementById("OddOrEven").value;
-    oddeven = Number.parseFloat(oddeven.replace(",", "."));
-}
-
-
-function verifyOdd() {
-    if (!Number.isInteger(oddeven)) {
-        document.getElementById("result2").innerText = "Please enter a whole number!";
-        return false;
-    }
-    else {
-        return true;
-    }
-}
-
-function oddOreven() {
-    readOdd();
-    if (verifyOdd()) {
-        if (oddeven % 2 === 0) {
-            document.getElementById("result2").innerText = "Even Number!";
-        }
-        else {
-            document.getElementById("result2").innerText = "Odd Number!";
-        }
-    }
-    else {
-        return;
-    }
-
-}
-
-
 
 /*----------------------/
 /   MOBILE KEYPAD       /
