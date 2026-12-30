@@ -1,0 +1,320 @@
+
+export const tests = [
+    // Odd or Even
+
+    {
+        type: "parity",
+        name: "even number",
+        input: "2",
+        expected: "Even"
+    },
+    {
+        type: "parity",
+        name: "odd number",
+        input: "3",
+        expected: "Odd"
+    },
+    {
+        type: "parity",
+        name: "zero",
+        input: "0",
+        expected: "Even"
+    },
+    {
+        type: "parity",
+        name: "negative even number",
+        input: "-4",
+        expected: "Even"
+    },
+    {
+        type: "parity",
+        name: "negative odd number",
+        input: "-7",
+        expected: "Odd"
+    },
+    {
+        type: "parity",
+        name: "large even number",
+        input: "1000000",
+        expected: "Even"
+    },
+    {
+        type: "parity",
+        name: "large odd number",
+        input: "999999",
+        expected: "Odd"
+    },
+    {
+        type: "parity",
+        name: "decimal number",
+        input: "2.5",
+        expected: "Please enter an integer"
+    },
+    {
+        type: "parity",
+        name: "negative decimal number",
+        input: "-3.5",
+        expected: "Please enter an integer"
+    },
+    {
+        type: "parity",
+        name: "invalid input",
+        input: "abc",
+        expected: "Invalid number"
+    },
+    {
+        type: "parity",
+        name: "empty input",
+        input: "",
+        expected: "Please enter a number"
+    },
+    {
+        type: "parity",
+        name: "whitespace input",
+        input: "   ",
+        expected: "Please enter a number"
+    },
+
+    // Number Converter
+
+    {
+        type: "conversion",
+        name: "decimal to binary",
+        input: "255",
+        base: "10",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal to octal",
+        input: "64",
+        base: "10",
+        expected: [
+            "Decimal: 64",
+            "Binary: 1000000",
+            "Octal: 100",
+            "Hexadecimal: 40"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal to hexadecimal",
+        input: "4095",
+        base: "10",
+        expected: [
+            "Decimal: 4095",
+            "Binary: 111111111111",
+            "Octal: 7777",
+            "Hexadecimal: FFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "binary to decimal",
+        input: "11111111",
+        base: "2",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "octal to decimal",
+        input: "377",
+        base: "8",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal to decimal",
+        input: "FF",
+        base: "16",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "zero conversion",
+        input: "0",
+        base: "10",
+        expected: [
+            "Decimal: 0",
+            "Binary: 0",
+            "Octal: 0",
+            "Hexadecimal: 0"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "negative conversion",
+        input: "-10",
+        base: "10",
+        expected: [
+            "Decimal: -10",
+            "Binary: -1010",
+            "Octal: -12",
+            "Hexadecimal: -A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "large decimal conversion",
+        input: "65535",
+        base: "10",
+        expected: [
+            "Decimal: 65535",
+            "Binary: 1111111111111111",
+            "Octal: 177777",
+            "Hexadecimal: FFFF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "binary with leading zeros",
+        input: "00001111",
+        base: "2",
+        expected: [
+            "Decimal: 15",
+            "Binary: 1111",
+            "Octal: 17",
+            "Hexadecimal: F"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal lowercase input",
+        input: "ff",
+        base: "16",
+        expected: [
+            "Decimal: 255",
+            "Binary: 11111111",
+            "Octal: 377",
+            "Hexadecimal: FF"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "hexadecimal uppercase input",
+        input: "ABC",
+        base: "16",
+        expected: [
+            "Decimal: 2748",
+            "Binary: 101010111100",
+            "Octal: 5274",
+            "Hexadecimal: ABC"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "negative binary conversion",
+        input: "-1010",
+        base: "2",
+        expected: [
+            "Decimal: -10",
+            "Binary: -1010",
+            "Octal: -12",
+            "Hexadecimal: -A"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid binary",
+        input: "102",
+        base: "2",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid octal",
+        input: "89",
+        base: "8",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid hexadecimal",
+        input: "G1",
+        base: "16",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "invalid decimal",
+        input: "12A",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "decimal input with letters",
+        input: "ABC",
+        base: "10",
+        expected: [
+            "Invalid number",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "empty conversion",
+        input: "",
+        base: "10",
+        expected: [
+            "Decimal: -",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    },
+    {
+        type: "conversion",
+        name: "whitespace conversion",
+        input: "   ",
+        base: "10",
+        expected: [
+            "Decimal: -",
+            "Binary: -",
+            "Octal: -",
+            "Hexadecimal: -"
+        ]
+    }
+];

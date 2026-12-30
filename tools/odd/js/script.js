@@ -26,6 +26,10 @@ function convertNumber() {
         return;
     }
 
+    console.log("Input:", input);
+    console.log("Base:", base);
+    console.log("Select value:", document.getElementById("fromBase").value);
+
     const number = parseInt(input, base);
 
     if (!Number.isSafeInteger(number) || number.toString(base).toLowerCase() !== input.replace(/^0+(?=.)/, "").toLowerCase()) {
