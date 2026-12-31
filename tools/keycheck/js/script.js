@@ -9,6 +9,7 @@ import getTklIso from "../layouts/tkl-iso.js";
 import get75Iso from "../layouts/75-iso.js";
 
 const keyboard = document.querySelector(".keyboard");
+const lastKeyDisplay = document.querySelector("#lastKey");
 const layoutSelector = document.querySelector("#keyboard-layout");
 
 const clearHistoryButton = document.querySelector("#clearHistory");
@@ -133,6 +134,7 @@ function setPressed(event, pressed) {
 let lastControl = null;
 
 window.addEventListener("keydown", event => {
+    lastKeyDisplay.textContent = `Last key pressed: ${event.key}`;
     if (event.code === "ControlLeft") {
         const element = document.getElementById("key-ControlLeft");
 
