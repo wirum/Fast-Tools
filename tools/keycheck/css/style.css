@@ -201,6 +201,34 @@ footer p {
     cursor: pointer;
 }
 
+#clearHistory {
+    padding: 10px 22px;
+    background-color: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+    margin-top: 1rem;
+}
+
+#clearHistory:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #081222;
+}
+
+#clearHistory:active {
+    transform: scale(0.97);
+}
+
+#clearHistory:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
 
 .fn-help {
     margin-top: 1rem;

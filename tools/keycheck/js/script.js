@@ -11,6 +11,14 @@ import get75Iso from "../layouts/75-iso.js";
 const keyboard = document.querySelector(".keyboard");
 const layoutSelector = document.querySelector("#keyboard-layout");
 
+const clearHistoryButton = document.querySelector("#clearHistory");
+
+clearHistoryButton.addEventListener("click", () => {
+    document.querySelectorAll(".key.is-tested").forEach(element => {
+        element.classList.remove("is-tested");
+    });
+});
+
 async function loadKeyboard() {
     try {
         const response = await fetch("./data/keys.json");
