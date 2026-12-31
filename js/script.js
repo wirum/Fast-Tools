@@ -1,3 +1,35 @@
+const nonCrashModal = document.querySelector(".noncrash-modal");
+const nonCrashTitle = document.querySelector(".noncrash-title");
+const nonCrashDescription = document.querySelector(".noncrash-description");
+const nonCrashDetails = document.querySelector(".noncrash-details");
+const nonCrashRecommendation = document.querySelector(".noncrash-recommendation");
+const nonCrashClose = document.querySelector(".noncrash-close");
+
+function showNonCrashModal(title, description, details = "", recommendation = "") {
+    nonCrashTitle.textContent = title;
+    nonCrashDescription.textContent = description;
+    nonCrashDetails.textContent = details;
+    nonCrashRecommendation.textContent = recommendation;
+
+    nonCrashModal.showModal();
+}
+
+nonCrashClose.addEventListener("click", () => {
+    nonCrashModal.close();
+});
+
+// Netlify deployment check
+const isTemporaryDeployment = window.location.hostname.endsWith(".netlify.app");
+
+if (isTemporaryDeployment && !nonCrashModal.open) {
+    showNonCrashModal(
+        "Temporary deployment",
+        "This version of Fast-Tools is temporarily hosted on Netlify.",
+        "The official GitHub Pages deployment remains unchanged while the previous Terra submission is under review.",
+        "This temporary environment allows development and testing without affecting the previously submitted version."
+    );
+}
+
 const favoriteKey = "fast-tools-favorites";
 const sortPreferenceKey = "fast-tools-favorites-first";
 

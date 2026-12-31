@@ -1,5 +1,106 @@
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@1..144,1..1000&display=swap');
 
+.noncrash-modal {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    width: 400px;
+    max-width: 90%;
+    max-height: 90%;
+    margin: auto;
+}
+
+.noncrash-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+.noncrash-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.noncrash-icon {
+    font-size: 3.5rem;
+    color: var(--accent);
+}
+
+.noncrash-title {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.noncrash-title:focus {
+    outline: none;
+}
+
+.noncrash-description,
+.noncrash-details,
+.noncrash-translation {
+    margin: 0;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.noncrash-recommendation {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+.noncrash-modal .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.noncrash-close {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: transparent;
+    color: var(--text-primary);
+    transition: 0.2s ease;
+}
+
+.noncrash-close:hover {
+    filter: brightness(1.12);
+    background-color: var(--bg-surface);
+}
+
+@media (max-width: 480px), (max-height: 600px) {
+    .noncrash-modal {
+        padding: 16px;
+    }
+
+    .noncrash-panel {
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+
+    .noncrash-icon {
+        font-size: 2.5rem;
+    }
+
+    .noncrash-title {
+        font-size: 1.35rem;
+    }
+
+    .noncrash-modal .modal-actions {
+        margin-top: 8px;
+    }
+}
+
 * {
     box-sizing: border-box;
 }
