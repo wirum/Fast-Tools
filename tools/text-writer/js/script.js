@@ -1,5 +1,6 @@
 const textInput = document.querySelector("#textInput");
 const exportButton = document.querySelector("#exportText");
+const copyButton = document.querySelector("#copyText");
 const charCount = document.querySelector("#charCount");
 const wordCount = document.querySelector("#wordCount");
 const paragraphCount = document.querySelector("#paragraphCount");
@@ -21,6 +22,16 @@ exportButton.addEventListener("click", () => {
     link.click();
 
     URL.revokeObjectURL(url);
+});
+
+copyButton.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(textInput.value);
+
+    copyButton.textContent = "Copied!";
+
+    setTimeout(() => {
+        copyButton.textContent = "Copy text";
+    }, 1500);
 });
 
 textInput.addEventListener("keydown", (event) => {
