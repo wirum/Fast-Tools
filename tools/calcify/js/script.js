@@ -1186,8 +1186,47 @@ if (currentTimeButton && timezoneInput) {
     });
 }
 
-document.querySelector(".noncrash-close")?.addEventListener("click", () => {
-    document.querySelector(".noncrash-modal").close();
+document.getElementById("copyHoursResult")?.addEventListener("click", async () => {
+    const result = document.getElementById("hoursResult");
+    const button = document.getElementById("copyHoursResult");
+
+    if (!result || result.innerText === "Enter two times") {
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(result.innerText);
+
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+            button.innerText = "Copy result";
+        }, 1500);
+
+    } catch (error) {
+        console.error("Failed to copy:", error);
+    }
+});
+
+document.getElementById("copyTimeResult")?.addEventListener("click", async () => {
+    const result = document.getElementById("timeResult");
+    const button = document.getElementById("copyTimeResult");
+
+    if (!result || result.innerText === "Enter a time") {
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(result.innerText);
+
+        button.innerText = "Copied!";
+
+        setTimeout(() => {
+            button.innerText = "Copy result";
+        }, 1500);
+    } catch (error) {
+        console.error("Failed to copy:", error);
+    }
 });
 
 // Apply festive theme during the holiday season (December 1st to December 27th)
