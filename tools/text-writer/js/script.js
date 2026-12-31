@@ -5,6 +5,42 @@ const charCount = document.querySelector("#charCount");
 const wordCount = document.querySelector("#wordCount");
 const paragraphCount = document.querySelector("#paragraphCount");
 const lineCount = document.querySelector("#lineCount");
+const uppercaseButton = document.querySelector("#uppercaseText");
+const lowercaseButton = document.querySelector("#lowercaseText");
+const formatCaseButton = document.querySelector("#formatCaseText");
+
+function transformText(transform) {
+    const start = textInput.selectionStart;
+    const end = textInput.selectionEnd;
+
+    const selectedText = textInput.value.substring(start, end);
+    const text = start !== end ? selectedText : textInput.value;
+
+    const transformedText = transform(text);
+
+    if (start !== end) {
+        textInput.setRangeText(transformedText, start, end, "select");
+    } else {
+        textInput.value = transformedText;
+        textInput.setSelectionRange(start, start);
+    }
+
+    textInput.dispatchEvent(new Event("input"));
+}
+
+uppercaseButton.addEventListener("click", () => {
+    transformText((text) => text.toUpperCase());
+});
+
+lowercaseButton.addEventListener("click", () => {
+    transformText((text) => text.toLowerCase());
+});
+
+formatCaseButton.addEventListener("click", () => {
+    transformText((text) => {
+        return text.replace(/(^|\s)\S/g, (char) => char.toUpperCase());
+    });
+});
 
 exportButton.addEventListener("click", () => {
     const text = textInput.value;

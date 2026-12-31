@@ -151,7 +151,10 @@ body {
 #exportText,
 #copyText,
 #focusMode,
-#exitFocusMode {
+#exitFocusMode,
+#uppercaseText,
+#lowercaseText,
+#formatCaseText {
     padding: 10px 22px;
     background-color: var(--surface);
     color: var(--text);
@@ -168,7 +171,10 @@ body {
 #exportText:hover,
 #copyText:hover,
 #focusMode:hover,
-#exitFocusMode:hover {
+#exitFocusMode:hover,
+#uppercaseText:hover,
+#lowercaseText:hover,
+#formatCaseText:hover {
     background-color: var(--accent);
     border-color: var(--accent);
     color: #081222;
@@ -177,16 +183,27 @@ body {
 #exportText:active,
 #copyText:active,
 #focusMode:active,
-#exitFocusMode:active {
+#exitFocusMode:active,
+#uppercaseText:active,
+#lowercaseText:active,
+#formatCaseText:active {
     transform: scale(0.97);
 }
 
 #exportText:focus-visible,
 #copyText:focus-visible,
 #focusMode:focus-visible,
-#exitFocusMode:focus-visible {
+#exitFocusMode:focus-visible,
+#uppercaseText:focus-visible,
+#lowercaseText:focus-visible,
+#formatCaseText:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+}
+
+.TextWriter-format {
+    display: flex;
+    gap: 8px;
 }
 
 /*----------------------/
